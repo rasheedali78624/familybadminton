@@ -3,57 +3,59 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<meta name="theme-color" content="#DCCDF6">
-<title>Sunset Smash · Family Badminton</title>
-<meta property="og:title" content="Sunset Smash · Family Badminton ☀️">
-<meta property="og:description" content="Sat 21 Nov · 5–7 PM · Andalas Sports Complex. Five players, ten rounds, live scores.">
-<meta property="og:image" content="https://rasheedali78624.github.io/familybadminton/family/sunset-smash.jpg?v=5">
+<meta name="theme-color" content="#47607F">
+<title>Monsoon Rally · Family Badminton</title>
+<meta property="og:title" content="Monsoon Rally · Family Badminton ☔">
+<meta property="og:description" content="Thu 10 Dec · 5–7 PM · Andalas Sports Complex. Five players, ten rounds, live scores.">
+<meta property="og:image" content="https://rasheedali78624.github.io/familybadminton/family/monsoon-rally.jpg?v=1">
 <meta property="og:url" content="https://rasheedali78624.github.io/familybadminton/family/">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Righteous&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <style>
   :root{
-    --bg:#FFF8F2; --ink:#3D3352; --ink2:#6B6283; --faint:#A69BBA;
-    --card:#FFFFFF; --line:#EFE5F4; --line2:#E6DAF0;
-    --peach:#FFCDB5; --coral:#FF8A7A; --coral2:#F26B5E; --pink:#F8BBD0; --lilac:#C9B6F2; --lilac2:#9C84DE;
-    --sky:#BFE2F6; --mint:#A8E6CF; --mint2:#2E9C78; --butter:#FFE7A3; --red:#E5534B;
-    --sun0:#FFF3C4; --sun1:#FFD3B0; --sun2:#F9AFC8;
+    --bg:#F1F7FA; --ink:#1F3047; --ink2:#526479; --faint:#93A3B5;
+    --card:#FFFFFF; --line:#E1EBF2; --line2:#D3E1EC;
+    --peach:#CFE3F7; --coral:#3BB3C3; --coral2:#127F96; --pink:#BFD7FF; --lilac:#C3CBF5; --lilac2:#5B6BD6;
+    --sky:#BFE3F5; --mint:#B4EBD9; --mint2:#1E9470; --butter:#FFE3A1; --red:#E5534B; --amber:#FFC857;
   }
   *{ box-sizing:border-box; }
   html{ -webkit-text-size-adjust:100%; }
   body{ margin:0; font-family:Inter, system-ui, sans-serif; color:var(--ink); background:var(--bg); min-height:100vh; overflow-x:hidden; }
   a{ color:var(--lilac2); }
 
-  /* ── hero: a pastel sun setting behind the net ── */
+  /* ── hero: rain over the court ── */
   .hero{ position:relative; overflow:hidden; text-align:center; padding:42px 18px 0;
-    background:linear-gradient(180deg, #CFE3F8 0%, #DCCDF6 34%, #F8C9DB 66%, #FFD9C4 88%, var(--bg) 100%); }
-  .cloud{ position:absolute; border-radius:999px; background:rgba(255,255,255,.55); filter:blur(1px); }
-  .cloud.c1{ width:150px; height:34px; left:-30px; top:70px; } .cloud.c2{ width:110px; height:26px; right:-20px; top:130px; } .cloud.c3{ width:80px; height:20px; left:18%; top:210px; opacity:.7; }
-  .eyebrow{ position:relative; font-size:12.5px; font-weight:800; letter-spacing:4px; color:var(--lilac2); text-transform:uppercase; }
-  h1{ position:relative; font-family:Righteous, Inter, sans-serif; font-weight:400; font-size:clamp(46px, 13vw, 76px); line-height:.95; margin:10px 0 4px;
-    background:linear-gradient(90deg, var(--coral2) 0%, #E2709E 50%, var(--lilac2) 100%); -webkit-background-clip:text; background-clip:text; color:transparent;
-    filter:drop-shadow(0 3px 0 rgba(255,255,255,.85)); }
-  .session{ position:relative; font-weight:700; color:var(--ink2); font-size:15px; letter-spacing:.3px; }
+    background:linear-gradient(180deg, #3E5677 0%, #5F7FA5 30%, #9DBCD8 60%, #D9EAF3 86%, var(--bg) 100%); }
+  .hero::after{ content:""; position:absolute; inset:0; background:#fff; opacity:0; pointer-events:none; animation:flash 9s infinite 2s; z-index:1; }
+  @keyframes flash{ 0%,93%,100%{ opacity:0; } 94%{ opacity:.35; } 95%{ opacity:.05; } 96.5%{ opacity:.25; } 98%{ opacity:0; } }
+  .rain{ position:absolute; inset:0; pointer-events:none; opacity:.55;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='90' height='120'%3E%3Cg stroke='white' stroke-width='1.4' stroke-linecap='round' opacity='.8'%3E%3Cline x1='10' y1='4' x2='6' y2='22'/%3E%3Cline x1='52' y1='30' x2='48' y2='48'/%3E%3Cline x1='80' y1='70' x2='76' y2='88'/%3E%3Cline x1='30' y1='84' x2='26' y2='102'/%3E%3Cline x1='66' y1='0' x2='63' y2='12'/%3E%3C/g%3E%3C/svg%3E");
+    animation:rain .55s linear infinite; }
+  .rain.r2{ opacity:.3; background-size:60px 80px; animation-duration:.8s; }
+  @keyframes rain{ from{ background-position:0 0; } to{ background-position:-20px 120px; } }
+  .cloud{ position:absolute; border-radius:999px; background:rgba(30,45,70,.28); filter:blur(2px); }
+  .cloud.c1{ width:220px; height:60px; left:-60px; top:18px; } .cloud.c2{ width:180px; height:50px; right:-50px; top:60px; } .cloud.c3{ width:120px; height:34px; left:22%; top:-8px; }
+  .eyebrow{ position:relative; font-size:12.5px; font-weight:800; letter-spacing:4px; color:#DCE9F7; text-transform:uppercase; }
+  h1{ position:relative; font-family:Fredoka, Inter, sans-serif; font-weight:700; font-size:clamp(40px, 11.5vw, 74px); line-height:1; margin:10px 0 6px;
+    background:linear-gradient(90deg, #FFFFFF 0%, #BDEBFF 55%, #FFE3A1 100%); -webkit-background-clip:text; background-clip:text; color:transparent;
+    filter:drop-shadow(0 3px 0 rgba(20,35,60,.35)); }
+  .session{ position:relative; font-weight:700; color:#EEF5FC; font-size:15px; letter-spacing:.3px; }
   .meta{ position:relative; display:flex; flex-wrap:wrap; justify-content:center; gap:7px 8px; margin:16px auto 0; max-width:520px; }
-  .chip{ font-size:12.5px; font-weight:700; padding:7px 11px; border-radius:999px; background:rgba(255,255,255,.72); border:1px solid rgba(255,255,255,.9); color:var(--ink); white-space:nowrap; box-shadow:0 2px 8px rgba(120,90,160,.08); }
-  .newbie{ position:relative; display:inline-flex; align-items:center; gap:8px; margin-top:14px; padding:7px 14px; border-radius:999px;
-    background:linear-gradient(90deg, var(--mint), #BDE9F7); color:#245E4C; font-weight:800; font-size:13px; letter-spacing:.3px; box-shadow:0 6px 16px rgba(46,156,120,.18); }
-  .scene{ position:relative; height:170px; margin-top:10px; }
-  .meta, .newbie, .eyebrow, h1, .session{ z-index:2; }
-  .sun{ position:absolute; left:50%; bottom:-14px; width:200px; height:200px; margin-left:-100px; border-radius:50%;
-    background:linear-gradient(180deg, var(--sun0) 0%, var(--sun1) 50%, var(--sun2) 100%);
-    -webkit-mask-image:linear-gradient(180deg,#000 0 52%,transparent 52% 56%,#000 56% 63%,transparent 63% 68%,#000 68% 74%,transparent 74% 80%,#000 80% 85%,transparent 85% 92%,#000 92%);
-            mask-image:linear-gradient(180deg,#000 0 52%,transparent 52% 56%,#000 56% 63%,transparent 63% 68%,#000 68% 74%,transparent 74% 80%,#000 80% 85%,transparent 85% 92%,#000 92%);
-    box-shadow:0 0 70px rgba(255,190,160,.7); animation:sunset 2.4s cubic-bezier(.2,.7,.2,1) both; }
-  @keyframes sunset{ from{ transform:translateY(-40px); } }
+  .chip{ font-size:12.5px; font-weight:700; padding:7px 11px; border-radius:999px; background:rgba(255,255,255,.82); border:1px solid rgba(255,255,255,.95); color:var(--ink); white-space:nowrap; box-shadow:0 2px 8px rgba(20,40,70,.12); }
+  .scene{ position:relative; height:150px; margin-top:8px; }
+  .meta, .eyebrow, h1, .session{ z-index:2; }
   .ground{ position:absolute; left:0; right:0; bottom:0; height:30px; background:var(--bg); }
-  .net{ position:absolute; left:8%; right:8%; bottom:30px; height:44px; border-top:3px solid #8F81B3;
-    background:repeating-linear-gradient(90deg, rgba(143,129,179,.55) 0 2px, transparent 2px 12px), repeating-linear-gradient(0deg, rgba(143,129,179,.55) 0 2px, transparent 2px 12px); }
-  .net::before, .net::after{ content:""; position:absolute; bottom:-30px; width:6px; height:84px; border-radius:3px; background:#8F81B3; }
+  .ripple{ position:absolute; bottom:8px; width:60px; height:12px; margin-left:-30px; border-radius:50%; border:1.5px solid rgba(91,107,214,.45); opacity:0; animation:ripple 2.6s ease-out infinite; z-index:1; }
+  @keyframes ripple{ 0%{ transform:scale(.2); opacity:.9; } 100%{ transform:scale(1.6); opacity:0; } }
+  .net{ position:absolute; left:8%; right:8%; bottom:30px; height:44px; border-top:3px solid #F4F9FF;
+    background:repeating-linear-gradient(90deg, rgba(244,249,255,.6) 0 2px, transparent 2px 12px), repeating-linear-gradient(0deg, rgba(244,249,255,.6) 0 2px, transparent 2px 12px); }
+  .net::before, .net::after{ content:""; position:absolute; bottom:-30px; width:6px; height:84px; border-radius:3px; background:#F4F9FF; }
   .net::before{ left:-3px; } .net::after{ right:-3px; }
+  .brolly{ position:absolute; right:12%; bottom:56px; font-size:44px; transform:rotate(14deg); animation:sway 3.2s ease-in-out infinite; z-index:2; }
+  @keyframes sway{ 50%{ transform:rotate(4deg) translateY(-4px); } }
 
   /* ── layout ── */
   main{ max-width:600px; margin:0 auto; padding:0 16px 40px; }
@@ -61,15 +63,15 @@
   .dot{ width:9px; height:9px; border-radius:50%; background:var(--mint2); flex:none; animation:pulse 1.8s infinite; }
   .dot.err{ background:var(--red); animation:none; }
   @keyframes pulse{ 0%{ box-shadow:0 0 0 0 rgba(46,156,120,.5); } 70%{ box-shadow:0 0 0 8px rgba(46,156,120,0); } 100%{ box-shadow:0 0 0 0 rgba(46,156,120,0); } }
-  .title{ font-family:Righteous, Inter, sans-serif; font-size:26px; color:var(--coral2); text-align:center; margin:30px 0 4px; font-weight:400; }
+  .title{ font-family:Fredoka, Inter, sans-serif; font-size:26px; color:var(--coral2); text-align:center; margin:30px 0 4px; font-weight:400; }
   .sub{ text-align:center; font-size:13px; color:var(--ink2); margin-bottom:14px; line-height:1.5; }
 
   /* players: each has a pastel colour */
   .players{ display:grid; grid-template-columns:repeat(5, 1fr); gap:6px; margin-top:12px; }
   .pl{ text-align:center; }
-  .av{ width:46px; height:46px; margin:0 auto; border-radius:50%; display:grid; place-items:center; font-family:Righteous, Inter, sans-serif; font-size:20px; color:var(--ink);
-    background:var(--c, var(--peach)); box-shadow:0 0 0 3px #fff, 0 4px 12px rgba(120,90,160,.15); transition:opacity .3s, filter .3s; }
-  .pl.lead .av{ box-shadow:0 0 0 3px #fff, 0 0 0 6px var(--coral), 0 6px 16px rgba(255,138,122,.35); }
+  .av{ width:46px; height:46px; margin:0 auto; border-radius:50%; display:grid; place-items:center; font-family:Fredoka, Inter, sans-serif; font-size:20px; color:var(--ink);
+    background:var(--c, var(--peach)); box-shadow:0 0 0 3px #fff, 0 4px 12px rgba(30,60,100,.15); transition:opacity .3s, filter .3s; }
+  .pl.lead .av{ box-shadow:0 0 0 3px #fff, 0 0 0 6px var(--coral), 0 6px 16px rgba(59,179,195,.35); }
   .pl.rest .av{ filter:saturate(.3); opacity:.55; }
   .pl .nm{ font-size:12.5px; font-weight:800; margin-top:7px; }
   .pl .rec{ font-size:11px; color:var(--ink2); font-variant-numeric:tabular-nums; }
@@ -77,24 +79,25 @@
 
   /* pace */
   .pace{ display:flex; gap:12px; align-items:center; margin-top:18px; padding:12px 14px; border-radius:16px; font-size:13px; line-height:1.45; color:var(--ink);
-    background:linear-gradient(135deg, #FFF3CF, #FFE4EC); border:1px solid #FBE3B8; }
+    background:linear-gradient(135deg, #E4F4FB, #E9ECFD); border:1px solid #CFE6F3; }
   .pace .ico{ font-size:22px; } .pace b{ color:var(--coral2); }
-  .pace.warn{ border-color:#F7B4AE; background:linear-gradient(135deg, #FFE1DD, #FFE9F0); }
+  .set-num, .set-name, .av, .tr .rk, .title{ font-weight:600; }
+  .pace.warn{ border-color:#F5C98A; background:linear-gradient(135deg, #FFF1D6, #FFE7E2); }
 
   /* sets + rounds */
   .set-head{ display:flex; align-items:center; gap:10px; margin:26px 0 8px; }
-  .set-num{ font-family:Righteous, Inter, sans-serif; font-size:14px; color:var(--ink); padding:5px 12px 4px; border-radius:999px; background:var(--setc, var(--butter)); white-space:nowrap; }
-  .set-name{ font-family:Righteous, Inter, sans-serif; font-size:20px; white-space:nowrap; color:var(--ink); }
+  .set-num{ font-family:Fredoka, Inter, sans-serif; font-size:14px; color:var(--ink); padding:5px 12px 4px; border-radius:999px; background:var(--setc, var(--butter)); white-space:nowrap; }
+  .set-name{ font-family:Fredoka, Inter, sans-serif; font-size:20px; white-space:nowrap; color:var(--ink); }
   .set-line{ flex:1; height:2px; border-radius:2px; background:linear-gradient(90deg, var(--setc, var(--butter)), transparent); }
   .pips{ display:flex; gap:4px; } .pip{ width:8px; height:8px; border-radius:50%; background:var(--line2); } .pip.on{ background:var(--coral); }
   .set-note{ font-size:12px; color:var(--ink2); margin:-2px 0 10px; }
   .list{ display:flex; flex-direction:column; gap:12px; }
-  .card{ position:relative; overflow:hidden; background:var(--card); border:1px solid var(--line); border-radius:18px; padding:14px 16px 12px; box-shadow:0 6px 20px rgba(120,90,160,.10); }
+  .card{ position:relative; overflow:hidden; background:var(--card); border:1px solid var(--line); border-radius:18px; padding:14px 16px 12px; box-shadow:0 6px 20px rgba(30,60,100,.10); }
   .card::before{ content:""; position:absolute; left:0; top:0; bottom:0; width:5px; background:linear-gradient(180deg, var(--peach), var(--lilac)); }
   .card.done::before{ background:linear-gradient(180deg, var(--mint), var(--sky)); }
-  .card.now{ border-color:var(--coral); box-shadow:0 0 0 3px rgba(255,138,122,.18), 0 8px 22px rgba(255,138,122,.18); }
+  .card.now{ border-color:var(--coral); box-shadow:0 0 0 3px rgba(59,179,195,.18), 0 8px 22px rgba(59,179,195,.18); }
   .top{ display:flex; justify-content:space-between; align-items:center; margin-bottom:8px; gap:8px; }
-  .badge{ font-weight:800; font-size:12px; padding:4px 11px; border-radius:999px; letter-spacing:.6px; color:var(--lilac2); background:#F3EEFC; }
+  .badge{ font-weight:800; font-size:12px; padding:4px 11px; border-radius:999px; letter-spacing:.6px; color:var(--lilac2); background:#E9F1FB; }
   .card.now .badge{ background:var(--coral); color:#fff; }
   .tag{ font-size:11px; font-weight:800; letter-spacing:1px; text-transform:uppercase; }
   .tag.now{ color:var(--coral2); } .tag.next{ color:var(--ink2); } .tag.done{ color:var(--mint2); }
@@ -102,60 +105,60 @@
   .team{ display:flex; align-items:center; justify-content:space-between; gap:10px; padding:6px 0; }
   .tn{ font-size:16px; font-weight:600; flex:1; min-width:0; color:var(--ink); }
   .team.win .tn{ color:var(--mint2); font-weight:800; } .team.lose .tn{ color:var(--faint); }
-  .score{ width:60px; text-align:center; font-size:20px; font-weight:800; padding:8px 0; border-radius:12px; border:1.5px solid var(--line2); background:#FBF8FF; color:var(--ink); font-family:inherit; -moz-appearance:textfield; }
+  .score{ width:60px; text-align:center; font-size:20px; font-weight:800; padding:8px 0; border-radius:12px; border:1.5px solid var(--line2); background:#F6FAFD; color:var(--ink); font-family:inherit; -moz-appearance:textfield; }
   .score::-webkit-inner-spin-button, .score::-webkit-outer-spin-button{ -webkit-appearance:none; margin:0; }
-  .score:focus{ outline:none; border-color:var(--coral); box-shadow:0 0 0 3px rgba(255,138,122,.22); }
+  .score:focus{ outline:none; border-color:var(--coral); box-shadow:0 0 0 3px rgba(59,179,195,.22); }
   .team.win .score{ border-color:var(--mint); background:#EFFAF5; color:var(--mint2); }
   .vs{ display:flex; align-items:center; gap:10px; font-size:10.5px; color:var(--faint); font-weight:800; letter-spacing:2px; }
   .vs::before, .vs::after{ content:""; flex:1; height:1px; background:var(--line); }
   .rest{ font-size:12px; color:var(--ink2); margin-top:6px; } .rest b{ color:var(--lilac2); font-weight:700; }
-  .checkpoint{ text-align:center; font-size:12.5px; color:var(--ink2); border:1.5px dashed var(--lilac); border-radius:14px; padding:9px 12px; margin:14px 0 2px; background:#F7F2FE; }
+  .checkpoint{ text-align:center; font-size:12.5px; color:var(--ink2); border:1.5px dashed var(--lilac); border-radius:14px; padding:9px 12px; margin:14px 0 2px; background:#EEF3FD; }
 
   /* standings */
   .locked{ text-align:center; font-size:13px; color:var(--ink2); line-height:1.55; background:#fff; border:1.5px dashed var(--line2); border-radius:18px; padding:20px 18px; }
   .locked b{ color:var(--coral2); }
-  .table{ background:var(--card); border:1px solid var(--line); border-radius:18px; padding:4px 14px; box-shadow:0 6px 20px rgba(120,90,160,.10); }
+  .table{ background:var(--card); border:1px solid var(--line); border-radius:18px; padding:4px 14px; box-shadow:0 6px 20px rgba(30,60,100,.10); }
   .tr{ display:grid; grid-template-columns:30px 1fr 44px 56px 56px; align-items:center; gap:4px; padding:10px 0; border-bottom:1px solid var(--line); font-size:14.5px; font-weight:700; }
   .tr:last-child{ border-bottom:0; }
   .tr.h{ font-size:10.5px; letter-spacing:1.5px; color:var(--faint); font-weight:800; padding:9px 0; }
   .tr span:nth-child(n+3){ text-align:center; font-variant-numeric:tabular-nums; }
-  .tr .rk{ font-family:Righteous, Inter, sans-serif; color:var(--coral); font-size:17px; }
+  .tr .rk{ font-family:Fredoka, Inter, sans-serif; color:var(--coral); font-size:17px; }
   .tr.first .nm{ color:var(--coral2); }
   .counted{ text-align:center; font-size:12px; color:var(--faint); margin-top:8px; }
 
   /* poster */
-  .poster-box{ margin-top:30px; text-align:center; padding:20px 16px; border-radius:20px; background:linear-gradient(135deg, #F1EAFD, #FFE6EE); border:1px solid #EADCF6; }
+  .poster-box{ margin-top:30px; text-align:center; padding:20px 16px; border-radius:20px; background:linear-gradient(135deg, #E3F1FA, #E9ECFD); border:1px solid #D5E4F2; }
   .btn{ display:inline-flex; align-items:center; justify-content:center; gap:10px; min-height:52px; padding:0 24px; border:0; border-radius:999px; cursor:pointer; text-decoration:none;
-    font:800 15px Inter, sans-serif; letter-spacing:.4px; color:#fff; background:linear-gradient(90deg, var(--coral), #EE8FB5 55%, var(--lilac2)); box-shadow:0 8px 20px rgba(238,143,181,.35); }
+    font:800 15px Inter, sans-serif; letter-spacing:.4px; color:#fff; background:linear-gradient(90deg, #2FA7BA, #3F86D8 55%, var(--lilac2)); box-shadow:0 8px 20px rgba(59,140,200,.35); }
   .btn[disabled]{ opacity:.45; cursor:not-allowed; box-shadow:none; }
   .btn.ghost{ background:#fff; color:var(--ink); border:1.5px solid var(--line2); box-shadow:none; }
   .poster-box p{ font-size:12.5px; color:var(--ink2); margin:10px 0 0; line-height:1.5; }
-  .modal{ position:fixed; inset:0; z-index:50; background:rgba(61,51,82,.86); display:none; flex-direction:column; align-items:center; justify-content:flex-start; padding:18px 14px calc(18px + env(safe-area-inset-bottom)); overflow:auto; }
+  .modal{ position:fixed; inset:0; z-index:50; background:rgba(22,36,56,.88); display:none; flex-direction:column; align-items:center; justify-content:flex-start; padding:18px 14px calc(18px + env(safe-area-inset-bottom)); overflow:auto; }
   .modal.open{ display:flex; }
   .modal img{ width:min(100%, 460px); height:auto; border-radius:14px; box-shadow:0 20px 50px rgba(0,0,0,.35); }
   .modal .row{ display:flex; flex-wrap:wrap; justify-content:center; gap:10px; margin:14px 0 6px; }
-  .modal .hint{ font-size:12.5px; color:#EDE6F7; text-align:center; max-width:420px; }
+  .modal .hint{ font-size:12.5px; color:#E3EDF7; text-align:center; max-width:420px; }
 
   footer{ text-align:center; font-size:12.5px; color:var(--faint); padding:34px 20px 10px; line-height:1.7; }
   footer a{ color:var(--ink2); }
   @media (max-width:380px){ .tn{ font-size:15px; } .av{ width:40px; height:40px; font-size:18px; } .pl .nm{ font-size:11.5px; } }
-  @media (prefers-reduced-motion: reduce){ .sun, .dot{ animation:none; } }
+  @media (prefers-reduced-motion: reduce){ .rain, .ripple, .brolly, .hero::after, .dot{ animation:none; } }
 </style>
 </head>
 <body>
 
 <header class="hero">
-  <div class="cloud c1"></div><div class="cloud c2"></div><div class="cloud c3"></div>
-  <div class="eyebrow">Family Badminton · Session #3</div>
-  <h1>Sunset Smash</h1>
-  <div class="session">Five players · ten rounds · one golden hour</div>
+  <div class="rain"></div><div class="rain r2"></div><div class="cloud c1"></div><div class="cloud c2"></div><div class="cloud c3"></div>
+  <div class="eyebrow">Family Badminton · Session #4</div>
+  <h1>Monsoon Rally</h1>
+  <div class="session">Five players · ten rounds · whatever the weather</div>
   <div class="meta">
-    <span class="chip">📅 Sat, 21 Nov 2026</span>
+    <span class="chip">📅 Thu, 10 Dec 2026</span>
     <span class="chip">🕔 5:00 – 7:00 PM</span>
     <span class="chip">📍 Andalas Sports Complex</span>
     <span class="chip">🏸 First to 21</span>
   </div>
-  <div class="scene" aria-hidden="true"><div class="sun"></div><div class="net"></div><div class="ground"></div></div>
+  <div class="scene" aria-hidden="true"><div class="net"></div><div class="brolly">☂️</div><div class="ground"></div><div class="ripple" style="left:22%"></div><div class="ripple" style="left:63%;animation-delay:.9s"></div><div class="ripple" style="left:84%;animation-delay:1.7s"></div></div>
 </header>
 
 <main>
@@ -168,7 +171,7 @@
     Each round 4 play and 1 rests. In the main 10 rounds everyone plays 8 and rests 2: once in every set, never twice in a row.</div>
   <div id="list"></div>
 
-  <div class="title">☀️ Standings</div>
+  <div class="title">⛈️ Standings</div>
   <div class="sub" id="standSub">Counted after each complete set, so everyone has played the same number of games</div>
   <div id="stand"></div>
 
@@ -180,14 +183,14 @@
 
 <footer>
   Scores sync live for everyone, and are also kept on your phone if the signal drops.<br>
-  Past sessions: <a href="../family-night-2.html">#2 Diwali Edition</a> · <a href="../family-night-1.html">#1</a>
+  Past sessions: <a href="../family-session-3.html">#3 Sunset Smash</a> · <a href="../family-night-2.html">#2 Diwali Edition</a> · <a href="../family-night-1.html">#1</a>
 </footer>
 
 <div class="modal" id="modal" role="dialog" aria-label="Poster preview">
-  <img id="posterImg" alt="Sunset Smash results poster">
+  <img id="posterImg" alt="Monsoon Rally results poster">
   <div class="row">
     <button class="btn" id="sharePoster">📤 Share</button>
-    <a class="btn ghost" id="savePoster" download="Sunset-Smash-Results.png">⬇️ Save image</a>
+    <a class="btn ghost" id="savePoster" download="Monsoon-Rally-Results.png">⬇️ Save image</a>
     <button class="btn ghost" id="closePoster">Close</button>
   </div>
   <div class="hint">On iPhone you can also press and hold the poster, then tap “Save to Photos”.</div>
@@ -195,7 +198,7 @@
 
 <script type="module">
 // ─────────────────────────────────────────────────────────────
-//  Sunset Smash · Family Badminton Session #3 · Sat 21 Nov 2026
+//  Monsoon Rally · Family Badminton Session #4 · Thu 10 Dec 2026
 // ─────────────────────────────────────────────────────────────
 const firebaseConfig = {
   apiKey: "AIzaSyA9NZSPbMVI0KuvfSMKxmDRiZA7ToKdk4U",
@@ -207,47 +210,47 @@ const firebaseConfig = {
   appId: "1:140352380730:web:da3333873dc4115ec13a03"
 };
 // Same node as the earlier family nights (the database rules already allow it).
-// This session's keys are "n3b0" … "n3b14" (the six-player plan used "n3r"), so earlier nights stay untouched.
+// This session's keys are "n4b0" … "n4b14", so earlier sessions stay untouched.
 const DB_PATH = 'familyNight/scores';
-const KEY = i => 'n3b' + i;
-const LOCAL = 'fn3b-scores';
+const KEY = i => 'n4b' + i;
+const LOCAL = 'fn4b-scores';
 
 const START = { h: 17, m: 0 };     // 5:00 PM first serve
 const END   = { h: 19, m: 0 };     // 7:00 PM court booking ends
-const SLOT_MIN = 9;                // last session averaged ~9 minutes per round
+const SLOT_MIN = 9.5;              // Sunset Smash averaged ~9.5 minutes per round
 const PER_SET = 5;
 const MAIN = 10;                   // the main event: 2 sets; set 3 is a bonus
 
 const PLAYERS = ["Mama", "Kishan", "Jishnu", "Rasheed", "Geeta"];
 const NEW_PLAYER = null;
-const PCOL = { Mama:"#FFCDB5", Kishan:"#A8E6CF", Jishnu:"#BFE2F6", Rasheed:"#C9B6F2", Geeta:"#F8BBD0" };
-const SETCOL = ["#FFE7A3", "#FFCDB5", "#C9B6F2"];
+const PCOL = { Mama:"#FFD6A5", Kishan:"#B4EBD9", Jishnu:"#BFE3F5", Rasheed:"#C3CBF5", Geeta:"#F9C6D6" };
+const SETCOL = ["#BFE3F5", "#C3CBF5", "#FFE3A1"];
 // 15 rounds, checked by script. Main event = rounds 1–10: everyone plays 8 and rests 2 (once per set,
 // never twice in a row), every two players partner exactly twice and face each other exactly 4 times.
 // Bonus set = rounds 11–15: after it, everyone has played 12, rested 3, partnered each other 3 times.
 const rounds = [
-  { a:["Mama","Rasheed"], b:["Jishnu","Kishan"], sit:["Geeta"] },
-  { a:["Kishan","Mama"], b:["Geeta","Rasheed"], sit:["Jishnu"] },
-  { a:["Kishan","Rasheed"], b:["Geeta","Jishnu"], sit:["Mama"] },
-  { a:["Jishnu","Mama"], b:["Geeta","Rasheed"], sit:["Kishan"] },
-  { a:["Geeta","Mama"], b:["Jishnu","Kishan"], sit:["Rasheed"] },
-
-  { a:["Mama","Rasheed"], b:["Geeta","Kishan"], sit:["Jishnu"] },
+  { a:["Jishnu","Kishan"], b:["Geeta","Mama"], sit:["Rasheed"] },
+  { a:["Geeta","Jishnu"], b:["Kishan","Rasheed"], sit:["Mama"] },
+  { a:["Geeta","Kishan"], b:["Mama","Rasheed"], sit:["Jishnu"] },
   { a:["Jishnu","Mama"], b:["Kishan","Rasheed"], sit:["Geeta"] },
-  { a:["Geeta","Kishan"], b:["Jishnu","Rasheed"], sit:["Mama"] },
-  { a:["Kishan","Mama"], b:["Geeta","Jishnu"], sit:["Rasheed"] },
-  { a:["Geeta","Mama"], b:["Jishnu","Rasheed"], sit:["Kishan"] },
+  { a:["Jishnu","Rasheed"], b:["Geeta","Mama"], sit:["Kishan"] },
 
-  { a:["Jishnu","Mama"], b:["Geeta","Kishan"], sit:["Rasheed"] },
-  { a:["Geeta","Mama"], b:["Kishan","Rasheed"], sit:["Jishnu"] },
-  { a:["Mama","Rasheed"], b:["Geeta","Jishnu"], sit:["Kishan"] },
   { a:["Jishnu","Kishan"], b:["Geeta","Rasheed"], sit:["Mama"] },
-  { a:["Kishan","Mama"], b:["Jishnu","Rasheed"], sit:["Geeta"] },
+  { a:["Jishnu","Mama"], b:["Geeta","Kishan"], sit:["Rasheed"] },
+  { a:["Geeta","Rasheed"], b:["Kishan","Mama"], sit:["Jishnu"] },
+  { a:["Geeta","Jishnu"], b:["Mama","Rasheed"], sit:["Kishan"] },
+  { a:["Jishnu","Rasheed"], b:["Kishan","Mama"], sit:["Geeta"] },
+
+  { a:["Jishnu","Mama"], b:["Geeta","Rasheed"], sit:["Kishan"] },
+  { a:["Jishnu","Rasheed"], b:["Geeta","Kishan"], sit:["Mama"] },
+  { a:["Jishnu","Kishan"], b:["Mama","Rasheed"], sit:["Geeta"] },
+  { a:["Geeta","Mama"], b:["Kishan","Rasheed"], sit:["Jishnu"] },
+  { a:["Geeta","Jishnu"], b:["Kishan","Mama"], sit:["Rasheed"] },
 ];
 const SETS = [
-  { name:"Golden Hour", note:"Everyone rests once." },
-  { name:"Sunset",      note:"Everyone rests once. After this set everyone has played 8, rested 2 and partnered each other twice: the main event ends here." },
-  { name:"Twilight · bonus", note:"Bonus set: only start it if the pace tracker says it fits before 7:00, and play as many rounds as time allows. Every bonus game counts, even if you only manage one or two.", bonus:true },
+  { name:"Drizzle", note:"Everyone rests once." },
+  { name:"Downpour",    note:"Everyone rests once. After this set everyone has played 8, rested 2 and partnered each other twice: the main event ends here." },
+  { name:"Thunder · bonus", note:"Bonus set: only start it if the pace tracker says it fits before 7:00, and play as many rounds as time allows. Every bonus game counts, even if you only manage one or two.", bonus:true },
 ];
 const N = rounds.length;
 
@@ -260,7 +263,7 @@ const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':
 const amp = t => t.map(esc).join(' &amp; ');
 const fmtClock = d => d.toLocaleTimeString('en-MY', { hour:'numeric', minute:'2-digit' });
 function plannedTime(i){
-  const mins = START.h*60 + START.m + i*SLOT_MIN;
+  const mins = Math.round(START.h*60 + START.m + i*SLOT_MIN);
   const d = new Date(); d.setHours(Math.floor(mins/60), mins%60, 0, 0);
   return fmtClock(d);
 }
@@ -378,7 +381,7 @@ function renderPace(){
   const d = done.length;
   const end = new Date(); end.setHours(END.h, END.m, 0, 0);
   const show = (ok, ico, msg) => box.innerHTML = `<div class="pace ${ok ? '' : 'warn'}"><span class="ico">${ico}</span><div>${msg}</div></div>`;
-  if(d === N) return show(true, '🌅', 'All <b>15 rounds</b> done, bonus set included! Scroll down for the standings and the poster.');
+  if(d === N) return show(true, '🌈', 'All <b>15 rounds</b> done, bonus set included! Scroll down for the standings and the poster.');
   if(stamps.length < 2) return show(true, '⏱️', `Planned at <b>${SLOT_MIN} min</b> a round (last session's pace): the main <b>10 rounds</b> finish around <b>${plannedTime(MAIN)}</b>. The bonus set would need until about <b>${plannedTime(N)}</b>, so only start it if you are running faster. Once two rounds are in, this tracks the real pace.`);
   const per = (stamps[stamps.length-1] - stamps[0]) / (stamps.length - 1);
   const last = stamps[stamps.length-1];
@@ -473,58 +476,59 @@ function story(c){
 async function drawPoster(){
   const st = stats(); if(!st) return null;
   const H = highlights(st);
-  await Promise.all(['400 90px Righteous', '800 20px Inter', '700 20px Inter', '600 20px Inter', '500 20px Inter'].map(f => document.fonts.load(f)));
+  await Promise.all(['700 90px Fredoka', '800 20px Inter', '700 20px Inter', '600 20px Inter', '500 20px Inter'].map(f => document.fonts.load(f)));
   const W = 1080, HT = 1830, S = 2;
-  const C = { ink:'#3D3352', ink2:'#6B6283', faint:'#A69BBA', coral:'#F26B5E', coral1:'#FF8A7A', pink:'#E2709E', lilac:'#9C84DE', mint:'#2E9C78', peach:'#FFCDB5' };
+  const C = { ink:'#1F3047', ink2:'#526479', faint:'#93A3B5', coral:'#127F96', coral1:'#3BB3C3', pink:'#3F86D8', lilac:'#5B6BD6', mint:'#1E9470', peach:'#CFE3F7' };
   const cv = document.createElement('canvas'); cv.width = W * S; cv.height = HT * S;
   const x = cv.getContext('2d'); x.scale(S, S);
-  const font = (w, px, fam = 'Inter') => x.font = `${w} ${px}px ${fam === 'R' ? 'Righteous' : 'Inter'}, sans-serif`;
+  const font = (w, px, fam = 'Inter') => x.font = fam === 'R' ? `700 ${px}px Fredoka, sans-serif` : `${w} ${px}px Inter, sans-serif`;
   const rr = (X, Y, w, h, r) => { x.beginPath(); x.moveTo(X + r, Y); x.arcTo(X + w, Y, X + w, Y + h, r); x.arcTo(X + w, Y + h, X, Y + h, r); x.arcTo(X, Y + h, X, Y, r); x.arcTo(X, Y, X + w, Y, r); x.closePath(); };
   const text = (t, X, Y, align = 'left', color = C.ink) => { x.textAlign = align; x.fillStyle = color; x.fillText(t, X, Y); };
   const fit = (t, maxW) => { while(x.measureText(t).width > maxW && t.length > 3) t = t.slice(0, -2) + '…'; return t; };
   const card = (X, Y, w, h, glow) => {
     x.save(); rr(X, Y, w, h, 24);
-    x.shadowColor = 'rgba(120,90,160,.16)'; x.shadowBlur = 22; x.shadowOffsetY = 8;
-    if(glow){ const g = x.createLinearGradient(X, Y, X + w, Y + h); g.addColorStop(0, '#FFF5EE'); g.addColorStop(1, '#FBEAF4'); x.fillStyle = g; } else x.fillStyle = '#FFFFFF';
+    x.shadowColor = 'rgba(30,60,100,.14)'; x.shadowBlur = 22; x.shadowOffsetY = 8;
+    if(glow){ const g = x.createLinearGradient(X, Y, X + w, Y + h); g.addColorStop(0, '#F2FAFD'); g.addColorStop(1, '#EEF0FD'); x.fillStyle = g; } else x.fillStyle = '#FFFFFF';
     x.fill(); x.shadowColor = 'transparent';
-    x.lineWidth = glow ? 3 : 1.5; x.strokeStyle = glow ? 'rgba(255,138,122,.7)' : 'rgba(201,182,242,.45)'; x.stroke(); x.restore();
+    x.lineWidth = glow ? 3 : 1.5; x.strokeStyle = glow ? 'rgba(59,179,195,.75)' : 'rgba(150,180,215,.45)'; x.stroke(); x.restore();
   };
   const grad = (y0, y1, stops) => { const g = x.createLinearGradient(0, y0, 0, y1); stops.forEach(([o, c]) => g.addColorStop(o, c)); return g; };
   const sg = n => (n > 0 ? '+' : n < 0 ? '−' : '') + Math.abs(n);
 
-  // pastel sky
-  x.fillStyle = grad(0, HT, [[0, '#CFE3F8'], [.12, '#DCCDF6'], [.22, '#F8C9DB'], [.3, '#FFDCC8'], [.42, '#FFF3EC'], [1, '#FFF8F2']]);
+  // monsoon sky
+  x.fillStyle = grad(0, HT, [[0, '#3E5677'], [.17, '#5F7FA5'], [.27, '#9DBCD8'], [.36, '#DCEBF4'], [.45, '#EEF6FA'], [1, '#F1F7FA']]);
   x.fillRect(0, 0, W, HT);
-  // soft clouds
-  const cloud = (cx, cy, w) => { x.save(); x.globalAlpha = .6; x.fillStyle = '#FFFFFF'; rr(cx, cy, w, w * .22, w * .11); x.fill(); x.restore(); };
-  cloud(-40, 150, 230); cloud(860, 210, 200); cloud(150, 255, 120); cloud(760, 120, 110);
-  // pastel sun on the horizon
+  // heavy clouds
+  const blob = (cx, cy, r, a) => { x.beginPath(); x.arc(cx, cy, r, 0, 7); x.fillStyle = `rgba(28,42,66,${a})`; x.fill(); };
+  [[60, 20, 120, .3], [190, -10, 110, .28], [330, 10, 90, .22], [760, 0, 120, .26], [920, 30, 130, .3], [1060, -20, 100, .26], [560, -40, 110, .2]].forEach(c => blob(...c));
+  // rain (seeded so every poster looks the same)
+  let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  x.save(); x.strokeStyle = 'rgba(255,255,255,.4)'; x.lineWidth = 2; x.lineCap = 'round';
+  for(let k = 0; k < 140; k++){ const rx = rnd() * (W + 60), ry = rnd() * 290, L = 16 + rnd() * 18; x.globalAlpha = .4 + rnd() * .6; x.beginPath(); x.moveTo(rx, ry); x.lineTo(rx - L * .25, ry + L); x.stroke(); }
+  x.restore();
+  // lightning
+  x.save(); x.fillStyle = '#FFE08A'; x.shadowColor = 'rgba(255,224,138,.9)'; x.shadowBlur = 24; x.beginPath();
+  [[905, 58], [866, 140], [896, 140], [858, 232], [934, 122], [902, 122], [938, 58]].forEach(([px, py], k) => k ? x.lineTo(px, py) : x.moveTo(px, py)); x.closePath(); x.fill(); x.restore();
+  // the net, glistening in the rain
   const HZ = 300;
-  let g = x.createRadialGradient(W / 2, HZ, 50, W / 2, HZ, 380); g.addColorStop(0, 'rgba(255,214,190,.75)'); g.addColorStop(1, 'rgba(255,214,190,0)');
-  x.fillStyle = g; x.fillRect(0, 0, W, HZ);
-  // the sun is drawn on its own small canvas so cutting its stripes doesn't punch holes in the sky
-  const sun = document.createElement('canvas'); sun.width = 360 * S; sun.height = 160 * S;
-  const sx = sun.getContext('2d'); sx.scale(S, S);
-  sx.beginPath(); sx.arc(180, 180, 170, 0, Math.PI * 2); sx.clip();
-  const sg2 = sx.createLinearGradient(0, 10, 0, 160); sg2.addColorStop(0, '#FFF3C4'); sg2.addColorStop(.5, '#FFD3B0'); sg2.addColorStop(1, '#F9AFC8');
-  sx.fillStyle = sg2; sx.fillRect(0, 0, 360, 160);
-  sx.globalCompositeOperation = 'destination-out';
-  [[90, 6], [112, 8], [134, 10], [154, 12]].forEach(([y, h]) => sx.fillRect(0, y, 360, h));
-  x.drawImage(sun, W / 2 - 180, HZ - 160, 360, 160);
-  x.fillStyle = 'rgba(156,132,222,.55)'; x.fillRect(80, HZ, W - 160, 3);   // horizon line
+  x.save(); x.strokeStyle = 'rgba(244,249,255,.55)'; x.lineWidth = 1.5;
+  for(let nx = 130; nx <= 950; nx += 16){ x.beginPath(); x.moveTo(nx, HZ - 40); x.lineTo(nx, HZ); x.stroke(); }
+  for(let ny = HZ - 40; ny <= HZ; ny += 13){ x.beginPath(); x.moveTo(126, ny); x.lineTo(954, ny); x.stroke(); }
+  x.fillStyle = '#F4F9FF'; x.fillRect(120, HZ - 44, 840, 4); x.fillRect(116, HZ - 52, 8, 84); x.fillRect(956, HZ - 52, 8, 84); x.restore();
+  let g;
 
   // header
-  font(800, 18); x.letterSpacing = '6px'; text('FAMILY BADMINTON · SESSION #3 · RESULTS', W / 2, 92, 'center', C.lilac); x.letterSpacing = '0px';
-  font(400, 104, 'R'); x.save(); x.shadowColor = 'rgba(255,255,255,.95)'; x.shadowOffsetY = 4; x.shadowBlur = 0;
-  g = x.createLinearGradient(W / 2 - 330, 0, W / 2 + 330, 0); g.addColorStop(0, C.coral); g.addColorStop(.5, C.pink); g.addColorStop(1, C.lilac);
-  x.textAlign = 'center'; x.fillStyle = g; x.fillText('Sunset Smash', W / 2, 405); x.restore();
-  font(700, 21); text('Saturday 21 November 2026 · Andalas Sports Complex', W / 2, 446, 'center', C.ink2);
+  font(800, 18); x.letterSpacing = '6px'; text('FAMILY BADMINTON · SESSION #4 · RESULTS', W / 2, 92, 'center', '#DCE9F7'); x.letterSpacing = '0px';
+  font(400, 104, 'R'); x.save(); x.shadowColor = 'rgba(20,35,60,.45)'; x.shadowOffsetY = 5; x.shadowBlur = 0;
+  g = x.createLinearGradient(W / 2 - 330, 0, W / 2 + 330, 0); g.addColorStop(0, '#FFFFFF'); g.addColorStop(.55, '#BDEBFF'); g.addColorStop(1, '#FFE3A1');
+  x.textAlign = 'center'; x.fillStyle = g; x.fillText('Monsoon Rally', W / 2, 405); x.restore();
+  font(700, 21); text('Thursday 10 December 2026 · Andalas Sports Complex', W / 2, 446, 'center', C.ink);
 
   // champion
   const champ = st.list[0]; const joint = st.list.filter(p => p.rank === 1);
   let Y = 490; card(60, Y, 960, 250, true);
-  x.save(); x.beginPath(); x.arc(170, Y + 125, 78, 0, 7); x.fillStyle = grad(Y + 47, Y + 203, [[0, '#FFE7A3'], [.6, '#FFCDB5'], [1, '#F8BBD0']]);
-  x.shadowColor = 'rgba(255,170,150,.55)'; x.shadowBlur = 30; x.fill(); x.restore();
+  x.save(); x.beginPath(); x.arc(170, Y + 125, 78, 0, 7); x.fillStyle = grad(Y + 47, Y + 203, [[0, '#BDEBFF'], [.6, '#9FD3F2'], [1, '#C3CBF5']]);
+  x.shadowColor = 'rgba(80,160,220,.5)'; x.shadowBlur = 30; x.fill(); x.restore();
   font(400, 70, 'R'); text('1', 170, Y + 150, 'center', C.ink);
   font(800, 17); x.letterSpacing = '6px'; text(joint.length > 1 ? 'JOINT CHAMPIONS' : 'CHAMPION OF THE NIGHT', 286, Y + 62, 'left', C.coral); x.letterSpacing = '0px';
   font(400, joint.length > 1 ? 62 : 86, 'R'); g = x.createLinearGradient(284, 0, 900, 0); g.addColorStop(0, C.coral); g.addColorStop(1, C.lilac);
@@ -535,7 +539,7 @@ async function drawPoster(){
   // podium 2 + 3
   Y += 272;
   const rest = st.list.filter(p => p.rank !== 1);
-  [[rest[0], 60, '#C9B6F2'], [rest[1], 552, '#A8E6CF']].forEach(([p, X, dot]) => { if(!p) return; card(X, Y, 468, 108);
+  [[rest[0], 60, '#C3CBF5'], [rest[1], 552, '#B4EBD9']].forEach(([p, X, dot]) => { if(!p) return; card(X, Y, 468, 108);
     x.beginPath(); x.arc(X + 46, Y + 54, 30, 0, 7); x.fillStyle = dot; x.fill();
     font(400, 38, 'R'); text(String(p.rank), X + 46, Y + 67, 'center', C.ink);
     font(400, 40, 'R'); text(fit(p.name, 330), X + 94, Y + 56, 'left');
@@ -546,12 +550,12 @@ async function drawPoster(){
   Y += 24;
   const [mw, ml, ms] = H.beat(H.motn), [bw, bl, bs] = H.beat(H.big);
   const cards = [
-    ['MATCH OF THE NIGHT · R' + (H.motn.i + 1), ms, `${mw.join(' & ')} beat ${ml.join(' & ')}`, Math.max(H.motn.a, H.motn.b) > 21 ? 'Went past 21' : `Decided by ${H.motn.margin} point${H.motn.margin === 1 ? '' : 's'}`, ['#FFCDB5', '#F8BBD0']],
-    ['BIGGEST WIN · R' + (H.big.i + 1), bs, `${bw.join(' & ')} beat ${bl.join(' & ')}`, `A ${H.big.margin}-point statement`, ['#C9B6F2', '#BFE2F6']],
-    ['BEST PARTNERSHIP', H.pair.names.join(' & '), H.pair.w === H.pair.p ? `Unbeaten together · ${H.pair.w} from ${H.pair.p}` : `${H.pair.w} wins from ${H.pair.p} together`, `${sg(H.pair.diff)} points across their games`, ['#A8E6CF', '#BFE2F6']],
+    ['MATCH OF THE NIGHT · R' + (H.motn.i + 1), ms, `${mw.join(' & ')} beat ${ml.join(' & ')}`, Math.max(H.motn.a, H.motn.b) > 21 ? 'Went past 21' : `Decided by ${H.motn.margin} point${H.motn.margin === 1 ? '' : 's'}`, ['#BFE3F5', '#3BB3C3']],
+    ['BIGGEST WIN · R' + (H.big.i + 1), bs, `${bw.join(' & ')} beat ${bl.join(' & ')}`, `A ${H.big.margin}-point statement`, ['#C3CBF5', '#5B6BD6']],
+    ['BEST PARTNERSHIP', H.pair.names.join(' & '), H.pair.w === H.pair.p ? `Unbeaten together · ${H.pair.w} from ${H.pair.p}` : `${H.pair.w} wins from ${H.pair.p} together`, `${sg(H.pair.diff)} points across their games`, ['#B4EBD9', '#1E9470']],
     H.unlucky
-      ? ['UNLUCKIEST RECORD', H.unlucky.name, `${H.unlucky.w}–${H.unlucky.l} record, yet ${sg(H.unlucky.diff)} on points`, `${H.unlucky.pf} points scored`, ['#FFE7A3', '#FFCDB5']]
-      : ['TOP SCORER', H.top.name, `${H.top.pf} points scored`, `Across ${H.top.played} games`, ['#FFE7A3', '#FFCDB5']],
+      ? ['UNLUCKIEST RECORD', H.unlucky.name, `${H.unlucky.w}–${H.unlucky.l} record, yet ${sg(H.unlucky.diff)} on points`, `${H.unlucky.pf} points scored`, ['#FFE3A1', '#FFC857']]
+      : ['TOP SCORER', H.top.name, `${H.top.pf} points scored`, `Across ${H.top.played} games`, ['#FFE3A1', '#FFC857']],
   ];
   cards.forEach(([k, v, t1, t2, bar], n) => {
     const X = n % 2 ? 552 : 60, YY = Y + Math.floor(n / 2) * 186;
@@ -572,7 +576,7 @@ async function drawPoster(){
   x.letterSpacing = '0px';
   st.list.forEach((p, k) => {
     const ry = Y + 40 + k * rowH;
-    x.fillStyle = 'rgba(201,182,242,.35)'; x.fillRect(84, ry, 912, 1);
+    x.fillStyle = 'rgba(150,180,215,.35)'; x.fillRect(84, ry, 912, 1);
     font(400, 24, 'R'); text(String(p.rank), 98, ry + 31, 'left', C.coral1);
     font(700, 21); text(p.name + (NEW_PLAYER && p.name === NEW_PLAYER ? '  · new' : ''), 146, ry + 30, 'left', k === 0 ? C.coral : C.ink);
     text(String(p.played), 700, ry + 30, 'center'); text(`${p.w}–${p.l}`, 820, ry + 30, 'center'); text(sg(p.diff) || '0', 940, ry + 30, 'center');
@@ -582,7 +586,7 @@ async function drawPoster(){
   Y += th + 44;
   const close2 = st.games.filter(gm => gm.margin <= 2).length;
   const chips = [`${st.games.length} games`, `${st.points} points`, `${close2} decided by 2 or fewer`];
-  const chipBg = ['#FFE7A3', '#F8BBD0', '#C9B6F2'];
+  const chipBg = ['#BFE3F5', '#C3CBF5', '#FFE3A1'];
   font(700, 19); const widths = chips.map(c => x.measureText(c).width + 44); let cx = (W - widths.reduce((a, b) => a + b + 14, -14)) / 2;
   chips.forEach((c, n) => { x.save(); rr(cx, Y - 30, widths[n], 44, 22); x.fillStyle = chipBg[n]; x.globalAlpha = .7; x.fill(); x.restore();
     text(c, cx + widths[n] / 2, Y - 1, 'center', C.ink); cx += widths[n] + 14; });
@@ -597,7 +601,7 @@ async function drawPoster(){
     font(700, 16); text('BONUS GAMES · NOT COUNTED', W / 2, Y + 76, 'center', C.lilac);
     font(500, 17); text(fit(line, 960), W / 2, Y + 102, 'center', C.ink2);
   }
-  font(400, 24, 'R'); text('See you at the next session ☀', W / 2, Y + (extra.length ? 148 : 84), 'center', C.pink);
+  font(400, 24, 'R'); text('See you at the next session ☂', W / 2, Y + (extra.length ? 148 : 84), 'center', C.pink);
   return cv;
 }
 async function openPoster(){
@@ -607,10 +611,10 @@ async function openPoster(){
     const blob = await new Promise(r => cv.toBlob(r, 'image/png'));
     const url = URL.createObjectURL(blob);
     $('posterImg').src = url; $('savePoster').href = url;
-    const file = new File([blob], 'Sunset-Smash-Results.png', { type:'image/png' });
+    const file = new File([blob], 'Monsoon-Rally-Results.png', { type:'image/png' });
     const canShare = navigator.canShare && navigator.canShare({ files:[file] });
     $('sharePoster').style.display = canShare ? '' : 'none';
-    $('sharePoster').onclick = () => navigator.share({ files:[file], title:'Sunset Smash results' }).catch(() => {});
+    $('sharePoster').onclick = () => navigator.share({ files:[file], title:'Monsoon Rally results' }).catch(() => {});
     $('modal').classList.add('open');
   } finally { btn.disabled = false; btn.textContent = "🎨 Generate tonight's poster"; }
 }
@@ -638,7 +642,7 @@ async function boot(){
     onValue(ref(db, DB_PATH), snap => {
       const all = snap.val() || {};
       const merged = {};
-      for(const k in all) if(k.startsWith('n3b')) merged[k] = all[k];
+      for(const k in all) if(k.startsWith('n4b')) merged[k] = all[k];
       for(const k in local) if(local[k].pend) merged[k] = clean(local[k]);
       scores = merged;
       for(const k in merged) local[k] = { ...merged[k], pend: !!(local[k] && local[k].pend) };

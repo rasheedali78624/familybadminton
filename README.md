@@ -167,3 +167,11 @@ When a session is over, copy `family/index.html` to `family-night-N.html` (make 
   or two are played (the standings and poster then say who played how many).
   "Generate tonight's poster" draws the results poster on the phone (share or save). Scores under
   `familyNight/scores/n3b0` … `n3b14` (the six-player plan used `n3r`); the existing rules already allow them.
+
+  Archived read-only at `family-session-3.html`.
+
+- **Session #4 · Monsoon Rally (Thu 10 Dec 2026, 5–7 PM, Andalas Sports Complex):** the usual five, rainy-evening theme
+  (animated rain, lightning flash, umbrella). Same fair 15-round format as Session #3 with the players placed in different
+  slots, so no round repeats Sunset Smash: main event of 10 rounds (everyone plays 8, rests 2, partners each other twice),
+  then a bonus set where every game counts. Planned at 9.5 min a round (main event ≈ 6:35 PM). Scores under
+  `familyNight/scores/n4b0` … `n4b14`.
