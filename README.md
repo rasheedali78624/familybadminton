@@ -170,8 +170,8 @@ When a session is over, copy `family/index.html` to `family-night-N.html` (make 
 
   Archived read-only at `family-session-3.html`.
 
-- **Session #4 · Monsoon Rally (Thu 10 Dec 2026, 5–7 PM, Andalas Sports Complex):** the usual five, rainy-evening theme
-  (animated rain, lightning flash, umbrella). Same fair 15-round format as Session #3 with the players placed in different
+- **Session #4 · Monsoon Rally (Thu 10 Dec 2026, 8–10 PM, Andalas Sports Complex):** the usual five, monsoon-night theme
+  (floodlights, animated rain and window drops, lightning bolt, a shuttle flying over a wet, reflective court). Same fair 15-round format as Session #3 with the players placed in different
   slots, so no round repeats Sunset Smash: main event of 10 rounds (everyone plays 8, rests 2, partners each other twice),
-  then a bonus set where every game counts. Planned at 9.5 min a round (main event ≈ 6:35 PM). Scores under
+  then a bonus set where every game counts. Planned at 9.5 min a round (main event ≈ 9:35 PM). Scores under
   `familyNight/scores/n4b0` … `n4b14`.
