@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#DCCDF6">
+<title>Sunset Smash (archive) · Family Badminton</title>
+<meta property="og:title" content="Sunset Smash · Family Badminton ☀️">
+<meta property="og:description" content="Sat 21 Nov · 5–7 PM · Andalas Sports Complex. Five players, ten rounds, live scores.">
+<meta property="og:image" content="https://rasheedali78624.github.io/familybadminton/family/sunset-smash.jpg?v=5">
+<meta property="og:url" content="https://rasheedali78624.github.io/familybadminton/family-session-3.html">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Righteous&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#FFF8F2; --ink:#3D3352; --ink2:#6B6283; --faint:#A69BBA;
+    --card:#FFFFFF; --line:#EFE5F4; --line2:#E6DAF0;
+    --peach:#FFCDB5; --coral:#FF8A7A; --coral2:#F26B5E; --pink:#F8BBD0; --lilac:#C9B6F2; --lilac2:#9C84DE;
+    --sky:#BFE2F6; --mint:#A8E6CF; --mint2:#2E9C78; --butter:#FFE7A3; --red:#E5534B;
+    --sun0:#FFF3C4; --sun1:#FFD3B0; --sun2:#F9AFC8;
+  }
+  *{ box-sizing:border-box; }
+  html{ -webkit-text-size-adjust:100%; }
+  body{ margin:0; font-family:Inter, system-ui, sans-serif; color:var(--ink); background:var(--bg); min-height:100vh; overflow-x:hidden; }
+  a{ color:var(--lilac2); }
+
+  /* ── hero: a pastel sun setting behind the net ── */
+  .hero{ position:relative; overflow:hidden; text-align:center; padding:42px 18px 0;
+    background:linear-gradient(180deg, #CFE3F8 0%, #DCCDF6 34%, #F8C9DB 66%, #FFD9C4 88%, var(--bg) 100%); }
+  .cloud{ position:absolute; border-radius:999px; background:rgba(255,255,255,.55); filter:blur(1px); }
+  .cloud.c1{ width:150px; height:34px; left:-30px; top:70px; } .cloud.c2{ width:110px; height:26px; right:-20px; top:130px; } .cloud.c3{ width:80px; height:20px; left:18%; top:210px; opacity:.7; }
+  .eyebrow{ position:relative; font-size:12.5px; font-weight:800; letter-spacing:4px; color:var(--lilac2); text-transform:uppercase; }
+  h1{ position:relative; font-family:Righteous, Inter, sans-serif; font-weight:400; font-size:clamp(46px, 13vw, 76px); line-height:.95; margin:10px 0 4px;
+    background:linear-gradient(90deg, var(--coral2) 0%, #E2709E 50%, var(--lilac2) 100%); -webkit-background-clip:text; background-clip:text; color:transparent;
+    filter:drop-shadow(0 3px 0 rgba(255,255,255,.85)); }
+  .session{ position:relative; font-weight:700; color:var(--ink2); font-size:15px; letter-spacing:.3px; }
+  .meta{ position:relative; display:flex; flex-wrap:wrap; justify-content:center; gap:7px 8px; margin:16px auto 0; max-width:520px; }
+  .chip{ font-size:12.5px; font-weight:700; padding:7px 11px; border-radius:999px; background:rgba(255,255,255,.72); border:1px solid rgba(255,255,255,.9); color:var(--ink); white-space:nowrap; box-shadow:0 2px 8px rgba(120,90,160,.08); }
+  .newbie{ position:relative; display:inline-flex; align-items:center; gap:8px; margin-top:14px; padding:7px 14px; border-radius:999px;
+    background:linear-gradient(90deg, var(--mint), #BDE9F7); color:#245E4C; font-weight:800; font-size:13px; letter-spacing:.3px; box-shadow:0 6px 16px rgba(46,156,120,.18); }
+  .scene{ position:relative; height:170px; margin-top:10px; }
+  .meta, .newbie, .eyebrow, h1, .session{ z-index:2; }
+  .sun{ position:absolute; left:50%; bottom:-14px; width:200px; height:200px; margin-left:-100px; border-radius:50%;
+    background:linear-gradient(180deg, var(--sun0) 0%, var(--sun1) 50%, var(--sun2) 100%);
+    -webkit-mask-image:linear-gradient(180deg,#000 0 52%,transparent 52% 56%,#000 56% 63%,transparent 63% 68%,#000 68% 74%,transparent 74% 80%,#000 80% 85%,transparent 85% 92%,#000 92%);
+            mask-image:linear-gradient(180deg,#000 0 52%,transparent 52% 56%,#000 56% 63%,transparent 63% 68%,#000 68% 74%,transparent 74% 80%,#000 80% 85%,transparent 85% 92%,#000 92%);
+    box-shadow:0 0 70px rgba(255,190,160,.7); animation:sunset 2.4s cubic-bezier(.2,.7,.2,1) both; }
+  @keyframes sunset{ from{ transform:translateY(-40px); } }
+  .ground{ position:absolute; left:0; right:0; bottom:0; height:30px; background:var(--bg); }
+  .net{ position:absolute; left:8%; right:8%; bottom:30px; height:44px; border-top:3px solid #8F81B3;
+    background:repeating-linear-gradient(90deg, rgba(143,129,179,.55) 0 2px, transparent 2px 12px), repeating-linear-gradient(0deg, rgba(143,129,179,.55) 0 2px, transparent 2px 12px); }
+  .net::before, .net::after{ content:""; position:absolute; bottom:-30px; width:6px; height:84px; border-radius:3px; background:#8F81B3; }
+  .net::before{ left:-3px; } .net::after{ right:-3px; }
+
+  /* ── layout ── */
+  main{ max-width:600px; margin:0 auto; padding:0 16px 40px; }
+  .status{ display:flex; align-items:center; justify-content:center; gap:8px; font-size:12.5px; color:var(--ink2); padding:14px 0 4px; text-align:center; }
+  .dot{ width:9px; height:9px; border-radius:50%; background:var(--mint2); flex:none; animation:pulse 1.8s infinite; }
+  .dot.err{ background:var(--red); animation:none; }
+  @keyframes pulse{ 0%{ box-shadow:0 0 0 0 rgba(46,156,120,.5); } 70%{ box-shadow:0 0 0 8px rgba(46,156,120,0); } 100%{ box-shadow:0 0 0 0 rgba(46,156,120,0); } }
+  .title{ font-family:Righteous, Inter, sans-serif; font-size:26px; color:var(--coral2); text-align:center; margin:30px 0 4px; font-weight:400; }
+  .sub{ text-align:center; font-size:13px; color:var(--ink2); margin-bottom:14px; line-height:1.5; }
+
+  /* players: each has a pastel colour */
+  .players{ display:grid; grid-template-columns:repeat(5, 1fr); gap:6px; margin-top:12px; }
+  .pl{ text-align:center; }
+  .av{ width:46px; height:46px; margin:0 auto; border-radius:50%; display:grid; place-items:center; font-family:Righteous, Inter, sans-serif; font-size:20px; color:var(--ink);
+    background:var(--c, var(--peach)); box-shadow:0 0 0 3px #fff, 0 4px 12px rgba(120,90,160,.15); transition:opacity .3s, filter .3s; }
+  .pl.lead .av{ box-shadow:0 0 0 3px #fff, 0 0 0 6px var(--coral), 0 6px 16px rgba(255,138,122,.35); }
+  .pl.rest .av{ filter:saturate(.3); opacity:.55; }
+  .pl .nm{ font-size:12.5px; font-weight:800; margin-top:7px; }
+  .pl .rec{ font-size:11px; color:var(--ink2); font-variant-numeric:tabular-nums; }
+  .pl.rest .nm::after{ content:" 💤"; font-size:10px; }
+
+  /* pace */
+  .pace{ display:flex; gap:12px; align-items:center; margin-top:18px; padding:12px 14px; border-radius:16px; font-size:13px; line-height:1.45; color:var(--ink);
+    background:linear-gradient(135deg, #FFF3CF, #FFE4EC); border:1px solid #FBE3B8; }
+  .pace .ico{ font-size:22px; } .pace b{ color:var(--coral2); }
+  .pace.warn{ border-color:#F7B4AE; background:linear-gradient(135deg, #FFE1DD, #FFE9F0); }
+
+  /* sets + rounds */
+  .set-head{ display:flex; align-items:center; gap:10px; margin:26px 0 8px; }
+  .set-num{ font-family:Righteous, Inter, sans-serif; font-size:14px; color:var(--ink); padding:5px 12px 4px; border-radius:999px; background:var(--setc, var(--butter)); white-space:nowrap; }
+  .set-name{ font-family:Righteous, Inter, sans-serif; font-size:20px; white-space:nowrap; color:var(--ink); }
+  .set-line{ flex:1; height:2px; border-radius:2px; background:linear-gradient(90deg, var(--setc, var(--butter)), transparent); }
+  .pips{ display:flex; gap:4px; } .pip{ width:8px; height:8px; border-radius:50%; background:var(--line2); } .pip.on{ background:var(--coral); }
+  .set-note{ font-size:12px; color:var(--ink2); margin:-2px 0 10px; }
+  .list{ display:flex; flex-direction:column; gap:12px; }
+  .card{ position:relative; overflow:hidden; background:var(--card); border:1px solid var(--line); border-radius:18px; padding:14px 16px 12px; box-shadow:0 6px 20px rgba(120,90,160,.10); }
+  .card::before{ content:""; position:absolute; left:0; top:0; bottom:0; width:5px; background:linear-gradient(180deg, var(--peach), var(--lilac)); }
+  .card.done::before{ background:linear-gradient(180deg, var(--mint), var(--sky)); }
+  .card.now{ border-color:var(--coral); box-shadow:0 0 0 3px rgba(255,138,122,.18), 0 8px 22px rgba(255,138,122,.18); }
+  .top{ display:flex; justify-content:space-between; align-items:center; margin-bottom:8px; gap:8px; }
+  .badge{ font-weight:800; font-size:12px; padding:4px 11px; border-radius:999px; letter-spacing:.6px; color:var(--lilac2); background:#F3EEFC; }
+  .card.now .badge{ background:var(--coral); color:#fff; }
+  .tag{ font-size:11px; font-weight:800; letter-spacing:1px; text-transform:uppercase; }
+  .tag.now{ color:var(--coral2); } .tag.next{ color:var(--ink2); } .tag.done{ color:var(--mint2); }
+  .time{ font-size:12.5px; color:var(--ink2); font-weight:600; font-variant-numeric:tabular-nums; }
+  .team{ display:flex; align-items:center; justify-content:space-between; gap:10px; padding:6px 0; }
+  .tn{ font-size:16px; font-weight:600; flex:1; min-width:0; color:var(--ink); }
+  .team.win .tn{ color:var(--mint2); font-weight:800; } .team.lose .tn{ color:var(--faint); }
+  .score{ width:60px; text-align:center; font-size:20px; font-weight:800; padding:8px 0; border-radius:12px; border:1.5px solid var(--line2); background:#FBF8FF; color:var(--ink); font-family:inherit; -moz-appearance:textfield; }
+  .score::-webkit-inner-spin-button, .score::-webkit-outer-spin-button{ -webkit-appearance:none; margin:0; }
+  .score:focus{ outline:none; border-color:var(--coral); box-shadow:0 0 0 3px rgba(255,138,122,.22); }
+  .team.win .score{ border-color:var(--mint); background:#EFFAF5; color:var(--mint2); }
+  .vs{ display:flex; align-items:center; gap:10px; font-size:10.5px; color:var(--faint); font-weight:800; letter-spacing:2px; }
+  .vs::before, .vs::after{ content:""; flex:1; height:1px; background:var(--line); }
+  .rest{ font-size:12px; color:var(--ink2); margin-top:6px; } .rest b{ color:var(--lilac2); font-weight:700; }
+  .checkpoint{ text-align:center; font-size:12.5px; color:var(--ink2); border:1.5px dashed var(--lilac); border-radius:14px; padding:9px 12px; margin:14px 0 2px; background:#F7F2FE; }
+
+  /* standings */
+  .locked{ text-align:center; font-size:13px; color:var(--ink2); line-height:1.55; background:#fff; border:1.5px dashed var(--line2); border-radius:18px; padding:20px 18px; }
+  .locked b{ color:var(--coral2); }
+  .table{ background:var(--card); border:1px solid var(--line); border-radius:18px; padding:4px 14px; box-shadow:0 6px 20px rgba(120,90,160,.10); }
+  .tr{ display:grid; grid-template-columns:30px 1fr 44px 56px 56px; align-items:center; gap:4px; padding:10px 0; border-bottom:1px solid var(--line); font-size:14.5px; font-weight:700; }
+  .tr:last-child{ border-bottom:0; }
+  .tr.h{ font-size:10.5px; letter-spacing:1.5px; color:var(--faint); font-weight:800; padding:9px 0; }
+  .tr span:nth-child(n+3){ text-align:center; font-variant-numeric:tabular-nums; }
+  .tr .rk{ font-family:Righteous, Inter, sans-serif; color:var(--coral); font-size:17px; }
+  .tr.first .nm{ color:var(--coral2); }
+  .counted{ text-align:center; font-size:12px; color:var(--faint); margin-top:8px; }
+
+  /* poster */
+  .poster-box{ margin-top:30px; text-align:center; padding:20px 16px; border-radius:20px; background:linear-gradient(135deg, #F1EAFD, #FFE6EE); border:1px solid #EADCF6; }
+  .btn{ display:inline-flex; align-items:center; justify-content:center; gap:10px; min-height:52px; padding:0 24px; border:0; border-radius:999px; cursor:pointer; text-decoration:none;
+    font:800 15px Inter, sans-serif; letter-spacing:.4px; color:#fff; background:linear-gradient(90deg, var(--coral), #EE8FB5 55%, var(--lilac2)); box-shadow:0 8px 20px rgba(238,143,181,.35); }
+  .btn[disabled]{ opacity:.45; cursor:not-allowed; box-shadow:none; }
+  .btn.ghost{ background:#fff; color:var(--ink); border:1.5px solid var(--line2); box-shadow:none; }
+  .poster-box p{ font-size:12.5px; color:var(--ink2); margin:10px 0 0; line-height:1.5; }
+  .modal{ position:fixed; inset:0; z-index:50; background:rgba(61,51,82,.86); display:none; flex-direction:column; align-items:center; justify-content:flex-start; padding:18px 14px calc(18px + env(safe-area-inset-bottom)); overflow:auto; }
+  .modal.open{ display:flex; }
+  .modal img{ width:min(100%, 460px); height:auto; border-radius:14px; box-shadow:0 20px 50px rgba(0,0,0,.35); }
+  .modal .row{ display:flex; flex-wrap:wrap; justify-content:center; gap:10px; margin:14px 0 6px; }
+  .modal .hint{ font-size:12.5px; color:#EDE6F7; text-align:center; max-width:420px; }
+
+  footer{ text-align:center; font-size:12.5px; color:var(--faint); padding:34px 20px 10px; line-height:1.7; }
+  footer a{ color:var(--ink2); }
+  @media (max-width:380px){ .tn{ font-size:15px; } .av{ width:40px; height:40px; font-size:18px; } .pl .nm{ font-size:11.5px; } }
+  @media (prefers-reduced-motion: reduce){ .sun, .dot{ animation:none; } }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="cloud c1"></div><div class="cloud c2"></div><div class="cloud c3"></div>
+  <div class="eyebrow">Family Badminton · Session #3</div>
+  <h1>Sunset Smash</h1>
+  <div class="session">Five players · ten rounds · one golden hour</div>
+  <div class="meta">
+    <span class="chip">📅 Sat, 21 Nov 2026</span>
+    <span class="chip">🕔 5:00 – 7:00 PM</span>
+    <span class="chip">📍 Andalas Sports Complex</span>
+    <span class="chip">🏸 First to 21</span>
+  </div>
+  <div class="scene" aria-hidden="true"><div class="sun"></div><div class="net"></div><div class="ground"></div></div>
+</header>
+
+<main>
+  <div class="status"><span class="dot" id="statusDot"></span><span id="statusText">Warming up&hellip;</span></div>
+  <div class="players" id="players"></div>
+  <div id="pace"></div>
+
+  <div class="title">Match by Match</div>
+  <div class="sub">Final scores from Sat 21 Nov (read-only).<br>
+    Each round 4 play and 1 rests. In the main 10 rounds everyone plays 8 and rests 2: once in every set, never twice in a row.</div>
+  <div id="list"></div>
+
+  <div class="title">☀️ Standings</div>
+  <div class="sub" id="standSub">Counted after each complete set, so everyone has played the same number of games</div>
+  <div id="stand"></div>
+
+  <div class="poster-box">
+    <button class="btn" id="makePoster" disabled>🎨 Generate the results poster</button>
+    <p id="posterNote">Unlocks after the first complete set. It builds a results poster from the real scores: champion, podium, highlights and the full table.</p>
+  </div>
+</main>
+
+<footer>
+    This is the archive of Session #3 (final results). <a href="family/">Go to the latest session →</a><br>Past sessions: <a href="family-night-2.html">#2 Diwali Edition</a> · <a href="family-night-1.html">#1</a>
+</footer>
+
+<div class="modal" id="modal" role="dialog" aria-label="Poster preview">
+  <img id="posterImg" alt="Sunset Smash results poster">
+  <div class="row">
+    <button class="btn" id="sharePoster">📤 Share</button>
+    <a class="btn ghost" id="savePoster" download="Sunset-Smash-Results.png">⬇️ Save image</a>
+    <button class="btn ghost" id="closePoster">Close</button>
+  </div>
+  <div class="hint">On iPhone you can also press and hold the poster, then tap “Save to Photos”.</div>
+</div>
+
+<script type="module">
+// ─────────────────────────────────────────────────────────────
+//  Sunset Smash · Family Badminton Session #3 · Sat 21 Nov 2026
+// ─────────────────────────────────────────────────────────────
+const firebaseConfig = {
+  apiKey: "AIzaSyA9NZSPbMVI0KuvfSMKxmDRiZA7ToKdk4U",
+  authDomain: "pemberani-badminton.firebaseapp.com",
+  databaseURL: "https://pemberani-badminton-default-rtdb.asia-southeast1.firebasedatabase.app",
+  projectId: "pemberani-badminton",
+  storageBucket: "pemberani-badminton.firebasestorage.app",
+  messagingSenderId: "140352380730",
+  appId: "1:140352380730:web:da3333873dc4115ec13a03"
+};
+// Same node as the earlier family nights (the database rules already allow it).
+// This session's keys are "n3b0" … "n3b14" (the six-player plan used "n3r"), so earlier nights stay untouched.
+const DB_PATH = 'familyNight/scores';
+const KEY = i => 'n3b' + i;
+const LOCAL = 'fn3b-scores';
+
+const START = { h: 17, m: 0 };     // 5:00 PM first serve
+const END   = { h: 19, m: 0 };     // 7:00 PM court booking ends
+const SLOT_MIN = 9;                // last session averaged ~9 minutes per round
+const PER_SET = 5;
+const MAIN = 10;                   // the main event: 2 sets; set 3 is a bonus
+
+const PLAYERS = ["Mama", "Kishan", "Jishnu", "Rasheed", "Geeta"];
+const NEW_PLAYER = null;
+const PCOL = { Mama:"#FFCDB5", Kishan:"#A8E6CF", Jishnu:"#BFE2F6", Rasheed:"#C9B6F2", Geeta:"#F8BBD0" };
+const SETCOL = ["#FFE7A3", "#FFCDB5", "#C9B6F2"];
+// 15 rounds, checked by script. Main event = rounds 1–10: everyone plays 8 and rests 2 (once per set,
+// never twice in a row), every two players partner exactly twice and face each other exactly 4 times.
+// Bonus set = rounds 11–15: after it, everyone has played 12, rested 3, partnered each other 3 times.
+const rounds = [
+  { a:["Mama","Rasheed"], b:["Jishnu","Kishan"], sit:["Geeta"] },
+  { a:["Kishan","Mama"], b:["Geeta","Rasheed"], sit:["Jishnu"] },
+  { a:["Kishan","Rasheed"], b:["Geeta","Jishnu"], sit:["Mama"] },
+  { a:["Jishnu","Mama"], b:["Geeta","Rasheed"], sit:["Kishan"] },
+  { a:["Geeta","Mama"], b:["Jishnu","Kishan"], sit:["Rasheed"] },
+
+  { a:["Mama","Rasheed"], b:["Geeta","Kishan"], sit:["Jishnu"] },
+  { a:["Jishnu","Mama"], b:["Kishan","Rasheed"], sit:["Geeta"] },
+  { a:["Geeta","Kishan"], b:["Jishnu","Rasheed"], sit:["Mama"] },
+  { a:["Kishan","Mama"], b:["Geeta","Jishnu"], sit:["Rasheed"] },
+  { a:["Geeta","Mama"], b:["Jishnu","Rasheed"], sit:["Kishan"] },
+
+  { a:["Jishnu","Mama"], b:["Geeta","Kishan"], sit:["Rasheed"] },
+  { a:["Geeta","Mama"], b:["Kishan","Rasheed"], sit:["Jishnu"] },
+  { a:["Mama","Rasheed"], b:["Geeta","Jishnu"], sit:["Kishan"] },
+  { a:["Jishnu","Kishan"], b:["Geeta","Rasheed"], sit:["Mama"] },
+  { a:["Kishan","Mama"], b:["Jishnu","Rasheed"], sit:["Geeta"] },
+];
+const SETS = [
+  { name:"Golden Hour", note:"Everyone rests once." },
+  { name:"Sunset",      note:"Everyone rests once. After this set everyone has played 8, rested 2 and partnered each other twice: the main event ends here." },
+  { name:"Twilight · bonus", note:"Bonus set: only start it if the pace tracker says it fits before 7:00, and play as many rounds as time allows. Every bonus game counts, even if you only manage one or two.", bonus:true },
+];
+const N = rounds.length;
+
+let ref, onValue, update, db = null;
+let scores = {};
+let prevDone = null;
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const amp = t => t.map(esc).join(' &amp; ');
+const fmtClock = d => d.toLocaleTimeString('en-MY', { hour:'numeric', minute:'2-digit' });
+function plannedTime(i){
+  const mins = START.h*60 + START.m + i*SLOT_MIN;
+  const d = new Date(); d.setHours(Math.floor(mins/60), mins%60, 0, 0);
+  return fmtClock(d);
+}
+const filled = v => v !== '' && v !== undefined && v !== null && !isNaN(Number(v));
+function result(i){
+  const s = scores[KEY(i)];
+  if(!s || !filled(s.a) || !filled(s.b) || s.a === '' || s.b === '' || Number(s.a) === Number(s.b)) return null;
+  return { a:Number(s.a), b:Number(s.b), aWin:Number(s.a) > Number(s.b), t:s.t || null };
+}
+const doneCount = () => rounds.reduce((n,_,i) => n + (result(i) ? 1 : 0), 0);
+const firstOpen = () => rounds.findIndex((_,i) => !result(i));
+// complete sets only, so everyone has played the same number of games
+const completeSets = () => SETS.map((_, s) => Array.from({ length: PER_SET }, (_, k) => k).every(k => result(s*PER_SET + k))).map((ok, s) => ok ? s : -1).filter(s => s >= 0);
+function setStatus(ok, text){ $('statusDot').classList.toggle('err', !ok); $('statusText').textContent = text; }
+
+// ── players strip ──
+function renderPlayers(){
+  const tally = Object.fromEntries(PLAYERS.map(p => [p, { w:0, l:0 }]));
+  rounds.forEach((r,i) => { const res = result(i); if(!res) return;
+    r.a.forEach(p => res.aWin ? tally[p].w++ : tally[p].l++); r.b.forEach(p => res.aWin ? tally[p].l++ : tally[p].w++); });
+  const maxW = Math.max(0, ...PLAYERS.map(p => tally[p].w));
+  const open = firstOpen(); const resting = open >= 0 ? rounds[open].sit : [];
+  $('players').innerHTML = PLAYERS.map(p => `<div class="pl ${maxW > 0 && tally[p].w === maxW ? 'lead' : ''} ${resting.includes(p) ? 'rest' : ''} ${p === NEW_PLAYER ? 'new' : ''}">
+    <div class="av" style="--c:${PCOL[p]}">${esc(p[0])}</div><div class="nm">${esc(p)}</div><div class="rec">${tally[p].w}W – ${tally[p].l}L</div></div>`).join('');
+}
+
+// ── rounds ──
+function render(){
+  const open = firstOpen();
+  let html = '';
+  rounds.forEach((r, i) => {
+    const s = Math.floor(i / PER_SET);
+    if(i % PER_SET === 0){
+      const pips = Array.from({ length: PER_SET }, (_, k) => k).map(k => `<span class="pip ${result(s*PER_SET+k) ? 'on' : ''}"></span>`).join('');
+      html += `<div class="set-head" style="--setc:${SETCOL[s]}"><span class="set-num">Set ${s+1}</span><span class="set-name">${SETS[s].name}</span><span class="set-line"></span><span class="pips">${pips}</span></div>
+        <div class="set-note">${SETS[s].note}</div><div class="list">`;
+    }
+    const sc = scores[KEY(i)] || {};
+    const sa = filled(sc.a) ? sc.a : '', sb = filled(sc.b) ? sc.b : '';
+    const res = result(i);
+    const aC = res ? (res.aWin ? 'win' : 'lose') : '', bC = res ? (res.aWin ? 'lose' : 'win') : '';
+    const state = res ? 'done' : (i === open ? 'now' : (i === open + 1 ? 'next' : ''));
+    const tag = state === 'now' ? '<span class="tag now">● On court</span>' : state === 'next' ? '<span class="tag next">Up next</span>' : state === 'done' ? '<span class="tag done">Final</span>' : '';
+    html += `<div class="card ${state}" id="card-${i}">
+      <div class="top"><span class="badge">ROUND ${i+1}</span>${tag}<span class="time">~${plannedTime(i)}</span></div>
+      <div class="team ${aC}"><span class="tn">${amp(r.a)}${aC === 'win' ? ' 🏆' : ''}</span>
+        <input class="score" type="number" inputmode="numeric" min="0" max="30" aria-label="Round ${i+1} ${r.a.join(' and ')}" data-i="${i}" data-side="a" value="${esc(sa)}" readonly tabindex="-1"></div>
+      <div class="vs">VS</div>
+      <div class="team ${bC}"><span class="tn">${amp(r.b)}${bC === 'win' ? ' 🏆' : ''}</span>
+        <input class="score" type="number" inputmode="numeric" min="0" max="30" aria-label="Round ${i+1} ${r.b.join(' and ')}" data-i="${i}" data-side="b" value="${esc(sb)}" readonly tabindex="-1"></div>
+      <div class="rest">Resting: <b>${amp(r.sit)}</b></div></div>`;
+    if(i % PER_SET === PER_SET - 1){
+      html += '</div>';
+      if(i === MAIN - 1) html += '<div class="checkpoint">✦ Main event complete ✦ After round 10 everyone has played 8, rested 2, and partnered each other twice. Stop here, or play the whole bonus set if there is time.</div>';
+    }
+  });
+  const active = document.activeElement;
+  const keep = active && active.classList.contains('score') ? { i:active.dataset.i, side:active.dataset.side, v:active.value } : null;
+  $('list').innerHTML = html;
+  if(keep){ const el = document.querySelector(`.score[data-i="${keep.i}"][data-side="${keep.side}"]`); if(el){ el.value = keep.v; el.focus(); } }
+  document.querySelectorAll('.score').forEach(inp => {
+    inp.addEventListener('change', onScoreChange);
+    inp.addEventListener('keydown', e => { if(e.key === 'Enter') e.target.blur(); });
+  });
+  renderPlayers(); renderPace(); renderStandings();
+  prevDone = doneCount();
+}
+
+// ── saving: phone first, then everyone ──
+let local = (() => { try { return JSON.parse(localStorage.getItem(LOCAL)) || {}; } catch(e){ return {}; } })();
+function saveLocal(){ try { localStorage.setItem(LOCAL, JSON.stringify(local)); } catch(e){} }
+const clean = v => { const { pend, ...rest } = v; return rest; };
+const errCode = err => String((err && (err.code || err.message)) || 'unknown error').split(':')[0].trim();
+let warned = false, online = null;
+const demo = new URLSearchParams(location.search).has('demo');
+
+function onScoreChange(e){
+  return; // archive: read-only
+  const i = Number(e.target.dataset.i), side = e.target.dataset.side;
+  let val = e.target.value.trim();
+  if(val !== ''){ val = Math.max(0, Math.min(30, Math.round(Number(val)))); if(isNaN(val)) val = ''; }
+  const cur = { a:'', b:'', ...(scores[KEY(i)] || {}) };
+  cur[side] = val === '' ? '' : String(val);
+  const complete = cur.a !== '' && cur.b !== '' && filled(cur.a) && filled(cur.b) && Number(cur.a) !== Number(cur.b);
+  cur.t = complete ? (cur.t || Date.now()) : null;     // when the round finished, for the pace tracker
+  scores[KEY(i)] = cur;
+  if(demo){ render(); return; }
+  local[KEY(i)] = { ...cur, pend:true }; saveLocal(); render(); push(KEY(i));
+}
+async function push(k){
+  if(!db || !local[k]) return;
+  try{
+    await update(ref(db, `${DB_PATH}/${k}`), clean(local[k]));
+    if(local[k]){ local[k].pend = false; saveLocal(); }
+    syncStatus();
+  }catch(err){
+    console.error(err);
+    const code = errCode(err);
+    setStatus(false, `Not syncing (${code}): scores are saved on this phone`);
+    if(!warned){ warned = true; alert(`Couldn't send the score to the others (${code}).\n\nIt IS saved on this phone, so keep scoring here.\nIt will sync by itself once the database accepts it.`); }
+  }
+}
+function pushPending(){ Object.keys(local).filter(k => local[k].pend).forEach(push); }
+function syncStatus(){
+  return setStatus(true, 'Archive: final results from Sat 21 Nov');
+  const waiting = Object.values(local).filter(v => v.pend).length;
+  if(online === false) setStatus(false, `Offline: ${waiting ? waiting + ' score(s) saved on this phone, will sync' : 'scores are saved on this phone'}`);
+  else if(waiting) setStatus(false, `Sending ${waiting} score(s)…`);
+  else setStatus(true, 'Live: syncing for everyone');
+}
+
+// ── pace tracker ──
+function renderPace(){
+  return;
+  const box = $('pace');
+  const done = rounds.map((_,i) => result(i)).filter(Boolean);
+  const stamps = done.map(r => r.t).filter(Boolean).sort((x,y) => x - y);
+  const d = done.length;
+  const end = new Date(); end.setHours(END.h, END.m, 0, 0);
+  const show = (ok, ico, msg) => box.innerHTML = `<div class="pace ${ok ? '' : 'warn'}"><span class="ico">${ico}</span><div>${msg}</div></div>`;
+  if(d === N) return show(true, '🌅', 'All <b>15 rounds</b> done, bonus set included! Scroll down for the standings and the poster.');
+  if(stamps.length < 2) return show(true, '⏱️', `Planned at <b>${SLOT_MIN} min</b> a round (last session's pace): the main <b>10 rounds</b> finish around <b>${plannedTime(MAIN)}</b>. The bonus set would need until about <b>${plannedTime(N)}</b>, so only start it if you are running faster. Once two rounds are in, this tracks the real pace.`);
+  const per = (stamps[stamps.length-1] - stamps[0]) / (stamps.length - 1);
+  const last = stamps[stamps.length-1];
+  const at = n => new Date(last + per * Math.max(0, n - d));
+  const pace = `Pace <b>${(per/60000).toFixed(1)} min</b>/round.`;
+  const bonusFits = at(N) <= end;
+  if(d < MAIN){
+    const mainOk = at(MAIN) <= end;
+    return show(mainOk, mainOk ? '⏱️' : '⚠️', mainOk
+      ? `${pace} The main 10 rounds should finish around <b>${fmtClock(at(MAIN))}</b>. ${bonusFits ? `At this pace the bonus set fits too (done ≈ <b>${fmtClock(at(N))}</b>). 🎉` : `The bonus set would run to about <b>${fmtClock(at(N))}</b>, past 7:00, so skip it unless you speed up.`}`
+      : `${pace} The main 10 rounds would run to about <b>${fmtClock(at(MAIN))}</b>, past 7:00. Stop after <b>Set 1</b> (round 5) if needed: it is still fair.`);
+  }
+  return show(bonusFits, bonusFits ? '🎉' : '✋', bonusFits
+    ? `${pace} Main event done. The bonus set should finish around <b>${fmtClock(at(N))}</b>, before 7:00. Play as many as you like: every bonus game counts.`
+    : `${pace} Main event done. The bonus set would run to about <b>${fmtClock(at(N))}</b>, past 7:00. If you want one or two more games anyway, go ahead: every bonus game counts.`);
+}
+
+// ── standings + stats: complete main sets, plus every bonus game that was played ──
+function stats(){
+  const sets = completeSets();
+  const idx = sets.filter(s => s*PER_SET < MAIN).flatMap(s => Array.from({ length: PER_SET }, (_, k) => k).map(k => s*PER_SET + k));
+  const bonus = rounds.map((_, i) => i).filter(i => i >= MAIN && result(i));
+  if(idx.length >= MAIN) idx.push(...bonus); // once the main event is done, every bonus game counts
+  if(!idx.length) return null;
+  const P = Object.fromEntries(PLAYERS.map(p => [p, { name:p, w:0, l:0, pf:0, pa:0, seq:[] }]));
+  const pairs = {}; const games = [];
+  for(const i of idx){
+    const r = rounds[i], res = result(i);
+    games.push({ i, r, a:res.a, b:res.b, margin:Math.abs(res.a - res.b), aWin:res.aWin });
+    [[r.a, res.a, res.b, res.aWin], [r.b, res.b, res.a, !res.aWin]].forEach(([team, f, g, won]) => {
+      team.forEach(p => { P[p].pf += f; P[p].pa += g; won ? P[p].w++ : P[p].l++; P[p].seq.push(won ? 'W' : 'L'); });
+      const k = team.slice().sort().join(' & ');
+      pairs[k] ||= { names:team.slice().sort(), w:0, p:0, diff:0 };
+      pairs[k].p++; pairs[k].diff += f - g; if(won) pairs[k].w++;
+    });
+  }
+  const list = Object.values(P).map(p => ({ ...p, diff:p.pf - p.pa, played:p.w + p.l,
+    best:p.seq.reduce((a, x) => { a.c = x === 'W' ? a.c + 1 : 0; a.b = Math.max(a.b, a.c); return a; }, { c:0, b:0 }).b,
+    tail:(() => { let n = 0; for(let k = p.seq.length - 1; k >= 0 && p.seq[k] === 'W'; k--) n++; return n; })() }))
+    .sort((x,y) => y.w - x.w || y.diff - x.diff || y.pf - x.pf || x.name.localeCompare(y.name));
+  list.forEach((p, k) => p.rank = k && list[k-1].w === p.w && list[k-1].diff === p.diff && list[k-1].pf === p.pf ? list[k-1].rank : k + 1);
+  return { sets, idx, bonus, list, pairs:Object.values(pairs), games, points:games.reduce((n,g) => n + g.a + g.b, 0) };
+}
+// "everyone played 8", or "Kishan, Jishnu & Geeta played 10 · Mama & Rasheed played 9" after a partial bonus set
+function playedNote(st){
+  const by = {}; st.list.forEach(p => (by[p.played] ||= []).push(p.name));
+  const ks = Object.keys(by).map(Number).sort((a,b) => b - a);
+  if(ks.length === 1) return `everyone played ${ks[0]}`;
+  const and = a => a.length > 1 ? a.slice(0, -1).join(', ') + ' & ' + a[a.length-1] : a[0];
+  return ks.map(k => `${and(by[k])} played ${k}`).join(' · ');
+}
+function renderStandings(){
+  const st = stats();
+  const btn = $('makePoster');
+  if(!st){
+    $('stand').innerHTML = `<div class="locked">🔒 <b>${[0,1,2,3,4].filter(i => result(i)).length} of 5</b> rounds of Set 1 scored.<br>Standings appear when the first set is complete.</div>`;
+    btn.disabled = true; return;
+  }
+  btn.disabled = false;
+  $('posterNote').textContent = st.idx.length === N
+    ? 'All 15 rounds are in. Tap to build the results poster.'
+    : st.idx.length >= MAIN ? `Counts all ${st.idx.length} games played${st.bonus.length ? `, including ${st.bonus.length} bonus` : ''}. Tap to build the results poster.`
+    : `Counts the ${st.idx.length} rounds in complete sets so far. Generate again later for the full night.`;
+  $('standSub').textContent = st.idx.length === N ? 'Final: all 15 rounds, bonus set included'
+    : st.bonus.length ? `Main event + ${st.bonus.length} bonus game${st.bonus.length > 1 ? 's' : ''}: ${playedNote(st)}`
+    : st.idx.length === MAIN ? 'Main event complete: 10 rounds, everyone played 8 and rested 2'
+    : `After ${st.sets.length} complete set${st.sets.length > 1 ? 's' : ''} (${st.idx.length} rounds): everyone has played the same number of games`;
+  const sg = n => (n > 0 ? '+' : '') + n;
+  $('stand').innerHTML = `<div class="table"><div class="tr h"><span>#</span><span>PLAYER</span><span>P</span><span>W–L</span><span>+/−</span></div>
+    ${st.list.map((p, k) => `<div class="tr ${k === 0 ? 'first' : ''}"><span class="rk">${p.rank}</span><span class="nm">${esc(p.name)}</span><span>${p.played}</span><span>${p.w}–${p.l}</span><span>${sg(p.diff)}</span></div>`).join('')}
+  </div><div class="counted">Ranked by wins, then points difference, then points scored.</div>`;
+}
+
+// ── poster (drawn on a canvas, so it works on every phone) ──
+function highlights(st){
+  const used = new Set();
+  const pick = (arr, key) => { const s = arr.slice().sort((x,y) => key(y) - key(x)); const g = s.find(x => !used.has(x.i)) || s[0]; used.add(g.i); return g; };
+  const motn = pick(st.games, g => -g.margin * 10 + (Math.max(g.a, g.b) > 21 ? 30 : 0) + (g.a + g.b) / 100);
+  const big = pick(st.games, g => g.margin);
+  const beat = g => g.aWin ? [g.r.a, g.r.b, `${g.a} – ${g.b}`] : [g.r.b, g.r.a, `${g.b} – ${g.a}`];
+  const pair = st.pairs.slice().sort((x,y) => (y.w / y.p) - (x.w / x.p) || y.w - x.w || y.diff - x.diff)[0];
+  const unlucky = st.list.filter(p => p.w < p.l && p.diff > 0).sort((x,y) => y.diff - x.diff)[0];
+  const top = st.list.slice().sort((x,y) => y.pf - x.pf)[0];
+  return { motn, big, beat, pair, unlucky, top };
+}
+function story(c){
+  if(c.tail >= 3) return `Closed the night on ${c.tail} straight wins.`;
+  if(c.best >= 3) return `Best run: ${c.best} wins in a row.`;
+  if(c.l === 0) return `Unbeaten all night.`;
+  return `Won ${c.w} of ${c.played} games.`;
+}
+async function drawPoster(){
+  const st = stats(); if(!st) return null;
+  const H = highlights(st);
+  await Promise.all(['400 90px Righteous', '800 20px Inter', '700 20px Inter', '600 20px Inter', '500 20px Inter'].map(f => document.fonts.load(f)));
+  const W = 1080, HT = 1830, S = 2;
+  const C = { ink:'#3D3352', ink2:'#6B6283', faint:'#A69BBA', coral:'#F26B5E', coral1:'#FF8A7A', pink:'#E2709E', lilac:'#9C84DE', mint:'#2E9C78', peach:'#FFCDB5' };
+  const cv = document.createElement('canvas'); cv.width = W * S; cv.height = HT * S;
+  const x = cv.getContext('2d'); x.scale(S, S);
+  const font = (w, px, fam = 'Inter') => x.font = `${w} ${px}px ${fam === 'R' ? 'Righteous' : 'Inter'}, sans-serif`;
+  const rr = (X, Y, w, h, r) => { x.beginPath(); x.moveTo(X + r, Y); x.arcTo(X + w, Y, X + w, Y + h, r); x.arcTo(X + w, Y + h, X, Y + h, r); x.arcTo(X, Y + h, X, Y, r); x.arcTo(X, Y, X + w, Y, r); x.closePath(); };
+  const text = (t, X, Y, align = 'left', color = C.ink) => { x.textAlign = align; x.fillStyle = color; x.fillText(t, X, Y); };
+  const fit = (t, maxW) => { while(x.measureText(t).width > maxW && t.length > 3) t = t.slice(0, -2) + '…'; return t; };
+  const card = (X, Y, w, h, glow) => {
+    x.save(); rr(X, Y, w, h, 24);
+    x.shadowColor = 'rgba(120,90,160,.16)'; x.shadowBlur = 22; x.shadowOffsetY = 8;
+    if(glow){ const g = x.createLinearGradient(X, Y, X + w, Y + h); g.addColorStop(0, '#FFF5EE'); g.addColorStop(1, '#FBEAF4'); x.fillStyle = g; } else x.fillStyle = '#FFFFFF';
+    x.fill(); x.shadowColor = 'transparent';
+    x.lineWidth = glow ? 3 : 1.5; x.strokeStyle = glow ? 'rgba(255,138,122,.7)' : 'rgba(201,182,242,.45)'; x.stroke(); x.restore();
+  };
+  const grad = (y0, y1, stops) => { const g = x.createLinearGradient(0, y0, 0, y1); stops.forEach(([o, c]) => g.addColorStop(o, c)); return g; };
+  const sg = n => (n > 0 ? '+' : n < 0 ? '−' : '') + Math.abs(n);
+
+  // pastel sky
+  x.fillStyle = grad(0, HT, [[0, '#CFE3F8'], [.12, '#DCCDF6'], [.22, '#F8C9DB'], [.3, '#FFDCC8'], [.42, '#FFF3EC'], [1, '#FFF8F2']]);
+  x.fillRect(0, 0, W, HT);
+  // soft clouds
+  const cloud = (cx, cy, w) => { x.save(); x.globalAlpha = .6; x.fillStyle = '#FFFFFF'; rr(cx, cy, w, w * .22, w * .11); x.fill(); x.restore(); };
+  cloud(-40, 150, 230); cloud(860, 210, 200); cloud(150, 255, 120); cloud(760, 120, 110);
+  // pastel sun on the horizon
+  const HZ = 300;
+  let g = x.createRadialGradient(W / 2, HZ, 50, W / 2, HZ, 380); g.addColorStop(0, 'rgba(255,214,190,.75)'); g.addColorStop(1, 'rgba(255,214,190,0)');
+  x.fillStyle = g; x.fillRect(0, 0, W, HZ);
+  // the sun is drawn on its own small canvas so cutting its stripes doesn't punch holes in the sky
+  const sun = document.createElement('canvas'); sun.width = 360 * S; sun.height = 160 * S;
+  const sx = sun.getContext('2d'); sx.scale(S, S);
+  sx.beginPath(); sx.arc(180, 180, 170, 0, Math.PI * 2); sx.clip();
+  const sg2 = sx.createLinearGradient(0, 10, 0, 160); sg2.addColorStop(0, '#FFF3C4'); sg2.addColorStop(.5, '#FFD3B0'); sg2.addColorStop(1, '#F9AFC8');
+  sx.fillStyle = sg2; sx.fillRect(0, 0, 360, 160);
+  sx.globalCompositeOperation = 'destination-out';
+  [[90, 6], [112, 8], [134, 10], [154, 12]].forEach(([y, h]) => sx.fillRect(0, y, 360, h));
+  x.drawImage(sun, W / 2 - 180, HZ - 160, 360, 160);
+  x.fillStyle = 'rgba(156,132,222,.55)'; x.fillRect(80, HZ, W - 160, 3);   // horizon line
+
+  // header
+  font(800, 18); x.letterSpacing = '6px'; text('FAMILY BADMINTON · SESSION #3 · RESULTS', W / 2, 92, 'center', C.lilac); x.letterSpacing = '0px';
+  font(400, 104, 'R'); x.save(); x.shadowColor = 'rgba(255,255,255,.95)'; x.shadowOffsetY = 4; x.shadowBlur = 0;
+  g = x.createLinearGradient(W / 2 - 330, 0, W / 2 + 330, 0); g.addColorStop(0, C.coral); g.addColorStop(.5, C.pink); g.addColorStop(1, C.lilac);
+  x.textAlign = 'center'; x.fillStyle = g; x.fillText('Sunset Smash', W / 2, 405); x.restore();
+  font(700, 21); text('Saturday 21 November 2026 · Andalas Sports Complex', W / 2, 446, 'center', C.ink2);
+
+  // champion
+  const champ = st.list[0]; const joint = st.list.filter(p => p.rank === 1);
+  let Y = 490; card(60, Y, 960, 250, true);
+  x.save(); x.beginPath(); x.arc(170, Y + 125, 78, 0, 7); x.fillStyle = grad(Y + 47, Y + 203, [[0, '#FFE7A3'], [.6, '#FFCDB5'], [1, '#F8BBD0']]);
+  x.shadowColor = 'rgba(255,170,150,.55)'; x.shadowBlur = 30; x.fill(); x.restore();
+  font(400, 70, 'R'); text('1', 170, Y + 150, 'center', C.ink);
+  font(800, 17); x.letterSpacing = '6px'; text(joint.length > 1 ? 'JOINT CHAMPIONS' : 'CHAMPION OF THE NIGHT', 286, Y + 62, 'left', C.coral); x.letterSpacing = '0px';
+  font(400, joint.length > 1 ? 62 : 86, 'R'); g = x.createLinearGradient(284, 0, 900, 0); g.addColorStop(0, C.coral); g.addColorStop(1, C.lilac);
+  x.fillStyle = g; x.textAlign = 'left'; x.fillText(fit(joint.map(p => p.name).join(' & '), 700), 284, Y + 150);
+  font(800, 25); text(`${champ.w} win${champ.w === 1 ? '' : 's'} – ${champ.l} loss${champ.l === 1 ? '' : 'es'}  ·  ${sg(champ.diff)} points`, 286, Y + 194, 'left', C.ink);
+  font(500, 20); text(joint.length > 1 ? 'Level on wins and points: they share the night.' : story(champ), 286, Y + 228, 'left', C.ink2);
+
+  // podium 2 + 3
+  Y += 272;
+  const rest = st.list.filter(p => p.rank !== 1);
+  [[rest[0], 60, '#C9B6F2'], [rest[1], 552, '#A8E6CF']].forEach(([p, X, dot]) => { if(!p) return; card(X, Y, 468, 108);
+    x.beginPath(); x.arc(X + 46, Y + 54, 30, 0, 7); x.fillStyle = dot; x.fill();
+    font(400, 38, 'R'); text(String(p.rank), X + 46, Y + 67, 'center', C.ink);
+    font(400, 40, 'R'); text(fit(p.name, 330), X + 94, Y + 56, 'left');
+    font(700, 19); text(`${p.w}–${p.l} · ${p.diff === 0 ? 'level on points' : sg(p.diff) + ' points'}`, X + 96, Y + 86, 'left', C.ink2); });
+
+  // highlights
+  Y += 158; font(400, 38, 'R'); text('Highlights of the night', W / 2, Y, 'center', C.coral);
+  Y += 24;
+  const [mw, ml, ms] = H.beat(H.motn), [bw, bl, bs] = H.beat(H.big);
+  const cards = [
+    ['MATCH OF THE NIGHT · R' + (H.motn.i + 1), ms, `${mw.join(' & ')} beat ${ml.join(' & ')}`, Math.max(H.motn.a, H.motn.b) > 21 ? 'Went past 21' : `Decided by ${H.motn.margin} point${H.motn.margin === 1 ? '' : 's'}`, ['#FFCDB5', '#F8BBD0']],
+    ['BIGGEST WIN · R' + (H.big.i + 1), bs, `${bw.join(' & ')} beat ${bl.join(' & ')}`, `A ${H.big.margin}-point statement`, ['#C9B6F2', '#BFE2F6']],
+    ['BEST PARTNERSHIP', H.pair.names.join(' & '), H.pair.w === H.pair.p ? `Unbeaten together · ${H.pair.w} from ${H.pair.p}` : `${H.pair.w} wins from ${H.pair.p} together`, `${sg(H.pair.diff)} points across their games`, ['#A8E6CF', '#BFE2F6']],
+    H.unlucky
+      ? ['UNLUCKIEST RECORD', H.unlucky.name, `${H.unlucky.w}–${H.unlucky.l} record, yet ${sg(H.unlucky.diff)} on points`, `${H.unlucky.pf} points scored`, ['#FFE7A3', '#FFCDB5']]
+      : ['TOP SCORER', H.top.name, `${H.top.pf} points scored`, `Across ${H.top.played} games`, ['#FFE7A3', '#FFCDB5']],
+  ];
+  cards.forEach(([k, v, t1, t2, bar], n) => {
+    const X = n % 2 ? 552 : 60, YY = Y + Math.floor(n / 2) * 186;
+    card(X, YY, 468, 170);
+    x.save(); rr(X, YY, 10, 170, 5); x.fillStyle = grad(YY, YY + 170, [[0, bar[0]], [1, bar[1]]]); x.fill(); x.restore();
+    font(800, 15); x.letterSpacing = '3px'; text(k, X + 32, YY + 38, 'left', C.lilac); x.letterSpacing = '0px';
+    font(400, 44, 'R'); text(fit(v, 410), X + 30, YY + 88, 'left', C.coral);
+    font(700, 19); text(fit(t1, 418), X + 32, YY + 122, 'left');
+    font(500, 17); text(fit(t2, 418), X + 32, YY + 150, 'left', C.ink2);
+  });
+
+  // table
+  Y += 2 * 186 + 18;
+  const rowH = 44, th = 40 + rowH * st.list.length + 10;
+  card(60, Y, 960, th);
+  font(800, 14); x.letterSpacing = '2px';
+  [[98, 'left', '#'], [146, 'left', 'PLAYER'], [700, 'center', 'PLAYED'], [820, 'center', 'W–L'], [940, 'center', 'POINTS +/−']].forEach(([cx, al, t]) => text(t, cx, Y + 32, al, C.faint));
+  x.letterSpacing = '0px';
+  st.list.forEach((p, k) => {
+    const ry = Y + 40 + k * rowH;
+    x.fillStyle = 'rgba(201,182,242,.35)'; x.fillRect(84, ry, 912, 1);
+    font(400, 24, 'R'); text(String(p.rank), 98, ry + 31, 'left', C.coral1);
+    font(700, 21); text(p.name + (NEW_PLAYER && p.name === NEW_PLAYER ? '  · new' : ''), 146, ry + 30, 'left', k === 0 ? C.coral : C.ink);
+    text(String(p.played), 700, ry + 30, 'center'); text(`${p.w}–${p.l}`, 820, ry + 30, 'center'); text(sg(p.diff) || '0', 940, ry + 30, 'center');
+  });
+
+  // footer
+  Y += th + 44;
+  const close2 = st.games.filter(gm => gm.margin <= 2).length;
+  const chips = [`${st.games.length} games`, `${st.points} points`, `${close2} decided by 2 or fewer`];
+  const chipBg = ['#FFE7A3', '#F8BBD0', '#C9B6F2'];
+  font(700, 19); const widths = chips.map(c => x.measureText(c).width + 44); let cx = (W - widths.reduce((a, b) => a + b + 14, -14)) / 2;
+  chips.forEach((c, n) => { x.save(); rr(cx, Y - 30, widths[n], 44, 22); x.fillStyle = chipBg[n]; x.globalAlpha = .7; x.fill(); x.restore();
+    text(c, cx + widths[n] / 2, Y - 1, 'center', C.ink); cx += widths[n] + 14; });
+  font(500, 15); text(st.bonus.length && st.idx.length < N ? `${MAIN} main rounds + ${st.bonus.length} bonus · ${playedNote(st)} · ranked by wins, then points difference`
+    : st.idx.length >= MAIN ? `${st.idx.length} rounds · everyone played ${st.idx.length * 4 / 5} and rested ${st.idx.length / 5} · ranked by wins, then points difference`
+    : `${st.idx.length} rounds in ${st.sets.length} complete set${st.sets.length > 1 ? 's' : ''} · everyone played the same number of games`, W / 2, Y + 42, 'center', C.faint);
+  // games outside the counted rounds (only possible before the main event is complete): shown, not counted
+  const extra = rounds.map((r, i) => ({ r, i, res: result(i) })).filter(o => o.res && !st.idx.includes(o.i));
+  if(extra.length){
+    const line = extra.map(({ r, i, res }) => { const [w, l] = res.aWin ? [r.a, r.b] : [r.b, r.a];
+      return `R${i + 1} ${w.join(' & ')} beat ${l.join(' & ')} ${Math.max(res.a, res.b)}–${Math.min(res.a, res.b)}`; }).join('  ·  ');
+    font(700, 16); text('BONUS GAMES · NOT COUNTED', W / 2, Y + 76, 'center', C.lilac);
+    font(500, 17); text(fit(line, 960), W / 2, Y + 102, 'center', C.ink2);
+  }
+  font(400, 24, 'R'); text('See you at the next session ☀', W / 2, Y + (extra.length ? 148 : 84), 'center', C.pink);
+  return cv;
+}
+async function openPoster(){
+  const btn = $('makePoster'); btn.disabled = true; btn.textContent = '🎨 Drawing…';
+  try{
+    const cv = await drawPoster();
+    const blob = await new Promise(r => cv.toBlob(r, 'image/png'));
+    const url = URL.createObjectURL(blob);
+    $('posterImg').src = url; $('savePoster').href = url;
+    const file = new File([blob], 'Sunset-Smash-Results.png', { type:'image/png' });
+    const canShare = navigator.canShare && navigator.canShare({ files:[file] });
+    $('sharePoster').style.display = canShare ? '' : 'none';
+    $('sharePoster').onclick = () => navigator.share({ files:[file], title:'Sunset Smash results' }).catch(() => {});
+    $('modal').classList.add('open');
+  } finally { btn.disabled = false; btn.textContent = "🎨 Generate the results poster"; }
+}
+$('makePoster').addEventListener('click', openPoster);
+$('closePoster').addEventListener('click', () => $('modal').classList.remove('open'));
+window.__drawPoster = drawPoster;   // used by the automated check
+
+// ── boot ──
+async function boot(){
+  if(demo){
+    const now = Date.now(); const fake = [[21,17],[15,21],[21,19],[22,20],[21,12],[18,21],[21,16],[19,21],[21,14],[17,21],[21,18],[21,13],[19,21],[21,15],[20,22]];
+    fake.forEach(([a, b], i) => { if(i < (Number(new URLSearchParams(location.search).get('demo')) || 15)) scores[KEY(i)] = { a:String(a), b:String(b), t: now - (15 - i) * 9 * 60000 }; });
+    setStatus(true, 'Demo mode: nothing is saved'); render(); return;
+  }
+  for(const k in local) scores[k] = clean(local[k]);
+  render();
+  try{
+    const [{ initializeApp }, dbMod] = await Promise.all([
+      import("https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js"),
+      import("https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js"),
+    ]);
+    ({ ref, onValue, update } = dbMod);
+    db = dbMod.getDatabase(initializeApp(firebaseConfig));
+    onValue(ref(db, '.info/connected'), snap => { online = !!snap.val(); if(online) pushPending(); syncStatus(); });
+    onValue(ref(db, DB_PATH), snap => {
+      const all = snap.val() || {};
+      const merged = {};
+      for(const k in all) if(k.startsWith('n3b')) merged[k] = all[k];
+      for(const k in local) if(local[k].pend) merged[k] = clean(local[k]);
+      scores = merged;
+      for(const k in merged) local[k] = { ...merged[k], pend: !!(local[k] && local[k].pend) };
+      saveLocal(); syncStatus(); render(); pushPending();
+    }, err => { console.error(err); setStatus(false, `Can't read scores (${errCode(err)}): showing this phone's copy`); });
+  }catch(err){
+    console.error(err); setStatus(false, "Can't reach the database: scores are saved on this phone");
+  }
+}
+addEventListener('online', () => pushPending());
+boot();
+</script>
+</body>
+</html>
