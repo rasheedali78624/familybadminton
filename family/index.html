@@ -3,11 +3,11 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<meta name="theme-color" content="#47607F">
+<meta name="theme-color" content="#0F1B33">
 <title>Monsoon Rally · Family Badminton</title>
 <meta property="og:title" content="Monsoon Rally · Family Badminton ☔">
-<meta property="og:description" content="Thu 10 Dec · 5–7 PM · Andalas Sports Complex. Five players, ten rounds, live scores.">
-<meta property="og:image" content="https://rasheedali78624.github.io/familybadminton/family/monsoon-rally.jpg?v=1">
+<meta property="og:description" content="Thu 10 Dec · 8–10 PM · Andalas Sports Complex. Five players, ten rounds, live scores.">
+<meta property="og:image" content="https://rasheedali78624.github.io/familybadminton/family/monsoon-rally.jpg?v=2">
 <meta property="og:url" content="https://rasheedali78624.github.io/familybadminton/family/">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
@@ -23,39 +23,73 @@
   }
   *{ box-sizing:border-box; }
   html{ -webkit-text-size-adjust:100%; }
-  body{ margin:0; font-family:Inter, system-ui, sans-serif; color:var(--ink); background:var(--bg); min-height:100vh; overflow-x:hidden; }
+  body{ margin:0; font-family:Inter, system-ui, sans-serif; color:var(--ink); background:var(--bg); min-height:100vh; overflow-x:hidden;
+    background-image:radial-gradient(circle at 12% 30%, rgba(91,107,214,.07) 0 3px, transparent 4px), radial-gradient(circle at 70% 60%, rgba(59,179,195,.08) 0 2px, transparent 3px), radial-gradient(circle at 40% 85%, rgba(91,107,214,.06) 0 4px, transparent 5px);
+    background-size:140px 160px, 110px 130px, 190px 170px; }
   a{ color:var(--lilac2); }
 
-  /* ── hero: rain over the court ── */
-  .hero{ position:relative; overflow:hidden; text-align:center; padding:42px 18px 0;
-    background:linear-gradient(180deg, #3E5677 0%, #5F7FA5 30%, #9DBCD8 60%, #D9EAF3 86%, var(--bg) 100%); }
-  .hero::after{ content:""; position:absolute; inset:0; background:#fff; opacity:0; pointer-events:none; animation:flash 9s infinite 2s; z-index:1; }
-  @keyframes flash{ 0%,93%,100%{ opacity:0; } 94%{ opacity:.35; } 95%{ opacity:.05; } 96.5%{ opacity:.25; } 98%{ opacity:0; } }
-  .rain{ position:absolute; inset:0; pointer-events:none; opacity:.55;
-    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='90' height='120'%3E%3Cg stroke='white' stroke-width='1.4' stroke-linecap='round' opacity='.8'%3E%3Cline x1='10' y1='4' x2='6' y2='22'/%3E%3Cline x1='52' y1='30' x2='48' y2='48'/%3E%3Cline x1='80' y1='70' x2='76' y2='88'/%3E%3Cline x1='30' y1='84' x2='26' y2='102'/%3E%3Cline x1='66' y1='0' x2='63' y2='12'/%3E%3C/g%3E%3C/svg%3E");
-    animation:rain .55s linear infinite; }
-  .rain.r2{ opacity:.3; background-size:60px 80px; animation-duration:.8s; }
+  /* ── hero: a monsoon night under the floodlights ── */
+  .hero{ position:relative; overflow:hidden; text-align:center; padding:46px 18px 0; isolation:isolate;
+    background:radial-gradient(120% 60% at 50% 0%, rgba(120,170,255,.18), transparent 60%),
+      linear-gradient(180deg, #0B1530 0%, #14254A 30%, #26406E 56%, #5C7FA8 78%, #B9D3E6 92%, var(--bg) 100%); }
+  /* lightning: the whole sky flickers and a bolt cracks on the right */
+  .hero::after{ content:""; position:absolute; inset:0; background:radial-gradient(80% 60% at 78% 10%, #DDE9FF, rgba(200,220,255,.2) 60%, transparent); opacity:0; pointer-events:none; animation:flash 8s infinite 1.5s; z-index:1; }
+  @keyframes flash{ 0%,92%,100%{ opacity:0; } 93%{ opacity:.55; } 94%{ opacity:.08; } 95.5%{ opacity:.4; } 97.5%{ opacity:0; } }
+  .bolt{ position:absolute; right:9%; top:-6px; width:46px; height:120px; z-index:1; opacity:0; animation:bolt 8s infinite 1.5s;
+    filter:drop-shadow(0 0 10px #CFE0FF) drop-shadow(0 0 22px #8FB4FF); }
+  @keyframes bolt{ 0%,92.5%,100%{ opacity:0; } 93%{ opacity:1; } 94%{ opacity:.2; } 95.5%{ opacity:1; } 97%{ opacity:0; } }
+  /* floodlights and their beams */
+  .lamp{ position:absolute; top:22px; width:22px; height:10px; border-radius:5px; background:#FFF6D6; box-shadow:0 0 18px 6px rgba(255,240,190,.75), 0 0 60px 20px rgba(255,235,170,.25); z-index:1; }
+  .lamp.l{ left:5%; } .lamp.r{ right:5%; }
+  .beam{ position:absolute; top:26px; width:70%; height:300px; z-index:0; pointer-events:none; mix-blend-mode:screen; opacity:.55;
+    background:linear-gradient(180deg, rgba(255,240,200,.55), rgba(255,240,200,0) 85%); animation:hum 5s ease-in-out infinite; }
+  .beam.l{ left:5%; clip-path:polygon(0 0, 4% 0, 100% 100%, 30% 100%); }
+  .beam.r{ right:5%; clip-path:polygon(96% 0, 100% 0, 70% 100%, 0 100%); animation-delay:-2.5s; }
+  @keyframes hum{ 50%{ opacity:.4; } }
+  /* rain, two depths */
+  .rain{ position:absolute; inset:0; pointer-events:none; opacity:.7; z-index:1;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='90' height='120'%3E%3Cg stroke='%23CFE3FF' stroke-width='1.4' stroke-linecap='round' opacity='.85'%3E%3Cline x1='10' y1='4' x2='6' y2='24'/%3E%3Cline x1='52' y1='30' x2='48' y2='50'/%3E%3Cline x1='80' y1='70' x2='76' y2='90'/%3E%3Cline x1='30' y1='84' x2='26' y2='104'/%3E%3Cline x1='66' y1='0' x2='63' y2='12'/%3E%3C/g%3E%3C/svg%3E");
+    animation:rain .5s linear infinite; }
+  .rain.r2{ opacity:.35; background-size:55px 74px; animation-duration:.75s; }
   @keyframes rain{ from{ background-position:0 0; } to{ background-position:-20px 120px; } }
-  .cloud{ position:absolute; border-radius:999px; background:rgba(30,45,70,.28); filter:blur(2px); }
-  .cloud.c1{ width:220px; height:60px; left:-60px; top:18px; } .cloud.c2{ width:180px; height:50px; right:-50px; top:60px; } .cloud.c3{ width:120px; height:34px; left:22%; top:-8px; }
-  .eyebrow{ position:relative; font-size:12.5px; font-weight:800; letter-spacing:4px; color:#DCE9F7; text-transform:uppercase; }
-  h1{ position:relative; font-family:Fredoka, Inter, sans-serif; font-weight:700; font-size:clamp(40px, 11.5vw, 74px); line-height:1; margin:10px 0 6px;
-    background:linear-gradient(90deg, #FFFFFF 0%, #BDEBFF 55%, #FFE3A1 100%); -webkit-background-clip:text; background-clip:text; color:transparent;
-    filter:drop-shadow(0 3px 0 rgba(20,35,60,.35)); }
-  .session{ position:relative; font-weight:700; color:#EEF5FC; font-size:15px; letter-spacing:.3px; }
+  /* raindrops sliding down the glass */
+  .drop{ position:absolute; top:-30px; width:var(--s, 10px); height:calc(var(--s, 10px) * 1.25); border-radius:50% 50% 48% 48%; z-index:3; pointer-events:none;
+    background:radial-gradient(circle at 35% 30%, rgba(255,255,255,.9) 0 12%, rgba(255,255,255,.18) 30%, rgba(160,200,255,.08) 60%, rgba(255,255,255,.35) 100%);
+    box-shadow:0 2px 3px rgba(0,0,0,.18); animation:slide var(--d, 9s) cubic-bezier(.5,0,.7,1) infinite; animation-delay:var(--w, 0s); }
+  .drop::after{ content:""; position:absolute; left:50%; bottom:100%; width:2px; height:46px; margin-left:-1px; border-radius:2px; background:linear-gradient(transparent, rgba(255,255,255,.22)); }
+  @keyframes slide{ 0%{ transform:translateY(0); } 12%{ transform:translateY(30px); } 20%{ transform:translateY(34px); } 100%{ transform:translateY(560px); } }
+  .cloud{ position:absolute; border-radius:999px; background:rgba(5,12,28,.45); filter:blur(4px); z-index:0; }
+  .cloud.c1{ width:240px; height:70px; left:-70px; top:6px; } .cloud.c2{ width:200px; height:60px; right:-60px; top:52px; } .cloud.c3{ width:150px; height:44px; left:26%; top:-16px; }
+  .eyebrow{ position:relative; font-size:12.5px; font-weight:800; letter-spacing:4px; color:#A9C4F0; text-transform:uppercase; }
+  h1{ position:relative; font-family:Fredoka, Inter, sans-serif; font-weight:700; font-size:clamp(42px, 12vw, 78px); line-height:1; margin:10px 0 8px;
+    background:linear-gradient(100deg, #FFFFFF 0%, #BDEBFF 35%, #FFFFFF 45%, #BDEBFF 55%, #FFE3A1 100%); background-size:250% 100%;
+    -webkit-background-clip:text; background-clip:text; color:transparent; animation:shine 6s ease-in-out infinite;
+    filter:drop-shadow(0 0 18px rgba(140,190,255,.45)) drop-shadow(0 3px 0 rgba(0,0,0,.35)); }
+  @keyframes shine{ 0%,100%{ background-position:100% 0; } 50%{ background-position:0 0; } }
+  .session{ position:relative; font-weight:700; color:#DCE8FA; font-size:15px; letter-spacing:.3px; }
   .meta{ position:relative; display:flex; flex-wrap:wrap; justify-content:center; gap:7px 8px; margin:16px auto 0; max-width:520px; }
-  .chip{ font-size:12.5px; font-weight:700; padding:7px 11px; border-radius:999px; background:rgba(255,255,255,.82); border:1px solid rgba(255,255,255,.95); color:var(--ink); white-space:nowrap; box-shadow:0 2px 8px rgba(20,40,70,.12); }
-  .scene{ position:relative; height:150px; margin-top:8px; }
+  .chip{ font-size:12.5px; font-weight:700; padding:7px 12px; border-radius:999px; background:rgba(255,255,255,.12); border:1px solid rgba(255,255,255,.28); color:#F2F7FF; white-space:nowrap;
+    -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px); box-shadow:inset 0 1px 0 rgba(255,255,255,.2), 0 4px 14px rgba(0,0,0,.2); }
+  .scene{ position:relative; height:176px; margin-top:6px; }
   .meta, .eyebrow, h1, .session{ z-index:2; }
-  .ground{ position:absolute; left:0; right:0; bottom:0; height:30px; background:var(--bg); }
-  .ripple{ position:absolute; bottom:8px; width:60px; height:12px; margin-left:-30px; border-radius:50%; border:1.5px solid rgba(91,107,214,.45); opacity:0; animation:ripple 2.6s ease-out infinite; z-index:1; }
-  @keyframes ripple{ 0%{ transform:scale(.2); opacity:.9; } 100%{ transform:scale(1.6); opacity:0; } }
-  .net{ position:absolute; left:8%; right:8%; bottom:30px; height:44px; border-top:3px solid #F4F9FF;
-    background:repeating-linear-gradient(90deg, rgba(244,249,255,.6) 0 2px, transparent 2px 12px), repeating-linear-gradient(0deg, rgba(244,249,255,.6) 0 2px, transparent 2px 12px); }
+  /* wet court: the net reflects in the puddles */
+  .ground{ position:absolute; left:0; right:0; bottom:0; height:46px; z-index:1;
+    background:linear-gradient(180deg, rgba(185,211,230,.0), rgba(220,235,245,.7) 45%, var(--bg)); }
+  .net, .refl{ position:absolute; left:8%; right:8%; height:44px;
+    background:repeating-linear-gradient(90deg, rgba(244,249,255,.65) 0 2px, transparent 2px 12px), repeating-linear-gradient(0deg, rgba(244,249,255,.65) 0 2px, transparent 2px 12px); }
+  .net{ bottom:46px; border-top:3px solid #F4F9FF; box-shadow:0 -2px 12px rgba(255,240,200,.35); z-index:2; }
   .net::before, .net::after{ content:""; position:absolute; bottom:-30px; width:6px; height:84px; border-radius:3px; background:#F4F9FF; }
   .net::before{ left:-3px; } .net::after{ right:-3px; }
-  .brolly{ position:absolute; right:12%; bottom:56px; font-size:44px; transform:rotate(14deg); animation:sway 3.2s ease-in-out infinite; z-index:2; }
+  .refl{ bottom:-2px; transform:scaleY(-1); opacity:.22; filter:blur(1.5px); border-top:3px solid #F4F9FF; z-index:1;
+    -webkit-mask-image:linear-gradient(0deg, #000, transparent 90%); mask-image:linear-gradient(0deg, #000, transparent 90%); animation:wobble 3s ease-in-out infinite; }
+  @keyframes wobble{ 50%{ transform:scaleY(-1) skewX(1.5deg); } }
+  .ripple{ position:absolute; bottom:10px; width:60px; height:12px; margin-left:-30px; border-radius:50%; border:1.5px solid rgba(255,255,255,.7); opacity:0; animation:ripple 2.4s ease-out infinite; z-index:2; }
+  @keyframes ripple{ 0%{ transform:scale(.2); opacity:.9; } 100%{ transform:scale(1.7); opacity:0; } }
+  .brolly{ position:absolute; right:11%; bottom:74px; font-size:42px; transform:rotate(14deg); animation:sway 3.2s ease-in-out infinite; z-index:3; filter:drop-shadow(0 6px 10px rgba(0,0,0,.3)); }
   @keyframes sway{ 50%{ transform:rotate(4deg) translateY(-4px); } }
+  /* a shuttle flies over the net now and then */
+  .shuttle{ position:absolute; left:6%; bottom:96px; z-index:3; opacity:0; offset-path:path("M0,40 Q160,-70 320,40"); offset-rotate:auto; filter:drop-shadow(0 0 6px rgba(255,255,255,.6)); animation:rally 7s ease-in-out infinite 1s; }
+  @keyframes rally{ 0%{ offset-distance:0%; opacity:0; } 6%{ opacity:1; } 40%{ offset-distance:100%; opacity:1; } 46%,100%{ offset-distance:100%; opacity:0; } }
 
   /* ── layout ── */
   main{ max-width:600px; margin:0 auto; padding:0 16px 40px; }
@@ -95,7 +129,8 @@
   .card{ position:relative; overflow:hidden; background:var(--card); border:1px solid var(--line); border-radius:18px; padding:14px 16px 12px; box-shadow:0 6px 20px rgba(30,60,100,.10); }
   .card::before{ content:""; position:absolute; left:0; top:0; bottom:0; width:5px; background:linear-gradient(180deg, var(--peach), var(--lilac)); }
   .card.done::before{ background:linear-gradient(180deg, var(--mint), var(--sky)); }
-  .card.now{ border-color:var(--coral); box-shadow:0 0 0 3px rgba(59,179,195,.18), 0 8px 22px rgba(59,179,195,.18); }
+  .card.now{ border-color:var(--coral); box-shadow:0 0 0 3px rgba(59,179,195,.18), 0 8px 22px rgba(59,179,195,.22); animation:glow 2.4s ease-in-out infinite; }
+  @keyframes glow{ 50%{ box-shadow:0 0 0 5px rgba(59,179,195,.12), 0 10px 28px rgba(59,179,195,.3); } }
   .top{ display:flex; justify-content:space-between; align-items:center; margin-bottom:8px; gap:8px; }
   .badge{ font-weight:800; font-size:12px; padding:4px 11px; border-radius:999px; letter-spacing:.6px; color:var(--lilac2); background:#E9F1FB; }
   .card.now .badge{ background:var(--coral); color:#fff; }
@@ -142,23 +177,27 @@
   footer{ text-align:center; font-size:12.5px; color:var(--faint); padding:34px 20px 10px; line-height:1.7; }
   footer a{ color:var(--ink2); }
   @media (max-width:380px){ .tn{ font-size:15px; } .av{ width:40px; height:40px; font-size:18px; } .pl .nm{ font-size:11.5px; } }
-  @media (prefers-reduced-motion: reduce){ .rain, .ripple, .brolly, .hero::after, .dot{ animation:none; } }
+  @media (prefers-reduced-motion: reduce){ .rain, .ripple, .brolly, .hero::after, .dot, .drop, .beam, .refl, h1, .bolt, .shuttle{ animation:none; } .drop, .shuttle{ display:none; } }
 </style>
 </head>
 <body>
 
 <header class="hero">
-  <div class="rain"></div><div class="rain r2"></div><div class="cloud c1"></div><div class="cloud c2"></div><div class="cloud c3"></div>
+  <div class="beam l"></div><div class="beam r"></div><div class="lamp l"></div><div class="lamp r"></div>
+  <div class="cloud c1"></div><div class="cloud c2"></div><div class="cloud c3"></div>
+  <div class="rain"></div><div class="rain r2"></div>
+  <svg class="bolt" viewBox="0 0 46 120" aria-hidden="true"><path d="M30 0 L6 62 L22 62 L10 120 L42 46 L25 46 L38 0 Z" fill="#F4F8FF"/></svg>
+  <i class="drop" style="left:7%;--s:9px;--d:9s;--w:-2s"></i><i class="drop" style="left:19%;--s:12px;--d:11s;--w:-6s"></i><i class="drop" style="left:34%;--s:8px;--d:8s;--w:-4s"></i><i class="drop" style="left:48%;--s:11px;--d:12s;--w:-9s"></i><i class="drop" style="left:61%;--s:9px;--d:10s;--w:-1s"></i><i class="drop" style="left:74%;--s:13px;--d:13s;--w:-7s"></i><i class="drop" style="left:88%;--s:10px;--d:9s;--w:-5s"></i><i class="drop" style="left:95%;--s:7px;--d:10s;--w:-3s"></i>
   <div class="eyebrow">Family Badminton · Session #4</div>
   <h1>Monsoon Rally</h1>
-  <div class="session">Five players · ten rounds · whatever the weather</div>
+  <div class="session">Five players · ten rounds · one stormy night</div>
   <div class="meta">
     <span class="chip">📅 Thu, 10 Dec 2026</span>
-    <span class="chip">🕔 5:00 – 7:00 PM</span>
+    <span class="chip">🕗 8:00 – 10:00 PM</span>
     <span class="chip">📍 Andalas Sports Complex</span>
     <span class="chip">🏸 First to 21</span>
   </div>
-  <div class="scene" aria-hidden="true"><div class="net"></div><div class="brolly">☂️</div><div class="ground"></div><div class="ripple" style="left:22%"></div><div class="ripple" style="left:63%;animation-delay:.9s"></div><div class="ripple" style="left:84%;animation-delay:1.7s"></div></div>
+  <div class="scene" aria-hidden="true"><div class="refl"></div><div class="net"></div><svg class="shuttle" viewBox="0 0 40 24" width="34" height="20"><g transform="translate(40 0) scale(-1 1)"><path d="M14 4 L38 0 L38 24 L14 20 Z" fill="#FFFFFF" opacity=".95"/><path d="M14 4 L38 0 M14 9 L38 8 M14 15 L38 16 M14 20 L38 24" stroke="#BFD3EA" stroke-width="1.2"/><rect x="12" y="4" width="3" height="16" fill="#E8EEF6"/><circle cx="8" cy="12" r="7" fill="#FFD9A0"/><circle cx="6" cy="10" r="2" fill="#FFF3DC"/></g></svg><div class="brolly">☂️</div><div class="ground"></div><div class="ripple" style="left:18%"></div><div class="ripple" style="left:44%;animation-delay:.8s"></div><div class="ripple" style="left:66%;animation-delay:1.5s"></div><div class="ripple" style="left:86%;animation-delay:2s"></div></div>
 </header>
 
 <main>
@@ -215,8 +254,9 @@ const DB_PATH = 'familyNight/scores';
 const KEY = i => 'n4b' + i;
 const LOCAL = 'fn4b-scores';
 
-const START = { h: 17, m: 0 };     // 5:00 PM first serve
-const END   = { h: 19, m: 0 };     // 7:00 PM court booking ends
+const START = { h: 20, m: 0 };     // 8:00 PM first serve
+const END   = { h: 22, m: 0 };     // 10:00 PM court booking ends
+const ENDTXT = '10:00';
 const SLOT_MIN = 9.5;              // Sunset Smash averaged ~9.5 minutes per round
 const PER_SET = 5;
 const MAIN = 10;                   // the main event: 2 sets; set 3 is a bonus
@@ -250,7 +290,7 @@ const rounds = [
 const SETS = [
   { name:"Drizzle", note:"Everyone rests once." },
   { name:"Downpour",    note:"Everyone rests once. After this set everyone has played 8, rested 2 and partnered each other twice: the main event ends here." },
-  { name:"Thunder · bonus", note:"Bonus set: only start it if the pace tracker says it fits before 7:00, and play as many rounds as time allows. Every bonus game counts, even if you only manage one or two.", bonus:true },
+  { name:"Thunder · bonus", note:"Bonus set: only start it if the pace tracker says it fits before 10:00, and play as many rounds as time allows. Every bonus game counts, even if you only manage one or two.", bonus:true },
 ];
 const N = rounds.length;
 
@@ -391,12 +431,12 @@ function renderPace(){
   if(d < MAIN){
     const mainOk = at(MAIN) <= end;
     return show(mainOk, mainOk ? '⏱️' : '⚠️', mainOk
-      ? `${pace} The main 10 rounds should finish around <b>${fmtClock(at(MAIN))}</b>. ${bonusFits ? `At this pace the bonus set fits too (done ≈ <b>${fmtClock(at(N))}</b>). 🎉` : `The bonus set would run to about <b>${fmtClock(at(N))}</b>, past 7:00, so skip it unless you speed up.`}`
-      : `${pace} The main 10 rounds would run to about <b>${fmtClock(at(MAIN))}</b>, past 7:00. Stop after <b>Set 1</b> (round 5) if needed: it is still fair.`);
+      ? `${pace} The main 10 rounds should finish around <b>${fmtClock(at(MAIN))}</b>. ${bonusFits ? `At this pace the bonus set fits too (done ≈ <b>${fmtClock(at(N))}</b>). 🎉` : `The bonus set would run to about <b>${fmtClock(at(N))}</b>, past ${ENDTXT}, so skip it unless you speed up.`}`
+      : `${pace} The main 10 rounds would run to about <b>${fmtClock(at(MAIN))}</b>, past ${ENDTXT}. Stop after <b>Set 1</b> (round 5) if needed: it is still fair.`);
   }
   return show(bonusFits, bonusFits ? '🎉' : '✋', bonusFits
-    ? `${pace} Main event done. The bonus set should finish around <b>${fmtClock(at(N))}</b>, before 7:00. Play as many as you like: every bonus game counts.`
-    : `${pace} Main event done. The bonus set would run to about <b>${fmtClock(at(N))}</b>, past 7:00. If you want one or two more games anyway, go ahead: every bonus game counts.`);
+    ? `${pace} Main event done. The bonus set should finish around <b>${fmtClock(at(N))}</b>, before ${ENDTXT}. Play as many as you like: every bonus game counts.`
+    : `${pace} Main event done. The bonus set would run to about <b>${fmtClock(at(N))}</b>, past ${ENDTXT}. If you want one or two more games anyway, go ahead: every bonus game counts.`);
 }
 
 // ── standings + stats: complete main sets, plus every bonus game that was played ──
@@ -496,18 +536,26 @@ async function drawPoster(){
   const sg = n => (n > 0 ? '+' : n < 0 ? '−' : '') + Math.abs(n);
 
   // monsoon sky
-  x.fillStyle = grad(0, HT, [[0, '#3E5677'], [.17, '#5F7FA5'], [.27, '#9DBCD8'], [.36, '#DCEBF4'], [.45, '#EEF6FA'], [1, '#F1F7FA']]);
+  x.fillStyle = grad(0, HT, [[0, '#0B1530'], [.1, '#14254A'], [.19, '#26406E'], [.27, '#5C7FA8'], [.34, '#B9D3E6'], [.41, '#E6F0F7'], [1, '#F1F7FA']]);
   x.fillRect(0, 0, W, HT);
   // heavy clouds
-  const blob = (cx, cy, r, a) => { x.beginPath(); x.arc(cx, cy, r, 0, 7); x.fillStyle = `rgba(28,42,66,${a})`; x.fill(); };
+  const blob = (cx, cy, r, a) => { x.beginPath(); x.arc(cx, cy, r, 0, 7); x.fillStyle = `rgba(5,12,28,${a + .1})`; x.fill(); };
   [[60, 20, 120, .3], [190, -10, 110, .28], [330, 10, 90, .22], [760, 0, 120, .26], [920, 30, 130, .3], [1060, -20, 100, .26], [560, -40, 110, .2]].forEach(c => blob(...c));
+  // floodlights and beams
+  [[70, 1], [W - 70, -1]].forEach(([lx, dir]) => {
+    x.save(); x.globalCompositeOperation = 'lighter';
+    let bg = x.createLinearGradient(0, 40, 0, 620); bg.addColorStop(0, 'rgba(255,240,200,.22)'); bg.addColorStop(1, 'rgba(255,240,200,0)');
+    x.fillStyle = bg; x.beginPath(); x.moveTo(lx - 8 * dir, 40); x.lineTo(lx + 8 * dir, 40); x.lineTo(lx + 640 * dir, 620); x.lineTo(lx + 200 * dir, 620); x.closePath(); x.fill();
+    const lg = x.createRadialGradient(lx, 40, 0, lx, 40, 90); lg.addColorStop(0, 'rgba(255,246,214,.95)'); lg.addColorStop(.25, 'rgba(255,240,190,.4)'); lg.addColorStop(1, 'rgba(255,240,190,0)');
+    x.fillStyle = lg; x.fillRect(lx - 90, -50, 180, 180); x.restore();
+    x.fillStyle = '#FFF6D6'; rr(lx - 16, 34, 32, 12, 6); x.fill(); });
   // rain (seeded so every poster looks the same)
   let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
-  x.save(); x.strokeStyle = 'rgba(255,255,255,.4)'; x.lineWidth = 2; x.lineCap = 'round';
+  x.save(); x.strokeStyle = 'rgba(207,227,255,.45)'; x.lineWidth = 2; x.lineCap = 'round';
   for(let k = 0; k < 140; k++){ const rx = rnd() * (W + 60), ry = rnd() * 290, L = 16 + rnd() * 18; x.globalAlpha = .4 + rnd() * .6; x.beginPath(); x.moveTo(rx, ry); x.lineTo(rx - L * .25, ry + L); x.stroke(); }
   x.restore();
   // lightning
-  x.save(); x.fillStyle = '#FFE08A'; x.shadowColor = 'rgba(255,224,138,.9)'; x.shadowBlur = 24; x.beginPath();
+  x.save(); x.fillStyle = '#F4F8FF'; x.shadowColor = 'rgba(160,195,255,.95)'; x.shadowBlur = 24; x.beginPath();
   [[905, 58], [866, 140], [896, 140], [858, 232], [934, 122], [902, 122], [938, 58]].forEach(([px, py], k) => k ? x.lineTo(px, py) : x.moveTo(px, py)); x.closePath(); x.fill(); x.restore();
   // the net, glistening in the rain
   const HZ = 300;
@@ -518,11 +566,11 @@ async function drawPoster(){
   let g;
 
   // header
-  font(800, 18); x.letterSpacing = '6px'; text('FAMILY BADMINTON · SESSION #4 · RESULTS', W / 2, 92, 'center', '#DCE9F7'); x.letterSpacing = '0px';
-  font(400, 104, 'R'); x.save(); x.shadowColor = 'rgba(20,35,60,.45)'; x.shadowOffsetY = 5; x.shadowBlur = 0;
+  font(800, 18); x.letterSpacing = '6px'; text('FAMILY BADMINTON · SESSION #4 · RESULTS', W / 2, 92, 'center', '#A9C4F0'); x.letterSpacing = '0px';
+  font(400, 104, 'R'); x.save(); x.shadowColor = 'rgba(140,190,255,.55)'; x.shadowOffsetY = 0; x.shadowBlur = 28;
   g = x.createLinearGradient(W / 2 - 330, 0, W / 2 + 330, 0); g.addColorStop(0, '#FFFFFF'); g.addColorStop(.55, '#BDEBFF'); g.addColorStop(1, '#FFE3A1');
   x.textAlign = 'center'; x.fillStyle = g; x.fillText('Monsoon Rally', W / 2, 405); x.restore();
-  font(700, 21); text('Thursday 10 December 2026 · Andalas Sports Complex', W / 2, 446, 'center', C.ink);
+  font(700, 21); text('Thursday 10 December 2026 · 8–10 PM · Andalas Sports Complex', W / 2, 448, 'center', '#F2F7FF');
 
   // champion
   const champ = st.list[0]; const joint = st.list.filter(p => p.rank === 1);
