@@ -175,3 +175,19 @@ When a session is over, copy `family/index.html` to `family-night-N.html` (make 
   slots, so no round repeats Sunset Smash: main event of 10 rounds (everyone plays 8, rests 2, partners each other twice),
   then a bonus set where every game counts. Planned at 9.5 min a round (main event ≈ 9:35 PM). Scores under
   `familyNight/scores/n4b0` … `n4b14`.
+  Archived read-only at `family-session-4.html` (final: Kishan champion 6–3, round 12 of the bonus set included).
+
+- **Session #5 · Pocket Arena (Sat 12 Dec 2026, 4–6 PM, Arena 89):** the usual five, candy daytime theme with a real
+  3D toy stadium in the header (`family/arena3d.js`, Three.js r160 + GSAP 3.12.5 served from `family/vendor/`, no CDN).
+  The players are little toys who walk to their court spots for the current round; the resting player sits on the bench
+  as umpire; a shuttle rallies between them; winners jump and confetti falls when a round is scored; the scoreboard
+  shows the round. Tap the court to change the camera (GSAP camera moves).
+  - **Lite mode** (battery saver): a still picture `family/pocket-arena-lite.webp` instead of WebGL. Chosen automatically
+    for reduced motion, data saver, under 4 GB memory, 2 or fewer cores, no WebGL, battery under 20% and not charging,
+    or a measured frame rate under ~22 fps after the intro. The 🔋/✨ button switches by hand and is remembered on that phone.
+    `?mode=3d` or `?mode=lite` forces one. The 3D scene renders at most 30 fps, caps the pixel ratio at 1.75, and
+    pauses when scrolled off-screen or the tab is hidden; Three.js is only downloaded in 3D mode.
+  - **Fun extras:** a 🎲 twist card on the round on court (optional fun rules, tap to reveal), a 🔥 flame on anyone with
+    3+ wins in a row, and a "Thriller!" / "Demolition!" cheer when a round is scored.
+  - Same fair 15-round format; rounds 1–3 are match-ups there was no time for on Thursday. Planned at 9.5 min a round
+    (main event ≈ 5:35 PM). Scores under `familyNight/scores/n5b0` … `n5b14`.
