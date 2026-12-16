@@ -191,3 +191,19 @@ When a session is over, copy `family/index.html` to `family-night-N.html` (make 
     3+ wins in a row, and a "Thriller!" / "Demolition!" cheer when a round is scored.
   - Same fair 15-round format; rounds 1–3 are match-ups there was no time for on Thursday. Planned at 9.5 min a round
     (main event ≈ 5:35 PM). Scores under `familyNight/scores/n5b0` … `n5b14`.
+
+  Archived read-only at `family-session-5.html` (final: Rasheed champion 7–2, +42; round 10 was skipped and bonus
+  round 11 played, so all 10 games played count). The 3D still works there, loaded from `family/arena3d.js`.
+
+- **Standings rule (from Session #5 on):** every scored game counts, once 5 games are in, whether it is a main round,
+  a bonus round, out of order or after a skipped round. Ranked by wins, then points difference, then points scored; the
+  P column and the heading say who played how many, and skipped main rounds are named. Half-typed or level scores
+  are ignored until fixed. Checked against an independent calculation on 314 score sheets.
+
+- **Session #6 · Prime Time (Thu 17 Dec 2026, 8–10 PM, Andalas Sports Complex):** a full redesign, no 3D. Dark
+  "broadcast" look: Anton display type, volt-lime accent, floodlight glows, film grain, a sticky top bar
+  (Live · Rounds · Table · Poster), a live countdown to first serve that turns into "court time left", a results
+  ticker, an "on court now" panel with a jump-to-score button, player cards with win bars, a 15-step progress bar
+  in the pace tracker, and a table with each player's last-5 form. Twist cards, hot streaks and cheers carry over.
+  New schedule: rounds 1–4 are four of the five match-ups not reached on Saturday (the fifth, round 14, can't fit a
+  fair main event). Planned at 10 min a round (main event ≈ 9:40 PM). Scores under `familyNight/scores/n6b0` … `n6b14`.

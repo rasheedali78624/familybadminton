@@ -3,224 +3,308 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<meta name="theme-color" content="#FFC9B0">
-<title>Pocket Arena · Family Badminton</title>
-<meta property="og:title" content="Pocket Arena · Family Badminton 🏟️">
-<meta property="og:description" content="Sat 12 Dec · 4–6 PM · Arena 89. Five players, ten rounds, a tiny 3D stadium and live scores.">
-<meta property="og:image" content="https://rasheedali78624.github.io/familybadminton/family/pocket-arena.jpg?v=1">
+<meta name="theme-color" content="#06080D">
+<meta name="color-scheme" content="dark">
+<title>Prime Time · Family Badminton</title>
+<meta property="og:title" content="Prime Time · Family Badminton">
+<meta property="og:description" content="Thu 17 Dec · 8–10 PM · Andalas Sports Complex. Five players, ten rounds, live scores.">
+<meta property="og:image" content="https://rasheedali78624.github.io/familybadminton/family/prime-time.jpg?v=1">
 <meta property="og:url" content="https://rasheedali78624.github.io/familybadminton/family/">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <style>
   :root{
-    --bg:#FFF6EA; --ink:#25223A; --ink2:#5E5A74; --faint:#A29DB5;
-    --card:#FFFFFF; --line:#F3E7D9; --line2:#EADBC8;
-    --peach:#FFD6A5; --coral:#FF7A59; --coral2:#E8553A; --pink:#FF7FA6; --lilac:#C9C2FA; --lilac2:#6C5CE7;
-    --sky:#BFE3F5; --mint:#B4EBD9; --mint2:#16A06B; --butter:#FFE3A1; --red:#E5534B; --amber:#FFC857;
+    --bg:#06080D; --bg2:#0B0F18; --panel:rgba(255,255,255,.035); --panel2:rgba(255,255,255,.06);
+    --line:rgba(255,255,255,.08); --line2:rgba(255,255,255,.15);
+    --ink:#F3F5FA; --ink2:#A7B0C2; --faint:#6B7589;
+    --volt:#D4FF3A; --flare:#FF5B3A; --violet:#9B8CFF; --ice:#7FD7FF; --gold:#FFD36B;
+    --disp:Anton, Impact, 'Arial Narrow', sans-serif;
   }
   *{ box-sizing:border-box; }
-  html{ -webkit-text-size-adjust:100%; }
+  html{ -webkit-text-size-adjust:100%; scroll-behavior:smooth; scroll-padding-top:74px; background:var(--bg); }
   body{ margin:0; font-family:Inter, system-ui, sans-serif; color:var(--ink); background:var(--bg); min-height:100vh; overflow-x:hidden;
-    background-image:radial-gradient(circle at 12% 30%, rgba(108,92,231,.06) 0 3px, transparent 4px), radial-gradient(circle at 70% 60%, rgba(255,122,89,.08) 0 2px, transparent 3px), radial-gradient(circle at 40% 85%, rgba(22,160,107,.06) 0 4px, transparent 5px);
-    background-size:140px 160px, 110px 130px, 190px 170px; }
-  a{ color:var(--lilac2); }
+    font-feature-settings:"tnum" 1; -webkit-font-smoothing:antialiased; }
+  /* film grain over everything, very faint */
+  body::after{ content:""; position:fixed; inset:0; z-index:90; pointer-events:none; opacity:.05;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+  a{ color:var(--volt); }
+  .d{ font-family:var(--disp); font-weight:400; text-transform:uppercase; letter-spacing:.5px; }
+  ::selection{ background:var(--volt); color:#0B0F18; }
 
-  /* ── hero: a sunny afternoon at a toy stadium ── */
-  .hero{ position:relative; overflow:hidden; text-align:center; padding:40px 16px 6px; isolation:isolate;
-    background:radial-gradient(90% 50% at 50% 0%, rgba(255,233,168,.9) 0%, transparent 62%), linear-gradient(180deg, #FFC9B0 0%, #FFD9C4 32%, #FFE9DA 64%, var(--bg) 100%); }
-  .sun{ position:absolute; right:7%; top:16px; width:66px; height:66px; border-radius:50%; z-index:0;
-    background:radial-gradient(circle at 38% 38%, #FFF7CF, #FFD45E 58%, #FFB84D); box-shadow:0 0 0 12px rgba(255,220,120,.25), 0 0 60px 22px rgba(255,200,100,.35); animation:bob 7s ease-in-out infinite; }
-  .puff{ position:absolute; left:0; height:30px; border-radius:999px; background:#fff; opacity:.85; z-index:0; animation:drift 48s linear infinite; }
-  .puff::before, .puff::after{ content:""; position:absolute; bottom:8px; border-radius:50%; background:#fff; }
-  .puff::before{ left:16%; width:40px; height:40px; } .puff::after{ left:44%; width:52px; height:52px; }
-  .puff.p1{ width:118px; top:52px; animation-delay:-8s; } .puff.p2{ width:90px; top:128px; opacity:.65; animation-duration:64s; animation-delay:-40s; }
-  .puff.p3{ width:104px; top:20px; opacity:.75; animation-duration:56s; animation-delay:-26s; }
-  @keyframes drift{ from{ transform:translateX(-160px); } to{ transform:translateX(calc(100vw + 40px)); } }
-  .bit{ position:absolute; width:11px; height:11px; border-radius:3px; z-index:0; opacity:.8; animation:bob 5s ease-in-out infinite; }
-  @keyframes bob{ 50%{ transform:translateY(-10px) rotate(25deg); } }
-  .eyebrow{ position:relative; font-size:12.5px; font-weight:800; letter-spacing:4px; color:var(--coral2); text-transform:uppercase; }
-  h1{ position:relative; font-family:'Lilita One', Inter, sans-serif; font-weight:400; font-size:clamp(48px, 14vw, 86px); line-height:1; margin:10px 0 6px; letter-spacing:1px;
-    background:linear-gradient(100deg, #FF7A59 0%, #FF5E8A 38%, #8C7CF0 72%, #5BB8F5 100%); -webkit-background-clip:text; background-clip:text; color:transparent;
-    filter:drop-shadow(0 3px 0 #fff) drop-shadow(0 7px 0 rgba(37,34,58,.10)); animation:pop 3.6s ease-in-out infinite; }
-  @keyframes pop{ 50%{ transform:translateY(-3px) scale(1.02); } }
-  .session{ position:relative; font-weight:700; color:var(--ink2); font-size:15px; letter-spacing:.3px; }
-  .meta{ position:relative; display:flex; flex-wrap:wrap; justify-content:center; gap:7px 8px; margin:16px auto 0; max-width:520px; }
-  .chip{ font-size:12.5px; font-weight:700; padding:7px 12px; border-radius:999px; background:rgba(255,255,255,.78); border:1px solid #fff; color:var(--ink); white-space:nowrap; box-shadow:0 4px 12px rgba(232,85,58,.12); }
-  .meta, .eyebrow, h1, .session{ z-index:2; }
-  /* the 3D stadium (or its still picture in lite mode) */
-  .stage{ position:relative; z-index:2; height:clamp(270px, 76vw, 380px); max-width:640px; margin:8px auto 0; }
-  .lite-img, .arena-canvas, #stage3d{ position:absolute; inset:0; width:100%; height:100%; }
-  .lite-img{ object-fit:contain; transition:opacity .7s; }
-  .stage.live .lite-img{ opacity:0; }
-  .arena-canvas{ touch-action:pan-y; cursor:pointer; -webkit-tap-highlight-color:transparent; }
-  .mode{ position:absolute; right:0; top:2px; z-index:3; font:800 12px Inter, sans-serif; padding:7px 11px; border-radius:999px; border:1px solid #fff; background:rgba(255,255,255,.85); color:var(--ink); cursor:pointer; box-shadow:0 3px 10px rgba(120,70,40,.12); }
-  .hint{ position:absolute; left:0; right:0; bottom:2px; z-index:3; font-size:11px; font-weight:600; color:var(--ink2); opacity:0; transition:opacity .5s; pointer-events:none; }
-  .stage.live .hint{ opacity:.75; }
-  .cap{ position:relative; z-index:2; display:inline-flex; flex-wrap:wrap; justify-content:center; align-items:center; gap:3px 6px; margin:4px auto 0; padding:9px 14px; border-radius:16px;
-    background:#fff; box-shadow:0 6px 16px rgba(232,85,58,.12); font-size:13px; font-weight:600; line-height:1.4; max-width:100%; }
-  .cap b{ color:var(--coral2); } .cap i{ font-style:normal; color:var(--faint); font-weight:800; font-size:11px; letter-spacing:1px; } .cap span{ white-space:nowrap; }
+  /* ── sticky top bar ── */
+  .nav{ position:sticky; top:0; z-index:40; display:flex; align-items:center; gap:10px; padding:10px 16px; padding-top:calc(10px + env(safe-area-inset-top));
+    background:rgba(6,8,13,.74); -webkit-backdrop-filter:saturate(1.5) blur(16px); backdrop-filter:saturate(1.5) blur(16px); border-bottom:1px solid var(--line); }
+  .brand{ font-family:var(--disp); font-size:19px; letter-spacing:1px; color:var(--ink); text-decoration:none; white-space:nowrap; }
+  .brand b{ color:var(--volt); font-weight:400; }
+  .tabs{ display:flex; gap:2px; margin-left:auto; overflow-x:auto; scrollbar-width:none; }
+  .tabs::-webkit-scrollbar{ display:none; }
+  .tabs a{ font-size:12.5px; font-weight:700; color:var(--ink2); text-decoration:none; padding:7px 11px; border-radius:999px; white-space:nowrap; transition:background .25s, color .25s; }
+  .tabs a.on{ background:var(--volt); color:#0B0F18; }
 
-  /* fun bits: twist cards, hot streaks, cheers */
-  .twist-btn{ margin-top:10px; width:100%; min-height:40px; border:1.5px dashed var(--lilac); border-radius:12px; background:#F6F3FF; color:var(--lilac2); font:800 13px Inter, sans-serif; cursor:pointer; }
-  .twist{ margin-top:10px; padding:10px 12px; border-radius:12px; background:linear-gradient(135deg, #F3F0FF, #FFF0F5); font-size:13px; line-height:1.45; animation:flip .5s ease-out; }
-  .twist b{ color:var(--lilac2); }
-  @keyframes flip{ from{ transform:perspective(400px) rotateX(70deg); opacity:0; } }
-  .av{ position:relative; }
-  .flame{ position:absolute; right:-9px; top:-9px; font:800 10.5px Inter, sans-serif; padding:2px 5px; border-radius:999px; background:#FFF0E0; color:var(--coral2); box-shadow:0 2px 6px rgba(232,85,58,.3); animation:flick 1.1s ease-in-out infinite; }
+  /* ── hero: a broadcast title card ── */
+  .hero{ position:relative; overflow:hidden; isolation:isolate; padding:34px 0 0; border-bottom:1px solid var(--line); }
+  .glow{ position:absolute; border-radius:50%; filter:blur(70px); z-index:-1; pointer-events:none; animation:float 14s ease-in-out infinite; }
+  .g1{ width:360px; height:300px; left:-120px; top:-80px; background:rgba(212,255,58,.30); }
+  .g2{ width:420px; height:380px; right:-170px; top:60px; background:rgba(155,140,255,.36); animation-delay:-7s; }
+  .g3{ width:300px; height:200px; left:30%; bottom:-120px; background:rgba(127,215,255,.18); animation-delay:-3s; }
+  @keyframes float{ 50%{ transform:translate(24px, 18px) scale(1.08); } }
+  .court{ position:absolute; right:-90px; top:70px; width:min(520px, 110vw); height:auto; z-index:-1; opacity:.55;
+    -webkit-mask-image:linear-gradient(90deg, transparent, #000 40%); mask-image:linear-gradient(90deg, transparent, #000 40%); }
+  .wrap{ max-width:660px; margin:0 auto; padding:0 16px; }
+  .kicker{ display:flex; flex-wrap:wrap; align-items:center; gap:10px 12px; font-size:11.5px; font-weight:800; letter-spacing:3px; text-transform:uppercase; color:var(--ink2); }
+  .onair{ display:inline-flex; align-items:center; gap:7px; padding:5px 10px 5px 9px; border-radius:6px; background:rgba(255,255,255,.07); border:1px solid var(--line2); color:var(--ink); letter-spacing:2px; }
+  .onair i{ width:8px; height:8px; border-radius:50%; background:var(--volt); }
+  .onair.live{ background:var(--flare); border-color:var(--flare); color:#fff; }
+  .onair.live i{ background:#fff; animation:blink 1.2s infinite; }
+  @keyframes blink{ 50%{ opacity:.25; } }
+  .title{ margin:14px 0 0; font-family:var(--disp); font-weight:400; text-transform:uppercase; line-height:.9; letter-spacing:-.5px; font-size:clamp(96px, 32vw, 196px); }
+  .title span{ display:block; animation:rise .9s cubic-bezier(.2,.8,.2,1) both; }
+  .title .t2{ color:var(--volt); filter:drop-shadow(0 0 28px rgba(212,255,58,.35));
+    background:linear-gradient(100deg, var(--volt) 0 40%, #F7FFD4 50%, var(--volt) 60% 100%); background-size:260% 100%; -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent;
+    animation:rise .9s .08s cubic-bezier(.2,.8,.2,1) both, sheen 5s 1.2s ease-in-out infinite; }
+  @keyframes rise{ from{ opacity:0; transform:translateY(24px); } }
+  @keyframes sheen{ 0%,100%{ background-position:100% 0; } 50%{ background-position:0 0; } }
+  .lede{ margin:16px 0 0; font-size:16px; font-weight:600; color:var(--ink2); letter-spacing:.2px; animation:rise .9s .16s both; }
+  .lede b{ color:var(--ink); }
+  .clock{ display:flex; align-items:baseline; flex-wrap:wrap; gap:4px 12px; margin-top:22px; animation:rise .9s .22s both; }
+  .ck-l{ font-size:11.5px; font-weight:800; letter-spacing:2.5px; text-transform:uppercase; color:var(--faint); }
+  .ck-v{ font-family:var(--disp); font-size:40px; line-height:1; color:var(--ink); letter-spacing:1px; font-variant-numeric:tabular-nums; }
+  .facts{ display:grid; grid-template-columns:repeat(4, 1fr); margin:22px 0 0; border-top:1px solid var(--line); animation:rise .9s .28s both; }
+  .facts div{ padding:14px 12px 16px 0; border-right:1px solid var(--line); }
+  .facts div + div{ padding-left:12px; }
+  .facts div:last-child{ border-right:0; }
+  .facts dt{ font-size:10.5px; font-weight:800; letter-spacing:2px; text-transform:uppercase; color:var(--faint); margin-bottom:6px; }
+  .facts dd{ margin:0; font-size:14.5px; font-weight:700; color:var(--ink); line-height:1.25; }
+  @media (max-width:520px){ .facts{ grid-template-columns:1fr 1fr; } .facts div:nth-child(2){ border-right:0; } .facts div:nth-child(3){ padding-left:0; } .facts div:nth-child(n+3){ border-top:1px solid var(--line); } }
+  /* results ticker along the bottom of the hero */
+  .ticker{ position:relative; overflow:hidden; border-top:1px solid var(--line); background:rgba(0,0,0,.35); height:40px; display:flex; align-items:center;
+    -webkit-mask-image:linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); mask-image:linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); }
+  .tk{ display:flex; gap:18px; white-space:nowrap; font-size:13px; font-weight:600; color:var(--ink2); animation:tick 40s linear infinite; padding-left:18px; }
+  .tk b{ color:var(--volt); font-weight:800; margin-right:6px; } .tk em{ font-style:normal; color:var(--ink); font-weight:800; margin:0 6px; }
+  .tk .sep{ color:var(--faint); font-size:9px; align-self:center; }
+  @keyframes tick{ to{ transform:translateX(-50%); } }
+
+  /* ── sections ── */
+  section{ padding:30px 0 6px; }
+  .h2{ display:flex; align-items:baseline; justify-content:space-between; gap:12px; margin:0 0 6px; }
+  .h2 .d{ font-size:44px; line-height:1; }
+  .h2 small{ font-size:11.5px; font-weight:800; letter-spacing:2.5px; text-transform:uppercase; color:var(--faint); }
+  .sub{ font-size:13.5px; color:var(--ink2); line-height:1.55; margin:0 0 16px; }
+  .status{ display:flex; align-items:center; gap:8px; font-size:12.5px; color:var(--ink2); margin:0 0 14px; }
+  .dot{ width:8px; height:8px; border-radius:50%; background:var(--volt); flex:none; box-shadow:0 0 0 0 rgba(212,255,58,.5); animation:pulse 1.8s infinite; }
+  .dot.err{ background:var(--flare); animation:none; }
+  @keyframes pulse{ 70%{ box-shadow:0 0 0 8px rgba(212,255,58,0); } 100%{ box-shadow:0 0 0 0 rgba(212,255,58,0); } }
+
+  /* on-court feature */
+  .feature{ position:relative; overflow:hidden; border-radius:24px; padding:18px 18px 16px; border:1px solid rgba(212,255,58,.35);
+    background:radial-gradient(120% 90% at 0% 0%, rgba(212,255,58,.13), transparent 55%), radial-gradient(100% 100% at 100% 100%, rgba(155,140,255,.14), transparent 60%), var(--bg2);
+    box-shadow:0 20px 60px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.06); }
+  .f-top{ display:flex; align-items:center; justify-content:space-between; gap:10px; }
+  .ltag{ display:inline-flex; align-items:center; gap:7px; font-size:11px; font-weight:900; letter-spacing:2px; text-transform:uppercase; padding:6px 10px; border-radius:6px; background:var(--flare); color:#fff; white-space:nowrap; }
+  .ltag i{ width:7px; height:7px; border-radius:50%; background:#fff; animation:blink 1.2s infinite; }
+  .ltag.first{ background:var(--volt); color:#0B0F18; }
+  .f-rd{ font-size:22px; white-space:nowrap; } .f-rd em{ font-style:normal; color:var(--faint); font-size:15px; margin-left:3px; }
+  .f-teams{ display:grid; grid-template-columns:1fr auto 1fr; align-items:center; gap:10px; margin:18px 0 16px; }
+  .f-team{ display:flex; flex-direction:column; gap:8px; min-width:0; } .f-team.r{ align-items:flex-end; text-align:right; }
+  .f-pl{ display:flex; align-items:center; gap:9px; font-family:var(--disp); font-size:clamp(25px, 7.6vw, 36px); line-height:1; text-transform:uppercase; letter-spacing:.5px; }
+  .f-team.r .f-pl{ flex-direction:row-reverse; }
+  .f-pl i{ width:10px; height:10px; border-radius:3px; background:var(--c); box-shadow:0 0 12px var(--c); flex:none; }
+  .f-vs{ font-size:18px; color:var(--volt); width:44px; height:44px; border-radius:50%; display:grid; place-items:center; border:1px solid rgba(212,255,58,.4); background:rgba(212,255,58,.06); }
+  .f-foot{ display:flex; align-items:center; justify-content:space-between; gap:10px; padding-top:14px; border-top:1px solid var(--line); font-size:13px; color:var(--ink2); }
+  .f-foot b{ color:var(--ink); }
+  .f-go{ font-size:13px; font-weight:800; color:#0B0F18; background:var(--volt); text-decoration:none; padding:9px 14px; border-radius:999px; white-space:nowrap; }
+  .f-next{ margin-top:12px; font-size:12.5px; color:var(--ink2); line-height:1.5; } .f-next span{ font-weight:800; letter-spacing:1.5px; text-transform:uppercase; color:var(--faint); font-size:10.5px; margin-right:6px; }
+  .f-done{ text-align:center; padding:12px 4px 6px; } .f-done .d{ font-size:54px; color:var(--volt); line-height:1; } .f-done p{ color:var(--ink2); font-size:14px; margin:10px 0 16px; }
+
+  /* squad */
+  .squad{ display:grid; grid-template-columns:repeat(5, 1fr); gap:8px; margin-top:22px; }
+  .pc{ position:relative; text-align:center; padding:14px 4px 10px; border-radius:16px; background:var(--panel); border:1px solid var(--line); transition:opacity .3s; }
+  .pc.lead{ border-color:rgba(212,255,58,.45); background:linear-gradient(180deg, rgba(212,255,58,.10), var(--panel)); }
+  .pc.rest .av, .pc.rest .nm, .pc.rest .rec, .pc.rest .bar{ opacity:.5; }
+  .av{ position:relative; width:42px; height:42px; margin:0 auto; border-radius:50%; display:grid; place-items:center; font-family:var(--disp); font-size:20px; color:#0B0F18; background:var(--c);
+    box-shadow:0 0 0 3px var(--bg2), 0 0 0 4px var(--c), 0 6px 20px rgba(0,0,0,.4); }
+  .pc .nm{ font-size:12px; font-weight:800; margin-top:10px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .pc .rec{ font-family:var(--disp); font-size:19px; margin-top:2px; letter-spacing:.5px; }
+  .bar{ height:3px; border-radius:3px; background:rgba(255,255,255,.08); margin:7px 8px 0; overflow:hidden; } .bar i{ display:block; height:100%; background:var(--c); border-radius:3px; transition:width .6s; }
+  .pc-tag{ position:absolute; left:50%; top:-9px; transform:translateX(-50%); font-size:9px; font-weight:900; letter-spacing:1.5px; text-transform:uppercase; padding:3px 7px; border-radius:5px; background:var(--bg2); border:1px solid var(--line2); color:var(--ink); white-space:nowrap; }
+  .flame{ position:absolute; right:-12px; top:-8px; font:800 10px Inter, sans-serif; padding:2px 5px; border-radius:999px; background:#2A1408; color:#FFB067; border:1px solid rgba(255,140,60,.5); animation:flick 1.1s ease-in-out infinite; }
   @keyframes flick{ 50%{ transform:scale(1.12) rotate(-6deg); } }
-  .toast{ position:fixed; left:50%; bottom:calc(18px + env(safe-area-inset-bottom)); z-index:60; transform:translate(-50%, 160%); padding:12px 18px; border-radius:16px; background:var(--ink); color:#fff;
-    font-weight:600; font-size:14px; line-height:1.4; box-shadow:0 10px 30px rgba(0,0,0,.25); transition:transform .45s cubic-bezier(.2,1.4,.4,1); width:max-content; max-width:calc(100% - 32px); text-align:center; }
-  .toast.show{ transform:translate(-50%, 0); }
-  .toast b{ color:#FFE27A; font-family:'Lilita One', Inter, sans-serif; font-weight:400; font-size:18px; letter-spacing:.5px; }
-  .cf{ position:fixed; top:-14px; z-index:55; width:9px; height:13px; border-radius:2px; pointer-events:none; animation:fall var(--d) linear forwards; }
-  @keyframes fall{ to{ transform:translate(var(--x), 105vh) rotate(var(--r)); } }
-
-  /* ── layout ── */
-  main{ max-width:600px; margin:0 auto; padding:0 16px 40px; }
-  .status{ display:flex; align-items:center; justify-content:center; gap:8px; font-size:12.5px; color:var(--ink2); padding:14px 0 4px; text-align:center; }
-  .dot{ width:9px; height:9px; border-radius:50%; background:var(--mint2); flex:none; animation:pulse 1.8s infinite; }
-  .dot.err{ background:var(--red); animation:none; }
-  @keyframes pulse{ 0%{ box-shadow:0 0 0 0 rgba(46,156,120,.5); } 70%{ box-shadow:0 0 0 8px rgba(46,156,120,0); } 100%{ box-shadow:0 0 0 0 rgba(46,156,120,0); } }
-  .title{ font-family:'Lilita One', Inter, sans-serif; font-size:26px; color:var(--coral2); text-align:center; margin:30px 0 4px; font-weight:400; }
-  .sub{ text-align:center; font-size:13px; color:var(--ink2); margin-bottom:14px; line-height:1.5; }
-
-  /* players: each has a pastel colour */
-  .players{ display:grid; grid-template-columns:repeat(5, 1fr); gap:6px; margin-top:12px; }
-  .pl{ text-align:center; }
-  .av{ width:46px; height:46px; margin:0 auto; border-radius:50%; display:grid; place-items:center; font-family:'Lilita One', Inter, sans-serif; font-size:20px; color:var(--ink);
-    background:var(--c, var(--peach)); box-shadow:0 0 0 3px #fff, 0 4px 12px rgba(120,70,40,.15); transition:opacity .3s, filter .3s; }
-  .pl.lead .av{ box-shadow:0 0 0 3px #fff, 0 0 0 6px var(--coral), 0 6px 16px rgba(255,122,89,.35); }
-  .pl.rest .av{ filter:saturate(.3); opacity:.55; }
-  .pl .nm{ font-size:12.5px; font-weight:800; margin-top:7px; }
-  .pl .rec{ font-size:11px; color:var(--ink2); font-variant-numeric:tabular-nums; }
-  .pl.rest .nm::after{ content:" 💤"; font-size:10px; }
 
   /* pace */
-  .pace{ display:flex; gap:12px; align-items:center; margin-top:18px; padding:12px 14px; border-radius:16px; font-size:13px; line-height:1.45; color:var(--ink);
-    background:linear-gradient(135deg, #FFF0E3, #F3F0FF); border:1px solid #FFDCC8; }
-  .pace .ico{ font-size:22px; } .pace b{ color:var(--coral2); }
-  .set-num, .set-name, .av, .tr .rk, .title{ font-weight:400; }
-  .pace.warn{ border-color:#F5C98A; background:linear-gradient(135deg, #FFF1D6, #FFE7E2); }
+  .pace{ margin-top:12px; padding:14px 16px; border-radius:18px; background:var(--panel); border:1px solid var(--line); }
+  .segs{ display:grid; grid-template-columns:repeat(10, 1fr) 4px repeat(5, 1fr); gap:4px; margin-bottom:12px; }
+  .segs i{ height:6px; border-radius:3px; background:rgba(255,255,255,.08); }
+  .segs i.b{ background:rgba(155,140,255,.16); } .segs i.gap{ background:none; }
+  .segs i.on{ background:var(--volt); box-shadow:0 0 10px rgba(212,255,58,.4); } .segs i.b.on{ background:var(--violet); box-shadow:0 0 10px rgba(155,140,255,.5); }
+  .segs i.cur{ background:repeating-linear-gradient(90deg, var(--volt) 0 4px, transparent 4px 7px); animation:blink 1.4s infinite; }
+  .p-msg{ display:flex; gap:12px; align-items:flex-start; font-size:13px; line-height:1.5; color:var(--ink2); }
+  .p-msg .ico{ font-size:19px; line-height:1.2; } .p-msg b{ color:var(--ink); }
+  .pace.warn{ border-color:rgba(255,91,58,.45); background:linear-gradient(135deg, rgba(255,91,58,.10), var(--panel)); }
 
-  /* sets + rounds */
-  .set-head{ display:flex; align-items:center; gap:10px; margin:26px 0 8px; }
-  .set-num{ font-family:'Lilita One', Inter, sans-serif; font-size:14px; color:var(--ink); padding:5px 12px 4px; border-radius:999px; background:var(--setc, var(--butter)); white-space:nowrap; }
-  .set-name{ font-family:'Lilita One', Inter, sans-serif; font-size:20px; white-space:nowrap; color:var(--ink); }
-  .set-line{ flex:1; height:2px; border-radius:2px; background:linear-gradient(90deg, var(--setc, var(--butter)), transparent); }
-  .pips{ display:flex; gap:4px; } .pip{ width:8px; height:8px; border-radius:50%; background:var(--line2); } .pip.on{ background:var(--coral); }
-  .set-note{ font-size:12px; color:var(--ink2); margin:-2px 0 10px; }
-  .list{ display:flex; flex-direction:column; gap:12px; }
-  .card{ position:relative; overflow:hidden; background:var(--card); border:1px solid var(--line); border-radius:18px; padding:14px 16px 12px; box-shadow:0 6px 20px rgba(120,70,40,.10); }
-  .card::before{ content:""; position:absolute; left:0; top:0; bottom:0; width:5px; background:linear-gradient(180deg, var(--peach), var(--lilac)); }
-  .card.done::before{ background:linear-gradient(180deg, var(--mint), var(--sky)); }
-  .card.now{ border-color:var(--coral); box-shadow:0 0 0 3px rgba(255,122,89,.18), 0 8px 22px rgba(255,122,89,.22); animation:glow 2.4s ease-in-out infinite; }
-  @keyframes glow{ 50%{ box-shadow:0 0 0 5px rgba(255,122,89,.12), 0 10px 28px rgba(255,122,89,.3); } }
-  .top{ display:flex; justify-content:space-between; align-items:center; margin-bottom:8px; gap:8px; }
-  .badge{ font-weight:800; font-size:12px; padding:4px 11px; border-radius:999px; letter-spacing:.6px; color:var(--lilac2); background:#FFEFE6; }
-  .card.now .badge{ background:var(--coral); color:#fff; }
-  .tag{ font-size:11px; font-weight:800; letter-spacing:1px; text-transform:uppercase; }
-  .tag.now{ color:var(--coral2); } .tag.next{ color:var(--ink2); } .tag.done{ color:var(--mint2); }
-  .time{ font-size:12.5px; color:var(--ink2); font-weight:600; font-variant-numeric:tabular-nums; }
-  .team{ display:flex; align-items:center; justify-content:space-between; gap:10px; padding:6px 0; }
-  .tn{ font-size:16px; font-weight:600; flex:1; min-width:0; color:var(--ink); }
-  .team.win .tn{ color:var(--mint2); font-weight:800; } .team.lose .tn{ color:var(--faint); }
-  .score{ width:60px; text-align:center; font-size:20px; font-weight:800; padding:8px 0; border-radius:12px; border:1.5px solid var(--line2); background:#FFFBF6; color:var(--ink); font-family:inherit; -moz-appearance:textfield; }
+  /* rounds */
+  .set{ display:flex; align-items:center; gap:12px; margin:26px 0 6px; }
+  .set-k{ font-size:11px; font-weight:900; letter-spacing:2.5px; color:#0B0F18; background:var(--setc); padding:5px 8px; border-radius:5px; }
+  .set-n{ font-size:26px; white-space:nowrap; }
+  .set-l{ flex:1; height:1px; background:linear-gradient(90deg, var(--line2), transparent); }
+  .set-p{ font-size:12px; font-weight:800; color:var(--faint); letter-spacing:1px; }
+  .set-note{ font-size:12.5px; color:var(--faint); margin:0 0 12px; line-height:1.5; }
+  .list{ display:flex; flex-direction:column; gap:10px; }
+  .card{ position:relative; border-radius:20px; padding:14px 16px 12px; background:var(--panel); border:1px solid var(--line); transition:border-color .3s, background .3s; }
+  .card.done{ background:rgba(255,255,255,.025); }
+  .card.now{ border-color:rgba(212,255,58,.55); background:linear-gradient(180deg, rgba(212,255,58,.07), var(--panel) 60%); box-shadow:0 0 0 4px rgba(212,255,58,.06), 0 18px 40px rgba(0,0,0,.35); }
+  .c-top{ display:flex; align-items:center; gap:10px; margin-bottom:8px; }
+  .c-no{ font-size:22px; color:var(--ink); letter-spacing:1px; }
+  .card.done .c-no{ color:var(--faint); }
+  .tag{ font-size:10.5px; font-weight:900; letter-spacing:1.8px; text-transform:uppercase; padding:4px 8px; border-radius:5px; }
+  .tag.now{ background:var(--flare); color:#fff; } .tag.next{ background:rgba(255,255,255,.07); color:var(--ink2); } .tag.done{ background:rgba(212,255,58,.12); color:var(--volt); } .tag.bonus{ background:rgba(155,140,255,.14); color:var(--violet); }
+  .time{ margin-left:auto; font-size:12px; color:var(--faint); font-weight:700; }
+  .team{ display:flex; align-items:center; justify-content:space-between; gap:10px; padding:5px 0; }
+  .tn{ display:flex; align-items:center; gap:10px; font-size:16.5px; font-weight:700; flex:1; min-width:0; color:var(--ink); }
+  .dots{ display:flex; flex:none; } .dots i{ width:12px; height:12px; border-radius:50%; background:var(--c); border:2px solid var(--bg2); } .dots i + i{ margin-left:-5px; }
+  .wk{ font-size:10px; font-weight:900; letter-spacing:1.5px; color:#0B0F18; background:var(--volt); padding:3px 6px; border-radius:4px; flex:none; }
+  .team.win .tn{ color:var(--volt); } .team.lose .tn{ color:var(--faint); } .team.lose .dots{ opacity:.45; }
+  .score{ width:64px; height:52px; text-align:center; font-family:var(--disp); font-size:28px; letter-spacing:1px; border-radius:14px; border:1px solid var(--line2); background:rgba(0,0,0,.35); color:var(--ink); -moz-appearance:textfield; padding:0; flex:none; }
   .score::-webkit-inner-spin-button, .score::-webkit-outer-spin-button{ -webkit-appearance:none; margin:0; }
-  .score:focus{ outline:none; border-color:var(--coral); box-shadow:0 0 0 3px rgba(255,122,89,.22); }
-  .team.win .score{ border-color:var(--mint); background:#EFFAF5; color:var(--mint2); }
-  .vs{ display:flex; align-items:center; gap:10px; font-size:10.5px; color:var(--faint); font-weight:800; letter-spacing:2px; }
+  .score:focus{ outline:none; border-color:var(--volt); box-shadow:0 0 0 3px rgba(212,255,58,.22); }
+  .team.win .score{ color:var(--volt); border-color:rgba(212,255,58,.45); background:rgba(212,255,58,.07); }
+  .team.lose .score{ color:var(--ink2); }
+  .vs{ display:flex; align-items:center; gap:10px; font-size:10px; color:var(--faint); font-weight:900; letter-spacing:2px; }
   .vs::before, .vs::after{ content:""; flex:1; height:1px; background:var(--line); }
-  .rest{ font-size:12px; color:var(--ink2); margin-top:6px; } .rest b{ color:var(--lilac2); font-weight:700; }
-  .checkpoint{ text-align:center; font-size:12.5px; color:var(--ink2); border:1.5px dashed var(--lilac); border-radius:14px; padding:9px 12px; margin:14px 0 2px; background:#F6F3FF; }
+  .c-foot{ font-size:12.5px; color:var(--faint); margin-top:6px; } .c-foot b{ color:var(--ink2); font-weight:700; }
+  .twist-btn{ margin-top:10px; width:100%; min-height:40px; border:1px dashed rgba(155,140,255,.5); border-radius:12px; background:rgba(155,140,255,.07); color:var(--violet); font:800 13px Inter, sans-serif; cursor:pointer; }
+  .twist{ margin-top:10px; padding:10px 12px; border-radius:12px; background:rgba(155,140,255,.10); border:1px solid rgba(155,140,255,.25); font-size:13px; line-height:1.5; color:var(--ink); animation:rise .5s both; }
+  .twist b{ color:var(--violet); }
+  .checkpoint{ margin:16px 0 0; padding:12px 14px; border-radius:14px; border:1px dashed rgba(212,255,58,.35); background:rgba(212,255,58,.05); font-size:12.5px; line-height:1.5; color:var(--ink2); text-align:center; }
+  .checkpoint b{ color:var(--volt); }
 
   /* standings */
-  .locked{ text-align:center; font-size:13px; color:var(--ink2); line-height:1.55; background:#fff; border:1.5px dashed var(--line2); border-radius:18px; padding:20px 18px; }
-  .locked b{ color:var(--coral2); }
-  .table{ background:var(--card); border:1px solid var(--line); border-radius:18px; padding:4px 14px; box-shadow:0 6px 20px rgba(120,70,40,.10); }
-  .tr{ display:grid; grid-template-columns:30px 1fr 44px 56px 56px; align-items:center; gap:4px; padding:10px 0; border-bottom:1px solid var(--line); font-size:14.5px; font-weight:700; }
-  .tr:last-child{ border-bottom:0; }
-  .tr.h{ font-size:10.5px; letter-spacing:1.5px; color:var(--faint); font-weight:800; padding:9px 0; }
-  .tr span:nth-child(n+3){ text-align:center; font-variant-numeric:tabular-nums; }
-  .tr .rk{ font-family:'Lilita One', Inter, sans-serif; color:var(--coral); font-size:17px; }
-  .tr.first .nm{ color:var(--coral2); }
-  .counted{ text-align:center; font-size:12px; color:var(--faint); margin-top:8px; }
+  .locked{ text-align:center; font-size:13.5px; color:var(--ink2); line-height:1.6; border:1px dashed var(--line2); border-radius:20px; padding:22px 18px; }
+  .locked b{ color:var(--volt); }
+  .table{ border-radius:20px; overflow:hidden; border:1px solid var(--line); background:var(--panel); }
+  .tr{ display:grid; grid-template-columns:34px 1fr 30px 50px 50px; align-items:center; gap:6px; padding:12px 14px; border-top:1px solid var(--line); font-size:15px; font-weight:700; position:relative; }
+  .tr.h{ border-top:0; font-size:10px; letter-spacing:1.8px; color:var(--faint); font-weight:900; padding:11px 14px; background:rgba(0,0,0,.25); }
+  .tr span:nth-child(n+3){ text-align:center; }
+  .tr:not(.h)::before{ content:""; position:absolute; left:0; top:12px; bottom:12px; width:3px; border-radius:0 3px 3px 0; background:var(--c); }
+  .tr .rk{ font-family:var(--disp); font-size:22px; color:var(--ink2); }
+  .tr.first{ background:linear-gradient(90deg, rgba(212,255,58,.13), transparent 70%); } .tr.first .rk{ color:var(--volt); }
+  .tr .nm{ display:flex; flex-direction:column; gap:5px; min-width:0; } .tr .nm b{ font-weight:800; }
+  .form{ display:flex; gap:3px; } .form i{ width:15px; height:15px; border-radius:4px; font:900 9px/15px Inter, sans-serif; text-align:center; font-style:normal; }
+  .form i.w{ background:var(--volt); color:#0B0F18; } .form i.l{ background:rgba(255,91,58,.18); color:var(--flare); }
+  .pos{ color:var(--volt); } .neg{ color:var(--flare); }
+  .counted{ text-align:center; font-size:12px; color:var(--faint); margin-top:10px; }
 
   /* poster */
-  .poster-box{ margin-top:30px; text-align:center; padding:20px 16px; border-radius:20px; background:linear-gradient(135deg, #FFEEE2, #F3F0FF); border:1px solid #FFDCC8; }
+  .poster-box{ position:relative; overflow:hidden; margin-top:6px; padding:22px 18px; border-radius:24px; border:1px solid var(--line);
+    background:radial-gradient(90% 120% at 100% 0%, rgba(155,140,255,.18), transparent 60%), radial-gradient(80% 100% at 0% 100%, rgba(212,255,58,.10), transparent 60%), var(--bg2); }
+  .poster-box .h2{ margin-bottom:16px; }
+  .poster-box p{ font-size:13px; color:var(--ink2); margin:12px 0 0; line-height:1.55; }
   .btn{ display:inline-flex; align-items:center; justify-content:center; gap:10px; min-height:52px; padding:0 24px; border:0; border-radius:999px; cursor:pointer; text-decoration:none;
-    font:800 15px Inter, sans-serif; letter-spacing:.4px; color:#fff; background:linear-gradient(90deg, #FF7A59, #FF5E8A 55%, var(--lilac2)); box-shadow:0 8px 20px rgba(232,85,58,.35); }
-  .btn[disabled]{ opacity:.45; cursor:not-allowed; box-shadow:none; }
-  .btn.ghost{ background:#fff; color:var(--ink); border:1.5px solid var(--line2); box-shadow:none; }
-  .poster-box p{ font-size:12.5px; color:var(--ink2); margin:10px 0 0; line-height:1.5; }
-  .modal{ position:fixed; inset:0; z-index:50; background:rgba(37,34,58,.9); display:none; flex-direction:column; align-items:center; justify-content:flex-start; padding:18px 14px calc(18px + env(safe-area-inset-bottom)); overflow:auto; }
+    font:800 15px Inter, sans-serif; letter-spacing:.3px; color:#0B0F18; background:var(--volt); box-shadow:0 10px 30px rgba(212,255,58,.25); transition:transform .15s; }
+  .btn:active{ transform:scale(.97); }
+  .btn[disabled]{ opacity:.35; cursor:not-allowed; box-shadow:none; }
+  .btn.ghost{ background:rgba(255,255,255,.08); color:var(--ink); border:1px solid var(--line2); box-shadow:none; }
+  .modal{ position:fixed; inset:0; z-index:80; background:rgba(4,5,9,.92); -webkit-backdrop-filter:blur(10px); backdrop-filter:blur(10px); display:none; flex-direction:column; align-items:center; justify-content:flex-start; padding:18px 14px calc(18px + env(safe-area-inset-bottom)); overflow:auto; }
   .modal.open{ display:flex; }
-  .modal img{ width:min(100%, 460px); height:auto; border-radius:14px; box-shadow:0 20px 50px rgba(0,0,0,.35); }
+  .modal img{ width:min(100%, 460px); height:auto; border-radius:14px; box-shadow:0 20px 60px rgba(0,0,0,.6); border:1px solid var(--line); }
   .modal .row{ display:flex; flex-wrap:wrap; justify-content:center; gap:10px; margin:14px 0 6px; }
-  .modal .hint{ font-size:12.5px; color:#E3EDF7; text-align:center; max-width:420px; }
+  .modal .hint{ font-size:12.5px; color:var(--ink2); text-align:center; max-width:420px; }
 
-  footer{ text-align:center; font-size:12.5px; color:var(--faint); padding:34px 20px 10px; line-height:1.7; }
+  footer{ text-align:center; font-size:12.5px; color:var(--faint); padding:40px 20px calc(30px + env(safe-area-inset-bottom)); line-height:1.8; }
   footer a{ color:var(--ink2); }
-  @media (max-width:380px){ .tn{ font-size:15px; } .av{ width:40px; height:40px; font-size:18px; } .pl .nm{ font-size:11.5px; } }
-  @media (prefers-reduced-motion: reduce){ .sun, .puff, .bit, h1, .dot, .flame, .card.now, .twist{ animation:none; } .puff{ display:none; } }
+
+  /* cheers */
+  .toast{ position:fixed; left:50%; bottom:calc(18px + env(safe-area-inset-bottom)); z-index:70; transform:translate(-50%, 160%); padding:13px 18px; border-radius:16px;
+    background:rgba(11,15,24,.94); -webkit-backdrop-filter:blur(12px); backdrop-filter:blur(12px); border:1px solid rgba(212,255,58,.4); color:var(--ink);
+    font-weight:600; font-size:14px; line-height:1.45; box-shadow:0 14px 40px rgba(0,0,0,.5); transition:transform .45s cubic-bezier(.2,1.4,.4,1); width:max-content; max-width:calc(100% - 32px); text-align:center; }
+  .toast.show{ transform:translate(-50%, 0); }
+  .toast b{ display:block; font-family:var(--disp); font-weight:400; font-size:26px; letter-spacing:1px; text-transform:uppercase; color:var(--volt); line-height:1.1; }
+  .cf{ position:fixed; top:-14px; z-index:65; width:8px; height:12px; border-radius:2px; pointer-events:none; animation:fall var(--d) linear forwards; }
+  @keyframes fall{ to{ transform:translate(var(--x), 105vh) rotate(var(--r)); } }
+
+  @media (max-width:380px){ .tn{ font-size:15px; } .score{ width:58px; } .pc .nm{ font-size:11px; } .av{ width:38px; height:38px; } }
+  @media (prefers-reduced-motion: reduce){
+    *, *::before, *::after{ animation:none !important; transition:none !important; }
+    .ticker{ overflow-x:auto; } html{ scroll-behavior:auto; }
+  }
 </style>
 </head>
 <body>
 
-<header class="hero">
-  <div class="sun"></div><div class="puff p1"></div><div class="puff p2"></div><div class="puff p3"></div>
-  <i class="bit" style="left:6%;top:96px;background:#8C7CF0;animation-delay:-1s;transform:rotate(20deg)"></i><i class="bit" style="left:14%;top:30px;background:#FFE27A;animation-delay:-3s;transform:rotate(45deg)"></i><i class="bit" style="left:27%;top:120px;background:#3FD4A0;animation-delay:-2s;transform:rotate(10deg)"></i><i class="bit" style="left:71%;top:118px;background:#FF7FA6;animation-delay:-4s;transform:rotate(30deg)"></i><i class="bit" style="left:84%;top:100px;background:#5BB8F5;animation-delay:-1.5s;transform:rotate(60deg)"></i><i class="bit" style="left:93%;top:150px;background:#FF7A59;animation-delay:-3.5s;transform:rotate(15deg)"></i>
-  <div class="eyebrow">Family Badminton · Session #5</div>
-  <h1>Pocket Arena</h1>
-  <div class="session">Five players · ten rounds · one tiny stadium</div>
-  <div class="meta">
-    <span class="chip">📅 Sat, 12 Dec 2026</span>
-    <span class="chip">🕓 4:00 – 6:00 PM</span>
-    <span class="chip">📍 Arena 89</span>
-    <span class="chip">🏸 First to 21</span>
+<nav class="nav">
+  <a class="brand" href="#top">Prime <b>Time</b></a>
+  <div class="tabs" id="tabs"><a href="#live">Live</a><a href="#rounds">Rounds</a><a href="#table">Table</a><a href="#poster">Poster</a></div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="glow g1"></div><div class="glow g2"></div><div class="glow g3"></div>
+  <svg class="court" viewBox="0 0 400 300" aria-hidden="true" fill="none" stroke-linecap="round">
+    <g stroke="rgba(255,255,255,.13)" stroke-width="1.3">
+      <path d="M40 300 L110 120 L290 120 L360 300 Z"/>
+      <path d="M62 300 L117 120 M338 300 L283 120"/>
+      <path d="M46 285 L354 285 M80 213 L320 213 M100 165 L300 165 M107 128 L293 128"/>
+      <path d="M200 300 L200 213 M200 165 L200 120"/>
+    </g>
+    <path d="M86 196 L314 196" stroke="#D4FF3A" stroke-width="2.2" opacity=".75"/>
+    <path d="M86 196 L86 168 M314 196 L314 168 M86 172 L314 172" stroke="#D4FF3A" stroke-width="1.2" opacity=".35"/>
+  </svg>
+  <div class="wrap">
+    <div class="kicker"><span class="onair" id="onair"><i></i><span id="onairTxt">On air tonight</span></span><span>Family Badminton · Session 06</span></div>
+    <h1 class="title"><span>Prime</span><span class="t2">Time</span></h1>
+    <p class="lede">Five players. Ten rounds. <b>One floodlit night.</b></p>
+    <div class="clock"><span class="ck-l" id="ckL">First serve in</span><span class="ck-v" id="ckV">--:--:--</span></div>
+    <dl class="facts">
+      <div><dt>Date</dt><dd>Thu 17 Dec</dd></div>
+      <div><dt>Time</dt><dd>8:00 – 10:00 PM</dd></div>
+      <div><dt>Venue</dt><dd>Andalas Sports Complex</dd></div>
+      <div><dt>Format</dt><dd>Doubles · first to 21</dd></div>
+    </dl>
   </div>
-  <div class="stage" id="stage">
-    <img class="lite-img" src="pocket-arena-lite.webp" alt="A toy badminton stadium with the five players lined up at the net" width="1200" height="680">
-    <div id="stage3d"></div>
-    <button class="mode" id="modeBtn" type="button">✨ 3D</button>
-    <div class="hint">Tap the court to change the camera</div>
-  </div>
-  <div class="cap" id="stageCap">Warming up…</div>
+  <div class="ticker" aria-hidden="true"><div class="tk" id="ticker"></div></div>
 </header>
 
-<main>
-  <div class="status"><span class="dot" id="statusDot"></span><span id="statusText">Warming up&hellip;</span></div>
-  <div class="players" id="players"></div>
-  <div id="pace"></div>
+<main class="wrap">
+  <section id="live">
+    <div class="status"><span class="dot" id="statusDot"></span><span id="statusText">Warming up&hellip;</span></div>
+    <div class="feature" id="feature"></div>
+    <div class="squad" id="players"></div>
+    <div id="pace"></div>
+  </section>
 
-  <div class="title">Match by Match</div>
-  <div class="sub">Tap a score box to update; everyone watching sees it instantly.<br>
-    Each round 4 play and 1 rests. In the main 10 rounds everyone plays 8 and rests 2: once in every set, never twice in a row.</div>
-  <div id="list"></div>
+  <section id="rounds">
+    <h2 class="h2"><span class="d">Rounds</span><small>Tap a box to score</small></h2>
+    <p class="sub">Scores sync to everyone instantly. Each round 4 play and 1 umpires. In the main 10 rounds everyone plays 8, rests 2 (once per set, never twice in a row) and partners everyone twice.</p>
+    <div id="list"></div>
+  </section>
 
-  <div class="title">🏆 Standings</div>
-  <div class="sub" id="standSub">Every game played counts; the P column shows how many each player has played</div>
-  <div id="stand"></div>
+  <section id="table">
+    <h2 class="h2"><span class="d">The Table</span><small>Every game counts</small></h2>
+    <p class="sub" id="standSub">Every game played counts; the P column shows how many each player has played</p>
+    <div id="stand"></div>
+  </section>
 
-  <div class="poster-box">
-    <button class="btn" id="makePoster" disabled>🎨 Generate today's poster</button>
-    <p id="posterNote">Unlocks after the first complete set. It builds a results poster from the real scores: champion, podium, highlights and the full table.</p>
-  </div>
+  <section id="poster">
+    <div class="poster-box">
+      <h2 class="h2"><span class="d">Results poster</span></h2>
+      <button class="btn" id="makePoster" disabled>Generate tonight's poster</button>
+      <p id="posterNote">Unlocks once 5 games are in. It builds a poster from the real scores: champion, podium, highlights and the full table, ready to share.</p>
+    </div>
+  </section>
 </main>
 
 <footer>
   Scores sync live for everyone, and are also kept on your phone if the signal drops.<br>
-  Past sessions: <a href="../family-session-4.html">#4 Monsoon Rally</a> · <a href="../family-session-3.html">#3 Sunset Smash</a> · <a href="../family-night-2.html">#2 Diwali Edition</a> · <a href="../family-night-1.html">#1</a>
+  Past sessions: <a href="../family-session-5.html">#5 Pocket Arena</a> · <a href="../family-session-4.html">#4 Monsoon Rally</a> · <a href="../family-session-3.html">#3 Sunset Smash</a> · <a href="../family-night-2.html">#2 Diwali Edition</a> · <a href="../family-night-1.html">#1</a>
 </footer>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <div class="modal" id="modal" role="dialog" aria-label="Poster preview">
-  <img id="posterImg" alt="Pocket Arena results poster">
+  <img id="posterImg" alt="Prime Time results poster">
   <div class="row">
-    <button class="btn" id="sharePoster">📤 Share</button>
-    <a class="btn ghost" id="savePoster" download="Pocket-Arena-Results.png">⬇️ Save image</a>
+    <button class="btn" id="sharePoster">Share</button>
+    <a class="btn ghost" id="savePoster" download="Prime-Time-Results.png">Save image</a>
     <button class="btn ghost" id="closePoster">Close</button>
   </div>
   <div class="hint">On iPhone you can also press and hold the poster, then tap “Save to Photos”.</div>
@@ -228,7 +312,7 @@
 
 <script type="module">
 // ─────────────────────────────────────────────────────────────
-//  Pocket Arena · Family Badminton Session #5 · Sat 12 Dec 2026 · Arena 89
+//  Prime Time · Family Badminton Session #6 · Thu 17 Dec 2026 · Andalas Sports Complex
 // ─────────────────────────────────────────────────────────────
 const firebaseConfig = {
   apiKey: "AIzaSyA9NZSPbMVI0KuvfSMKxmDRiZA7ToKdk4U",
@@ -240,58 +324,60 @@ const firebaseConfig = {
   appId: "1:140352380730:web:da3333873dc4115ec13a03"
 };
 // Same node as the earlier family nights (the database rules already allow it).
-// This session's keys are "n5b0" … "n5b14", so earlier sessions stay untouched.
+// This session's keys are "n6b0" … "n6b14", so earlier sessions stay untouched.
 const DB_PATH = 'familyNight/scores';
-const KEY = i => 'n5b' + i;
-const LOCAL = 'fn5b-scores';
+const KEY = i => 'n6b' + i;
+const LOCAL = 'fn6b-scores';
 
-const START = { h: 16, m: 0 };     // 4:00 PM first serve
-const END   = { h: 18, m: 0 };     // 6:00 PM court booking ends
-const ENDTXT = '6:00';
-const SLOT_MIN = 9.5;              // recent sessions averaged ~9.5 minutes per round
+const DAY   = { y: 2026, m: 11, d: 17 };   // Thu 17 Dec 2026 (months count from 0)
+const START = { h: 20, m: 0 };            // 8:00 PM first serve
+const END   = { h: 22, m: 0 };            // 10:00 PM court booking ends
+const ENDTXT = '10:00';
+const SLOT_MIN = 10;                       // Saturday averaged 10.2 minutes a round
 const PER_SET = 5;
-const MAIN = 10;                   // the main event: 2 sets; set 3 is a bonus
+const MAIN = 10;                           // the main event: 2 sets; set 3 is a bonus
 
 const PLAYERS = ["Mama", "Kishan", "Jishnu", "Rasheed", "Geeta"];
-const NEW_PLAYER = null;
-const PCOL = { Mama:"#FFD6A5", Kishan:"#B4EBD9", Jishnu:"#BFE3F5", Rasheed:"#C3CBF5", Geeta:"#F9C6D6" };
-const SETCOL = ["#FFD6A5", "#C9C2FA", "#B4EBD9"];
+const PCOL = { Mama:"#FFB067", Kishan:"#4BE3A4", Jishnu:"#5CC2FF", Rasheed:"#A193FF", Geeta:"#FF7DAF" };
+const SETCOL = ["#D4FF3A", "#7FD7FF", "#9B8CFF"];
 // 15 rounds, checked by script. Main event = rounds 1–10: everyone plays 8 and rests 2 (once per set,
 // never twice in a row), every two players partner exactly twice and face each other exactly 4 times.
 // Bonus set = rounds 11–15: after it, everyone has played 12, rested 3, partnered each other 3 times.
+// Rounds 1–4 are four of the five match-ups there was no time for on Saturday (the fifth is round 14:
+// all five can't fit in a fair main event).
 const rounds = [
-  { a:["Geeta","Mama"], b:["Kishan","Rasheed"], sit:["Jishnu"] },
-  { a:["Geeta","Rasheed"], b:["Jishnu","Mama"], sit:["Kishan"] },
-  { a:["Mama","Rasheed"], b:["Jishnu","Kishan"], sit:["Geeta"] },
-  { a:["Geeta","Kishan"], b:["Jishnu","Mama"], sit:["Rasheed"] },
-  { a:["Geeta","Jishnu"], b:["Kishan","Rasheed"], sit:["Mama"] },
+  { a:["Geeta","Rasheed"], b:["Kishan","Mama"], sit:["Jishnu"] },
+  { a:["Geeta","Jishnu"], b:["Mama","Rasheed"], sit:["Kishan"] },
+  { a:["Kishan","Rasheed"], b:["Jishnu","Mama"], sit:["Geeta"] },
+  { a:["Geeta","Jishnu"], b:["Kishan","Mama"], sit:["Rasheed"] },
+  { a:["Geeta","Rasheed"], b:["Jishnu","Kishan"], sit:["Mama"] },
 
+  { a:["Geeta","Mama"], b:["Kishan","Rasheed"], sit:["Jishnu"] },
+  { a:["Geeta","Kishan"], b:["Jishnu","Mama"], sit:["Rasheed"] },
   { a:["Geeta","Mama"], b:["Jishnu","Rasheed"], sit:["Kishan"] },
+  { a:["Mama","Rasheed"], b:["Jishnu","Kishan"], sit:["Geeta"] },
+  { a:["Geeta","Kishan"], b:["Jishnu","Rasheed"], sit:["Mama"] },
+
+  { a:["Geeta","Rasheed"], b:["Jishnu","Mama"], sit:["Kishan"] },
   { a:["Geeta","Kishan"], b:["Mama","Rasheed"], sit:["Jishnu"] },
   { a:["Jishnu","Rasheed"], b:["Kishan","Mama"], sit:["Geeta"] },
-  { a:["Geeta","Rasheed"], b:["Jishnu","Kishan"], sit:["Mama"] },
-  { a:["Geeta","Jishnu"], b:["Kishan","Mama"], sit:["Rasheed"] },
-
-  { a:["Geeta","Kishan"], b:["Jishnu","Rasheed"], sit:["Mama"] },
-  { a:["Geeta","Jishnu"], b:["Mama","Rasheed"], sit:["Kishan"] },
   { a:["Geeta","Mama"], b:["Jishnu","Kishan"], sit:["Rasheed"] },
-  { a:["Kishan","Rasheed"], b:["Jishnu","Mama"], sit:["Geeta"] },
-  { a:["Geeta","Rasheed"], b:["Kishan","Mama"], sit:["Jishnu"] },
+  { a:["Geeta","Jishnu"], b:["Kishan","Rasheed"], sit:["Mama"] },
 ];
 const SETS = [
-  { name:"Kick-off", note:"Everyone rests once. Rounds 1–3 are match-ups there was no time for on Thursday." },
-  { name:"Showtime",    note:"Everyone rests once. After this set everyone has played 8, rested 2 and partnered each other twice: the main event ends here." },
-  { name:"Encore · bonus", note:"Bonus set: only start it if the pace tracker says it fits before 6:00, and play as many rounds as time allows. Every bonus game counts, even if you only manage one or two.", bonus:true },
+  { name:"Opening Act", note:"Everyone umpires once. Rounds 1–4 are match-ups there was no time for on Saturday." },
+  { name:"Main Event",  note:"Everyone umpires once. After round 10 everyone has played 8, rested 2 and partnered each other twice." },
+  { name:"Overtime",    note:"Bonus set: play as many as time allows before 10:00. Every bonus game counts, even if it's only one or two.", bonus:true },
 ];
 const N = rounds.length;
 
 let ref, onValue, update, db = null;
 let scores = {};
-let prevDone = null;
 
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const amp = t => t.map(esc).join(' &amp; ');
+const two = n => String(n).padStart(2, '0');
 const fmtClock = d => d.toLocaleTimeString('en-MY', { hour:'numeric', minute:'2-digit' });
 function plannedTime(i){
   const mins = Math.round(START.h*60 + START.m + i*SLOT_MIN);
@@ -306,11 +392,57 @@ function result(i){
 }
 const doneCount = () => rounds.reduce((n,_,i) => n + (result(i) ? 1 : 0), 0);
 const firstOpen = () => rounds.findIndex((_,i) => !result(i));
-// complete sets only, so everyone has played the same number of games
 const completeSets = () => SETS.map((_, s) => Array.from({ length: PER_SET }, (_, k) => k).every(k => result(s*PER_SET + k))).map((ok, s) => ok ? s : -1).filter(s => s >= 0);
 function setStatus(ok, text){ $('statusDot').classList.toggle('err', !ok); $('statusText').textContent = text; }
+const dots = t => `<span class="dots">${t.map(p => `<i style="--c:${PCOL[p]}"></i>`).join('')}</span>`;
 
-// ── players strip ──
+// ── the hero clock: countdown to first serve, then court time left ──
+function tickClock(){
+  const s = new Date(DAY.y, DAY.m, DAY.d, START.h, START.m), e = new Date(DAY.y, DAY.m, DAY.d, END.h, END.m), now = new Date();
+  const d = doneCount();
+  const hms = ms => { const t = Math.max(0, Math.round(ms / 1000)); return `${two(Math.floor(t / 3600))}:${two(Math.floor(t % 3600 / 60))}:${two(t % 60)}`; };
+  let live = false, label, value, air;
+  if(d >= N || (now > e && d > 0)){ air = 'Full time'; label = 'Final'; value = `${d} game${d === 1 ? '' : 's'} played`; }
+  else if(now < s){
+    air = 'On air 8 PM'; label = 'First serve in';
+    const ms = s - now, days = Math.floor(ms / 864e5);
+    value = days >= 1 ? `${days}d ${hms(ms - days * 864e5).slice(0, 5)}` : hms(ms);
+  } else if(now <= e){ live = true; air = 'Live'; label = 'Court time left'; value = hms(e - now); }
+  else { air = 'Off air'; label = 'See you'; value = 'Next time'; }
+  $('onair').classList.toggle('live', live); $('onairTxt').textContent = air;
+  $('ckL').textContent = label; $('ckV').textContent = value;
+}
+
+// ── results ticker ──
+function renderTicker(){
+  const done = rounds.map((r, i) => ({ r, i, res:result(i) })).filter(o => o.res);
+  const items = done.length
+    ? done.map(({ r, i, res }) => { const [w, l] = res.aWin ? [r.a, r.b] : [r.b, r.a];
+        return `<span><b>R${i + 1}</b>${amp(w)}<em>${Math.max(res.a, res.b)}–${Math.min(res.a, res.b)}</em>${amp(l)}</span>`; })
+    : rounds.slice(0, MAIN).map((r, i) => `<span><b>R${i + 1}</b>${amp(r.a)}<em>v</em>${amp(r.b)}</span>`);
+  const one = items.join('<span class="sep">◆</span>') + '<span class="sep">◆</span>';
+  const tk = $('ticker'); if(tk.dataset.h === one) return;
+  tk.dataset.h = one; tk.innerHTML = one + one; tk.style.animationDuration = Math.max(24, items.length * 7) + 's';
+}
+
+// ── on court now ──
+function renderFeature(){
+  const open = firstOpen(), d = doneCount();
+  if(open < 0){
+    $('feature').innerHTML = `<div class="f-done"><div class="d">Full time</div><p>All 15 rounds played, bonus set included. What a night.</p><a class="btn" href="#table">See the table</a></div>`;
+    return;
+  }
+  const r = rounds[open], nx = rounds[open + 1];
+  const team = (t, side) => `<div class="f-team ${side}">${t.map(p => `<div class="f-pl"><i style="--c:${PCOL[p]}"></i>${esc(p)}</div>`).join('')}</div>`;
+  $('feature').innerHTML = `
+    <div class="f-top"><span class="ltag ${d ? '' : 'first'}">${d ? '<i></i>On court' : 'First up'}</span>
+      <span class="f-rd d">${open >= MAIN ? 'Bonus · ' : ''}Round ${two(open + 1)}<em>/ ${open >= MAIN ? N : MAIN}</em></span></div>
+    <div class="f-teams">${team(r.a, 'l')}<div class="f-vs d">VS</div>${team(r.b, 'r')}</div>
+    <div class="f-foot"><span>🧑‍⚖️ Umpire <b>${amp(r.sit)}</b></span><a class="f-go" href="#card-${open}">Enter score ↓</a></div>
+    ${nx ? `<div class="f-next"><span>Up next</span>R${open + 2} · ${amp(nx.a)} v ${amp(nx.b)} · 🧑‍⚖️ ${amp(nx.sit)}</div>` : ''}`;
+}
+
+// ── the squad ──
 function renderPlayers(){
   const tally = Object.fromEntries(PLAYERS.map(p => [p, { w:0, l:0 }]));
   rounds.forEach((r,i) => { const res = result(i); if(!res) return;
@@ -318,19 +450,24 @@ function renderPlayers(){
   const maxW = Math.max(0, ...PLAYERS.map(p => tally[p].w));
   const streak = hotStreaks();
   const open = firstOpen(); const resting = open >= 0 ? rounds[open].sit : [];
-  $('players').innerHTML = PLAYERS.map(p => `<div class="pl ${maxW > 0 && tally[p].w === maxW ? 'lead' : ''} ${resting.includes(p) ? 'rest' : ''} ${p === NEW_PLAYER ? 'new' : ''}">
-    <div class="av" style="--c:${PCOL[p]}">${esc(p[0])}${streak[p] >= 3 ? `<span class="flame" title="${streak[p]} wins in a row">🔥${streak[p]}</span>` : ''}</div><div class="nm">${esc(p)}</div><div class="rec">${tally[p].w}W – ${tally[p].l}L</div></div>`).join('');
+  $('players').innerHTML = PLAYERS.map(p => { const g = tally[p].w + tally[p].l;
+    return `<div class="pc ${maxW > 0 && tally[p].w === maxW ? 'lead' : ''} ${resting.includes(p) ? 'rest' : ''}" style="--c:${PCOL[p]}">
+      ${resting.includes(p) ? '<span class="pc-tag">Umpire</span>' : ''}
+      <div class="av">${esc(p[0])}${streak[p] >= 3 ? `<span class="flame" title="${streak[p]} wins in a row">🔥${streak[p]}</span>` : ''}</div>
+      <div class="nm">${esc(p)}</div><div class="rec">${tally[p].w}–${tally[p].l}</div>
+      <div class="bar"><i style="width:${g ? Math.round(100 * tally[p].w / g) : 0}%"></i></div></div>`; }).join('');
 }
 
 // ── rounds ──
+const revealed = new Set();
 function render(){
   const open = firstOpen();
   let html = '';
   rounds.forEach((r, i) => {
     const s = Math.floor(i / PER_SET);
     if(i % PER_SET === 0){
-      const pips = Array.from({ length: PER_SET }, (_, k) => k).map(k => `<span class="pip ${result(s*PER_SET+k) ? 'on' : ''}"></span>`).join('');
-      html += `<div class="set-head" style="--setc:${SETCOL[s]}"><span class="set-num">Set ${s+1}</span><span class="set-name">${SETS[s].name}</span><span class="set-line"></span><span class="pips">${pips}</span></div>
+      const n = Array.from({ length: PER_SET }, (_, k) => k).filter(k => result(s*PER_SET + k)).length;
+      html += `<div class="set" style="--setc:${SETCOL[s]}"><span class="set-k">SET ${two(s + 1)}</span><span class="set-n d">${SETS[s].name}</span><span class="set-l"></span><span class="set-p">${n}/${PER_SET}</span></div>
         <div class="set-note">${SETS[s].note}</div><div class="list">`;
     }
     const sc = scores[KEY(i)] || {};
@@ -338,19 +475,17 @@ function render(){
     const res = result(i);
     const aC = res ? (res.aWin ? 'win' : 'lose') : '', bC = res ? (res.aWin ? 'lose' : 'win') : '';
     const state = res ? 'done' : (i === open ? 'now' : (i === open + 1 ? 'next' : ''));
-    const tag = state === 'now' ? '<span class="tag now">● On court</span>' : state === 'next' ? '<span class="tag next">Up next</span>' : state === 'done' ? '<span class="tag done">Final</span>' : '';
-    html += `<div class="card ${state}" id="card-${i}">
-      <div class="top"><span class="badge">ROUND ${i+1}</span>${tag}<span class="time">~${plannedTime(i)}</span></div>
-      <div class="team ${aC}"><span class="tn">${amp(r.a)}${aC === 'win' ? ' 🏆' : ''}</span>
-        <input class="score" type="number" inputmode="numeric" min="0" max="30" aria-label="Round ${i+1} ${r.a.join(' and ')}" data-i="${i}" data-side="a" value="${esc(sa)}"></div>
-      <div class="vs">VS</div>
-      <div class="team ${bC}"><span class="tn">${amp(r.b)}${bC === 'win' ? ' 🏆' : ''}</span>
-        <input class="score" type="number" inputmode="numeric" min="0" max="30" aria-label="Round ${i+1} ${r.b.join(' and ')}" data-i="${i}" data-side="b" value="${esc(sb)}"></div>
-      <div class="rest">🧑‍⚖️ Umpire &amp; cheer squad: <b>${amp(r.sit)}</b></div>
-      ${revealed.has(i) ? `<div class="twist">🎲 <b>Twist:</b> ${TWISTS[i % TWISTS.length]}</div>` : state === 'now' ? `<button class="twist-btn" type="button" data-tw="${i}">🎲 Reveal this round's twist</button>` : ''}</div>`;
+    const tag = state === 'now' ? '<span class="tag now">● On court</span>' : state === 'next' ? '<span class="tag next">Up next</span>' : state === 'done' ? '<span class="tag done">Final</span>' : i >= MAIN ? '<span class="tag bonus">Bonus</span>' : '';
+    const team = (t, side, cls, v) => `<div class="team ${cls}"><span class="tn">${dots(t)}<span>${amp(t)}</span>${cls === 'win' ? '<b class="wk">WIN</b>' : ''}</span>
+        <input class="score" type="number" inputmode="numeric" min="0" max="30" aria-label="Round ${i+1} ${t.join(' and ')}" data-i="${i}" data-side="${side}" value="${esc(v)}"></div>`;
+    html += `<article class="card ${state}" id="card-${i}">
+      <div class="c-top"><span class="c-no d">R${two(i + 1)}</span>${tag}<span class="time">~${plannedTime(i)}</span></div>
+      ${team(r.a, 'a', aC, sa)}<div class="vs">VS</div>${team(r.b, 'b', bC, sb)}
+      <div class="c-foot">🧑‍⚖️ Umpire <b>${amp(r.sit)}</b></div>
+      ${revealed.has(i) ? `<div class="twist">🎲 <b>Twist:</b> ${TWISTS[i % TWISTS.length]}</div>` : state === 'now' ? `<button class="twist-btn" type="button" data-tw="${i}">🎲 Reveal this round's twist</button>` : ''}</article>`;
     if(i % PER_SET === PER_SET - 1){
       html += '</div>';
-      if(i === MAIN - 1) html += '<div class="checkpoint">✦ Main event complete ✦ After round 10 everyone has played 8, rested 2, and partnered each other twice. Stop here, or play the whole bonus set if there is time.</div>';
+      if(i === MAIN - 1) html += '<div class="checkpoint"><b>Main event complete.</b> After round 10 everyone has played 8, rested 2 and partnered each other twice. Stop here, or play on into Overtime if there is time.</div>';
     }
   });
   const active = document.activeElement;
@@ -362,10 +497,8 @@ function render(){
     inp.addEventListener('keydown', e => { if(e.key === 'Enter') e.target.blur(); });
   });
   document.querySelectorAll('.twist-btn').forEach(b => b.addEventListener('click', () => { revealed.add(Number(b.dataset.tw)); render(); }));
-  renderPlayers(); renderPace(); renderStandings();
-  const fresh = cheer();
-  syncStage(fresh ? 2600 : 0);
-  prevDone = doneCount();
+  renderPlayers(); renderFeature(); renderPace(); renderStandings(); renderTicker(); tickClock();
+  cheer();
 }
 
 // ── saving: phone first, then everyone ──
@@ -414,11 +547,12 @@ function renderPace(){
   const box = $('pace');
   const done = rounds.map((_,i) => result(i)).filter(Boolean);
   const stamps = done.map(r => r.t).filter(Boolean).sort((x,y) => x - y);
-  const d = done.length;
+  const d = done.length, open = firstOpen();
   const end = new Date(); end.setHours(END.h, END.m, 0, 0);
-  const show = (ok, ico, msg) => box.innerHTML = `<div class="pace ${ok ? '' : 'warn'}"><span class="ico">${ico}</span><div>${msg}</div></div>`;
-  if(d === N) return show(true, '🌈', 'All <b>15 rounds</b> done, bonus set included! Scroll down for the standings and the poster.');
-  if(stamps.length < 2) return show(true, '⏱️', `Planned at <b>${SLOT_MIN} min</b> a round (last session's pace): the main <b>10 rounds</b> finish around <b>${plannedTime(MAIN)}</b>. The bonus set would need until about <b>${plannedTime(N)}</b>, so only start it if you are running faster. Once two rounds are in, this tracks the real pace.`);
+  const segs = rounds.map((_, i) => `${i === MAIN ? '<i class="gap"></i>' : ''}<i class="${i >= MAIN ? 'b' : ''} ${result(i) ? 'on' : ''} ${i === open ? 'cur' : ''}"></i>`).join('');
+  const show = (ok, ico, msg) => box.innerHTML = `<div class="pace ${ok ? '' : 'warn'}"><div class="segs">${segs}</div><div class="p-msg"><span class="ico">${ico}</span><div>${msg}</div></div></div>`;
+  if(d === N) return show(true, '🏆', 'All <b>15 rounds</b> done, bonus set included! Scroll down for the table and the poster.');
+  if(stamps.length < 2) return show(true, '⏱️', `Planned at <b>${SLOT_MIN} min</b> a round (Saturday's pace): the main <b>10 rounds</b> finish around <b>${plannedTime(MAIN)}</b>. The full bonus set would need until about <b>${plannedTime(N)}</b>, so play one or two bonus games if there's time. Once two rounds are in, this tracks the real pace.`);
   const per = (stamps[stamps.length-1] - stamps[0]) / (stamps.length - 1);
   const last = stamps[stamps.length-1];
   const at = n => new Date(last + per * Math.max(0, n - d));
@@ -427,12 +561,12 @@ function renderPace(){
   if(d < MAIN){
     const mainOk = at(MAIN) <= end;
     return show(mainOk, mainOk ? '⏱️' : '⚠️', mainOk
-      ? `${pace} The main 10 rounds should finish around <b>${fmtClock(at(MAIN))}</b>. ${bonusFits ? `At this pace the bonus set fits too (done ≈ <b>${fmtClock(at(N))}</b>). 🎉` : `The bonus set would run to about <b>${fmtClock(at(N))}</b>, past ${ENDTXT}, so skip it unless you speed up.`}`
-      : `${pace} The main 10 rounds would run to about <b>${fmtClock(at(MAIN))}</b>, past ${ENDTXT}. Stop after <b>Set 1</b> (round 5) if needed: it is still fair.`);
+      ? `${pace} The main 10 rounds should finish around <b>${fmtClock(at(MAIN))}</b>. ${bonusFits ? `At this pace the whole bonus set fits too (done ≈ <b>${fmtClock(at(N))}</b>). 🎉` : `The full bonus set would run to about <b>${fmtClock(at(N))}</b>, past ${ENDTXT}, but one or two bonus games may fit.`}`
+      : `${pace} The main 10 rounds would run to about <b>${fmtClock(at(MAIN))}</b>, past ${ENDTXT}. Every game counts anyway, so just play as many as you can.`);
   }
   return show(bonusFits, bonusFits ? '🎉' : '✋', bonusFits
-    ? `${pace} Main event done. The bonus set should finish around <b>${fmtClock(at(N))}</b>, before ${ENDTXT}. Play as many as you like: every bonus game counts.`
-    : `${pace} Main event done. The bonus set would run to about <b>${fmtClock(at(N))}</b>, past ${ENDTXT}. If you want one or two more games anyway, go ahead: every bonus game counts.`);
+    ? `${pace} Main event done. The bonus set should finish around <b>${fmtClock(at(N))}</b>, before ${ENDTXT}. Every bonus game counts.`
+    : `${pace} Main event done. The whole bonus set would run to about <b>${fmtClock(at(N))}</b>, past ${ENDTXT}. Play one or two if you like: every bonus game counts.`);
 }
 
 // ── standings + stats: every game that was played counts, once at least 5 are in ──
@@ -474,7 +608,7 @@ function renderStandings(){
   const st = stats();
   const btn = $('makePoster');
   if(!st){
-    $('stand').innerHTML = `<div class="locked">🔒 <b>${doneCount()} of 5</b> games scored.<br>Standings appear once 5 games are in.</div>`;
+    $('stand').innerHTML = `<div class="locked">🔒 <b>${doneCount()} of 5</b> games scored.<br>The table appears once 5 games are in.</div>`;
     btn.disabled = true; return;
   }
   btn.disabled = false;
@@ -485,9 +619,10 @@ function renderStandings(){
   $('standSub').textContent = st.idx.length === N ? 'Final: all 15 rounds, bonus set included'
     : `${st.idx.length} games${skipTxt}: ${playedNote(st)}`;
   const sg = n => (n > 0 ? '+' : '') + n;
-  $('stand').innerHTML = `<div class="table"><div class="tr h"><span>#</span><span>PLAYER</span><span>P</span><span>W–L</span><span>+/−</span></div>
-    ${st.list.map((p, k) => `<div class="tr ${k === 0 ? 'first' : ''}"><span class="rk">${p.rank}</span><span class="nm">${esc(p.name)}</span><span>${p.played}</span><span>${p.w}–${p.l}</span><span>${sg(p.diff)}</span></div>`).join('')}
-  </div><div class="counted">Ranked by wins, then points difference, then points scored.</div>`;
+  const form = p => p.seq.slice(-5).map(x => `<i class="${x === 'W' ? 'w' : 'l'}">${x}</i>`).join('');
+  $('stand').innerHTML = `<div class="table"><div class="tr h"><span>#</span><span>PLAYER · FORM</span><span>P</span><span>W–L</span><span>+/−</span></div>
+    ${st.list.map((p, k) => `<div class="tr ${k === 0 ? 'first' : ''}" style="--c:${PCOL[p.name]}"><span class="rk">${p.rank}</span><span class="nm"><b>${esc(p.name)}</b><span class="form">${form(p)}</span></span><span>${p.played}</span><span>${p.w}–${p.l}</span><span class="${p.diff > 0 ? 'pos' : p.diff < 0 ? 'neg' : ''}">${sg(p.diff)}</span></div>`).join('')}
+  </div><div class="counted">Ranked by wins, then points difference, then points scored. Form = last 5 games.</div>`;
 }
 
 // ── poster (drawn on a canvas, so it works on every phone) ──
@@ -503,153 +638,137 @@ function highlights(st){
   return { motn, big, beat, pair, unlucky, top };
 }
 function story(c){
-  if(c.tail >= 3) return `Finished on ${c.tail} straight wins.`;
+  if(c.tail >= 3) return `Closed the night on ${c.tail} straight wins.`;
   if(c.best >= 3) return `Best run: ${c.best} wins in a row.`;
-  if(c.l === 0) return `Unbeaten all session.`;
+  if(c.l === 0) return `Unbeaten all night.`;
   return `Won ${c.w} of ${c.played} games.`;
 }
 async function drawPoster(){
   const st = stats(); if(!st) return null;
   const H = highlights(st);
-  await Promise.all(['400 90px "Lilita One"', '800 20px Inter', '700 20px Inter', '600 20px Inter', '500 20px Inter'].map(f => document.fonts.load(f)));
-  const W = 1080, HT = 1830, S = 2;
-  const C = { ink:'#25223A', ink2:'#5E5A74', faint:'#A29DB5', coral:'#E8553A', coral1:'#FF7A59', pink:'#FF5E8A', lilac:'#6C5CE7', mint:'#16A06B', peach:'#FFD6A5' };
-  const arenaImg = await new Promise(ok => { const im = new Image(); im.onload = () => ok(im); im.onerror = () => ok(null); im.src = 'pocket-arena-lite.webp'; });
+  await Promise.all(['400 90px Anton', '900 20px Inter', '800 20px Inter', '700 20px Inter', '600 20px Inter', '500 20px Inter'].map(f => document.fonts.load(f)));
+  const W = 1080, HT = 1790, S = 2;
+  const C = { bg:'#06080D', ink:'#F3F5FA', ink2:'#A7B0C2', faint:'#6B7589', volt:'#D4FF3A', violet:'#9B8CFF', ice:'#7FD7FF', flare:'#FF5B3A', gold:'#FFD36B' };
   const cv = document.createElement('canvas'); cv.width = W * S; cv.height = HT * S;
   const x = cv.getContext('2d'); x.scale(S, S);
-  const font = (w, px, fam = 'Inter') => x.font = fam === 'R' ? `400 ${px}px "Lilita One", sans-serif` : `${w} ${px}px Inter, sans-serif`;
+  const font = (w, px, fam = 'Inter') => x.font = fam === 'D' ? `400 ${px}px Anton, Impact, sans-serif` : `${w} ${px}px Inter, sans-serif`;
   const rr = (X, Y, w, h, r) => { x.beginPath(); x.moveTo(X + r, Y); x.arcTo(X + w, Y, X + w, Y + h, r); x.arcTo(X + w, Y + h, X, Y + h, r); x.arcTo(X, Y + h, X, Y, r); x.arcTo(X, Y, X + w, Y, r); x.closePath(); };
   const text = (t, X, Y, align = 'left', color = C.ink) => { x.textAlign = align; x.fillStyle = color; x.fillText(t, X, Y); };
   const fit = (t, maxW) => { while(x.measureText(t).width > maxW && t.length > 3) t = t.slice(0, -2) + '…'; return t; };
-  const card = (X, Y, w, h, glow) => {
+  const spaced = (px, w, sp) => { font(w, px); x.letterSpacing = sp + 'px'; };
+  const card = (X, Y, w, h, hot) => {
     x.save(); rr(X, Y, w, h, 24);
-    x.shadowColor = 'rgba(120,70,40,.12)'; x.shadowBlur = 22; x.shadowOffsetY = 8;
-    if(glow){ const g = x.createLinearGradient(X, Y, X + w, Y + h); g.addColorStop(0, '#FFF3EA'); g.addColorStop(1, '#F3F0FF'); x.fillStyle = g; } else x.fillStyle = '#FFFFFF';
-    x.fill(); x.shadowColor = 'transparent';
-    x.lineWidth = glow ? 3 : 1.5; x.strokeStyle = glow ? 'rgba(255,122,89,.75)' : 'rgba(225,200,175,.6)'; x.stroke(); x.restore();
+    if(hot){ const g = x.createLinearGradient(X, Y, X + w, Y + h); g.addColorStop(0, 'rgba(212,255,58,.16)'); g.addColorStop(.6, 'rgba(255,255,255,.04)'); g.addColorStop(1, 'rgba(155,140,255,.12)'); x.fillStyle = g; }
+    else x.fillStyle = 'rgba(255,255,255,.045)';
+    x.fill(); x.lineWidth = hot ? 2 : 1.2; x.strokeStyle = hot ? 'rgba(212,255,58,.6)' : 'rgba(255,255,255,.10)'; x.stroke(); x.restore();
   };
-  const grad = (y0, y1, stops) => { const g = x.createLinearGradient(0, y0, 0, y1); stops.forEach(([o, c]) => g.addColorStop(o, c)); return g; };
+  const glow = (cx, cy, r, col) => { const g = x.createRadialGradient(cx, cy, 0, cx, cy, r); g.addColorStop(0, col); g.addColorStop(1, 'rgba(0,0,0,0)'); x.fillStyle = g; x.fillRect(cx - r, cy - r, r * 2, r * 2); };
   const sg = n => (n > 0 ? '+' : n < 0 ? '−' : '') + Math.abs(n);
 
-  // candy sky
-  x.fillStyle = grad(0, HT, [[0, '#FFC9B0'], [.09, '#FFD9C4'], [.18, '#FFE9DA'], [.28, '#FFF6EA'], [1, '#FFF6EA']]);
-  x.fillRect(0, 0, W, HT);
-  // sun
-  x.save(); const sun = x.createRadialGradient(950, 110, 10, 950, 110, 150); sun.addColorStop(0, 'rgba(255,236,150,.95)'); sun.addColorStop(.4, 'rgba(255,210,110,.5)'); sun.addColorStop(1, 'rgba(255,200,100,0)');
-  x.fillStyle = sun; x.fillRect(800, -40, 300, 300); x.beginPath(); x.arc(950, 110, 50, 0, 7); x.fillStyle = '#FFD45E'; x.fill(); x.restore();
-  // fluffy clouds
-  const puff = (cx, cy, k) => { x.save(); x.fillStyle = 'rgba(255,255,255,.9)';
-    [[-40, 6, 28], [-8, -10, 38], [30, -2, 32], [58, 10, 22]].forEach(([dx, dy, r]) => { x.beginPath(); x.arc(cx + dx * k, cy + dy * k, r * k, 0, 7); x.fill(); });
-    rr(cx - 66 * k, cy + 4 * k, 146 * k, 30 * k, 15 * k); x.fill(); x.restore(); };
-  puff(120, 170, 1.1); puff(960, 280, .85); puff(250, 40, .6);
-  // confetti on both sides (seeded so every poster looks the same)
-  let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
-  const cc = ['#FF7A59', '#FFE27A', '#8C7CF0', '#3FD4A0', '#FF7FA6', '#5BB8F5'];
-  for(let k = 0; k < 40; k++){ const side = k % 2; x.save(); x.translate(side ? 830 + rnd() * 240 : rnd() * 250, 110 + rnd() * 300); x.rotate(rnd() * 3);
-    x.fillStyle = cc[k % 6]; x.globalAlpha = .55 + rnd() * .4; x.fillRect(-7, -4, 14, 9); x.restore(); }
-  // the little stadium
-  if(arenaImg){ const ih = 300, iw = ih * arenaImg.naturalWidth / arenaImg.naturalHeight; x.drawImage(arenaImg, (W - iw) / 2, 96, iw, ih); }
-  let g;
+  // night backdrop: floodlight glows and faint court lines
+  x.fillStyle = C.bg; x.fillRect(0, 0, W, HT);
+  glow(120, 60, 520, 'rgba(212,255,58,.20)'); glow(1000, 260, 560, 'rgba(155,140,255,.24)'); glow(540, HT + 120, 760, 'rgba(127,215,255,.10)');
+  x.save(); x.translate(560, 40); x.scale(1.25, 1.25); x.strokeStyle = 'rgba(255,255,255,.08)'; x.lineWidth = 1.4;
+  [[40,300,110,120],[110,120,290,120],[290,120,360,300],[360,300,40,300],[62,300,117,120],[338,300,283,120],[46,285,354,285],[80,213,320,213],[100,165,300,165],[107,128,293,128],[200,300,200,213],[200,165,200,120]]
+    .forEach(([a, b, c, d]) => { x.beginPath(); x.moveTo(a, b); x.lineTo(c, d); x.stroke(); });
+  x.strokeStyle = 'rgba(212,255,58,.45)'; x.lineWidth = 2.4; x.beginPath(); x.moveTo(86, 196); x.lineTo(314, 196); x.stroke(); x.restore();
 
   // header
-  font(800, 18); x.letterSpacing = '6px'; text('FAMILY BADMINTON · SESSION #5 · RESULTS', W / 2, 74, 'center', C.coral); x.letterSpacing = '0px';
-  font(400, 108, 'R'); x.textAlign = 'center'; x.lineJoin = 'round';
-  x.save(); x.shadowColor = 'rgba(37,34,58,.14)'; x.shadowOffsetY = 8; x.lineWidth = 18; x.strokeStyle = '#FFFFFF'; x.strokeText('Pocket Arena', W / 2, 420); x.restore();
-  g = x.createLinearGradient(W / 2 - 330, 0, W / 2 + 330, 0); g.addColorStop(0, '#FF7A59'); g.addColorStop(.4, '#FF5E8A'); g.addColorStop(.75, '#8C7CF0'); g.addColorStop(1, '#5BB8F5');
-  x.fillStyle = g; x.fillText('Pocket Arena', W / 2, 420);
-  font(700, 21); text('Saturday 12 December 2026 · 4–6 PM · Arena 89', W / 2, 462, 'center', C.ink);
+  spaced(17, 900, 6); text('FAMILY BADMINTON · SESSION 06 · RESULTS', 60, 92, 'left', C.volt); x.letterSpacing = '0px';
+  font(0, 190, 'D'); x.letterSpacing = '-1px';
+  const k = Math.min(1, 960 / (x.measureText('PRIME').width + x.measureText('TIME').width + 26));
+  font(0, 190 * k, 'D'); x.letterSpacing = '-1px';
+  text('PRIME', 56, 282, 'left', C.ink);
+  x.save(); x.shadowColor = 'rgba(212,255,58,.55)'; x.shadowBlur = 40; text('TIME', 56 + x.measureText('PRIME').width + 26 * k, 282, 'left', C.volt); x.restore(); x.letterSpacing = '0px';
+  spaced(19, 800, 3); text('THURSDAY 17 DECEMBER 2026  ·  8–10 PM  ·  ANDALAS SPORTS COMPLEX', 60, 334, 'left', C.ink2); x.letterSpacing = '0px';
+  x.fillStyle = C.volt; x.fillRect(60, 362, 70, 4);
 
   // champion
   const champ = st.list[0]; const joint = st.list.filter(p => p.rank === 1);
-  let Y = 490; card(60, Y, 960, 250, true);
-  x.save(); x.beginPath(); x.arc(170, Y + 125, 78, 0, 7); x.fillStyle = grad(Y + 47, Y + 203, [[0, '#FFE27A'], [.6, '#FFB26B'], [1, '#FF9BB8']]);
-  x.shadowColor = 'rgba(255,150,90,.5)'; x.shadowBlur = 30; x.fill(); x.restore();
-  font(400, 70, 'R'); text('1', 170, Y + 150, 'center', C.ink);
-  font(800, 17); x.letterSpacing = '6px'; text(joint.length > 1 ? 'JOINT CHAMPIONS' : 'CHAMPION OF THE DAY', 286, Y + 62, 'left', C.coral); x.letterSpacing = '0px';
-  font(400, joint.length > 1 ? 62 : 86, 'R'); g = x.createLinearGradient(284, 0, 900, 0); g.addColorStop(0, C.coral); g.addColorStop(1, C.lilac);
-  x.fillStyle = g; x.textAlign = 'left'; x.fillText(fit(joint.map(p => p.name).join(' & '), 700), 284, Y + 150);
-  font(800, 25); text(`${champ.w} win${champ.w === 1 ? '' : 's'} – ${champ.l} loss${champ.l === 1 ? '' : 'es'}  ·  ${sg(champ.diff)} points`, 286, Y + 194, 'left', C.ink);
-  font(500, 20); text(joint.length > 1 ? 'Level on wins and points: they share the crown.' : story(champ), 286, Y + 228, 'left', C.ink2);
+  let Y = 400; card(60, Y, 960, 250, true);
+  x.save(); x.beginPath(); x.arc(170, Y + 125, 78, 0, 7); x.fillStyle = C.volt; x.shadowColor = 'rgba(212,255,58,.55)'; x.shadowBlur = 40; x.fill(); x.restore();
+  font(0, 96, 'D'); text('1', 170, Y + 160, 'center', '#0B0F18');
+  spaced(16, 900, 6); text(joint.length > 1 ? 'JOINT CHAMPIONS' : 'CHAMPION OF THE NIGHT', 288, Y + 60, 'left', C.volt); x.letterSpacing = '0px';
+  font(0, joint.length > 1 ? 70 : 100, 'D'); x.letterSpacing = '1px'; text(fit(joint.map(p => p.name.toUpperCase()).join(' & '), 700), 284, Y + 160, 'left', C.ink); x.letterSpacing = '0px';
+  font(800, 24); text(`${champ.w} win${champ.w === 1 ? '' : 's'} – ${champ.l} loss${champ.l === 1 ? '' : 'es'}  ·  ${sg(champ.diff)} points`, 288, Y + 200, 'left', C.ink);
+  font(500, 19); text(joint.length > 1 ? 'Level on wins and points: they share the night.' : story(champ), 288, Y + 230, 'left', C.ink2);
 
   // podium 2 + 3
   Y += 272;
   const rest = st.list.filter(p => p.rank !== 1);
-  [[rest[0], 60, '#C9C2FA'], [rest[1], 552, '#B4EBD9']].forEach(([p, X, dot]) => { if(!p) return; card(X, Y, 468, 108);
-    x.beginPath(); x.arc(X + 46, Y + 54, 30, 0, 7); x.fillStyle = dot; x.fill();
-    font(400, 38, 'R'); text(String(p.rank), X + 46, Y + 67, 'center', C.ink);
-    font(400, 40, 'R'); text(fit(p.name, 330), X + 94, Y + 56, 'left');
-    font(700, 19); text(`${p.w}–${p.l} · ${p.diff === 0 ? 'level on points' : sg(p.diff) + ' points'}`, X + 96, Y + 86, 'left', C.ink2); });
+  [[rest[0], 60], [rest[1], 552]].forEach(([p, X]) => { if(!p) return; card(X, Y, 468, 112);
+    x.save(); x.beginPath(); x.arc(X + 50, Y + 56, 32, 0, 7); x.fillStyle = PCOL[p.name]; x.shadowColor = PCOL[p.name]; x.shadowBlur = 18; x.fill(); x.restore();
+    font(0, 38, 'D'); text(String(p.rank), X + 50, Y + 70, 'center', '#0B0F18');
+    font(0, 44, 'D'); x.letterSpacing = '1px'; text(fit(p.name.toUpperCase(), 320), X + 100, Y + 60, 'left', C.ink); x.letterSpacing = '0px';
+    font(700, 18); text(`${p.w}–${p.l} · ${p.diff === 0 ? 'level on points' : sg(p.diff) + ' points'}`, X + 101, Y + 90, 'left', C.ink2); });
 
   // highlights
-  Y += 158; font(400, 38, 'R'); text('Highlights of the day', W / 2, Y, 'center', C.coral);
-  Y += 24;
+  Y += 186; font(0, 46, 'D'); x.letterSpacing = '1px'; text('HIGHLIGHTS', 60, Y, 'left', C.ink); x.letterSpacing = '0px';
+  x.fillStyle = C.volt; x.fillRect(60, Y + 14, 50, 4);
+  Y += 40;
   const [mw, ml, ms] = H.beat(H.motn), [bw, bl, bs] = H.beat(H.big);
   const cards = [
-    ['MATCH OF THE DAY · R' + (H.motn.i + 1), ms, `${mw.join(' & ')} beat ${ml.join(' & ')}`, Math.max(H.motn.a, H.motn.b) > 21 ? 'Went past 21' : `Decided by ${H.motn.margin} point${H.motn.margin === 1 ? '' : 's'}`, ['#FFD6A5', '#FF7A59']],
-    ['BIGGEST WIN · R' + (H.big.i + 1), bs, `${bw.join(' & ')} beat ${bl.join(' & ')}`, `A ${H.big.margin}-point statement`, ['#C9C2FA', '#6C5CE7']],
-    ['BEST PARTNERSHIP', H.pair.names.join(' & '), H.pair.w === H.pair.p ? `Unbeaten together · ${H.pair.w} from ${H.pair.p}` : `${H.pair.w} wins from ${H.pair.p} together`, `${sg(H.pair.diff)} points across their games`, ['#B4EBD9', '#16A06B']],
+    ['MATCH OF THE NIGHT · R' + (H.motn.i + 1), ms, `${mw.join(' & ')} beat ${ml.join(' & ')}`, Math.max(H.motn.a, H.motn.b) > 21 ? 'Went past 21' : `Decided by ${H.motn.margin} point${H.motn.margin === 1 ? '' : 's'}`, C.volt],
+    ['BIGGEST WIN · R' + (H.big.i + 1), bs, `${bw.join(' & ')} beat ${bl.join(' & ')}`, `A ${H.big.margin}-point statement`, C.flare],
+    ['BEST PARTNERSHIP', H.pair.names.join(' & '), H.pair.w === H.pair.p ? `Unbeaten together · ${H.pair.w} from ${H.pair.p}` : `${H.pair.w} wins from ${H.pair.p} together`, `${sg(H.pair.diff)} points across their games`, C.ice],
     H.unlucky
-      ? ['UNLUCKIEST RECORD', H.unlucky.name, `${H.unlucky.w}–${H.unlucky.l} record, yet ${sg(H.unlucky.diff)} on points`, `${H.unlucky.pf} points scored`, ['#FFE3A1', '#FFC857']]
-      : ['TOP SCORER', H.top.name, `${H.top.pf} points scored`, `Across ${H.top.played} games`, ['#FFE3A1', '#FFC857']],
+      ? ['UNLUCKIEST RECORD', H.unlucky.name, `${H.unlucky.w}–${H.unlucky.l} record, yet ${sg(H.unlucky.diff)} on points`, `${H.unlucky.pf} points scored`, C.gold]
+      : ['TOP SCORER', H.top.name, `${H.top.pf} points scored`, `Across ${H.top.played} games`, C.gold],
   ];
-  cards.forEach(([k, v, t1, t2, bar], n) => {
+  cards.forEach(([kk, v, t1, t2, col], n) => {
     const X = n % 2 ? 552 : 60, YY = Y + Math.floor(n / 2) * 186;
     card(X, YY, 468, 170);
-    x.save(); rr(X, YY, 10, 170, 5); x.fillStyle = grad(YY, YY + 170, [[0, bar[0]], [1, bar[1]]]); x.fill(); x.restore();
-    font(800, 15); x.letterSpacing = '3px'; text(k, X + 32, YY + 38, 'left', C.lilac); x.letterSpacing = '0px';
-    font(400, 44, 'R'); text(fit(v, 410), X + 30, YY + 88, 'left', C.coral);
-    font(700, 19); text(fit(t1, 418), X + 32, YY + 122, 'left');
-    font(500, 17); text(fit(t2, 418), X + 32, YY + 150, 'left', C.ink2);
+    x.save(); rr(X + 24, YY + 26, 6, 18, 3); x.fillStyle = col; x.fill(); x.restore();
+    spaced(14, 900, 3); text(kk, X + 40, YY + 41, 'left', C.ink2); x.letterSpacing = '0px';
+    font(0, 50, 'D'); x.letterSpacing = '1px'; text(fit(v.toUpperCase(), 410), X + 24, YY + 100, 'left', col); x.letterSpacing = '0px';
+    font(700, 19); text(fit(t1, 418), X + 26, YY + 132, 'left', C.ink);
+    font(500, 16); text(fit(t2, 418), X + 26, YY + 156, 'left', C.ink2);
   });
 
   // table
-  Y += 2 * 186 + 18;
-  const rowH = 44, th = 40 + rowH * st.list.length + 10;
+  Y += 2 * 186 + 16;
+  const rowH = 52, th = 46 + rowH * st.list.length + 8;
   card(60, Y, 960, th);
-  font(800, 14); x.letterSpacing = '2px';
-  [[98, 'left', '#'], [146, 'left', 'PLAYER'], [700, 'center', 'PLAYED'], [820, 'center', 'W–L'], [940, 'center', 'POINTS +/−']].forEach(([cx, al, t]) => text(t, cx, Y + 32, al, C.faint));
+  spaced(13, 900, 2);
+  [[96, 'left', '#'], [146, 'left', 'PLAYER'], [420, 'left', 'FORM'], [720, 'center', 'PLAYED'], [830, 'center', 'W–L'], [945, 'center', '+/−']].forEach(([cx, al, t]) => text(t, cx, Y + 32, al, C.faint));
   x.letterSpacing = '0px';
-  st.list.forEach((p, k) => {
-    const ry = Y + 40 + k * rowH;
-    x.fillStyle = 'rgba(225,200,175,.5)'; x.fillRect(84, ry, 912, 1);
-    font(400, 24, 'R'); text(String(p.rank), 98, ry + 31, 'left', C.coral1);
-    font(700, 21); text(p.name + (NEW_PLAYER && p.name === NEW_PLAYER ? '  · new' : ''), 146, ry + 30, 'left', k === 0 ? C.coral : C.ink);
-    text(String(p.played), 700, ry + 30, 'center'); text(`${p.w}–${p.l}`, 820, ry + 30, 'center'); text(sg(p.diff) || '0', 940, ry + 30, 'center');
+  st.list.forEach((p, kk) => {
+    const ry = Y + 46 + kk * rowH;
+    x.fillStyle = 'rgba(255,255,255,.07)'; x.fillRect(84, ry, 912, 1);
+    if(kk === 0){ const tg = x.createLinearGradient(84, 0, 700, 0); tg.addColorStop(0, 'rgba(212,255,58,.16)'); tg.addColorStop(1, 'rgba(212,255,58,0)'); x.fillStyle = tg; x.fillRect(84, ry + 1, 912, rowH - 1); }
+    x.fillStyle = PCOL[p.name]; rr(84, ry + 14, 4, rowH - 28, 2); x.fill();
+    font(0, 28, 'D'); text(String(p.rank), 98, ry + 37, 'left', kk === 0 ? C.volt : C.ink2);
+    font(800, 21); text(p.name, 146, ry + 34, 'left', C.ink);
+    p.seq.slice(-5).forEach((r, j) => { const fx = 420 + j * 30; rr(fx, ry + 15, 24, 24, 6); x.fillStyle = r === 'W' ? C.volt : 'rgba(255,91,58,.22)'; x.fill();
+      font(900, 12); text(r, fx + 12, ry + 32, 'center', r === 'W' ? '#0B0F18' : C.flare); });
+    font(700, 21); text(String(p.played), 720, ry + 34, 'center', C.ink); text(`${p.w}–${p.l}`, 830, ry + 34, 'center', C.ink);
+    text(sg(p.diff) || '0', 945, ry + 34, 'center', p.diff > 0 ? C.volt : p.diff < 0 ? C.flare : C.ink);
   });
 
   // footer
-  Y += th + 44;
+  Y += th + 50;
   const close2 = st.games.filter(gm => gm.margin <= 2).length;
   const chips = [`${st.games.length} games`, `${st.points} points`, `${close2} decided by 2 or fewer`];
-  const chipBg = ['#FFD6A5', '#C9C2FA', '#B4EBD9'];
-  font(700, 19); const widths = chips.map(c => x.measureText(c).width + 44); let cx = (W - widths.reduce((a, b) => a + b + 14, -14)) / 2;
-  chips.forEach((c, n) => { x.save(); rr(cx, Y - 30, widths[n], 44, 22); x.fillStyle = chipBg[n]; x.globalAlpha = .7; x.fill(); x.restore();
-    text(c, cx + widths[n] / 2, Y - 1, 'center', C.ink); cx += widths[n] + 14; });
+  font(800, 18); const widths = chips.map(c => x.measureText(c).width + 44); let cx = (W - widths.reduce((a, b) => a + b + 14, -14)) / 2;
+  chips.forEach((c, n) => { x.save(); rr(cx, Y - 30, widths[n], 44, 22); x.fillStyle = 'rgba(255,255,255,.06)'; x.fill(); x.strokeStyle = n ? 'rgba(255,255,255,.12)' : 'rgba(212,255,58,.5)'; x.stroke(); x.restore();
+    text(c, cx + widths[n] / 2, Y - 2, 'center', n ? C.ink : C.volt); cx += widths[n] + 14; });
   font(500, 15); text(fit(`${st.idx.length} games${st.skipped.length ? ` (R${st.skipped.map(i => i + 1).join(', R')} not played)` : ''} · ${playedNote(st)} · ranked by wins, then points difference`, 980), W / 2, Y + 42, 'center', C.faint);
-  // games outside the counted rounds (only possible before the main event is complete): shown, not counted
-  const extra = rounds.map((r, i) => ({ r, i, res: result(i) })).filter(o => o.res && !st.idx.includes(o.i));
-  if(extra.length){
-    const line = extra.map(({ r, i, res }) => { const [w, l] = res.aWin ? [r.a, r.b] : [r.b, r.a];
-      return `R${i + 1} ${w.join(' & ')} beat ${l.join(' & ')} ${Math.max(res.a, res.b)}–${Math.min(res.a, res.b)}`; }).join('  ·  ');
-    font(700, 16); text('BONUS GAMES · NOT COUNTED', W / 2, Y + 76, 'center', C.lilac);
-    font(500, 17); text(fit(line, 960), W / 2, Y + 102, 'center', C.ink2);
-  }
-  font(400, 24, 'R'); text('See you at the next session ★', W / 2, Y + (extra.length ? 148 : 84), 'center', C.pink);
+  font(0, 30, 'D'); x.letterSpacing = '2px'; text('SEE YOU AT THE NEXT SESSION', W / 2, Y + 96, 'center', C.volt); x.letterSpacing = '0px';
   return cv;
 }
 async function openPoster(){
-  const btn = $('makePoster'); btn.disabled = true; btn.textContent = '🎨 Drawing…';
+  const btn = $('makePoster'); btn.disabled = true; btn.textContent = 'Drawing…';
   try{
     const cv = await drawPoster();
     const blob = await new Promise(r => cv.toBlob(r, 'image/png'));
     const url = URL.createObjectURL(blob);
     $('posterImg').src = url; $('savePoster').href = url;
-    const file = new File([blob], 'Pocket-Arena-Results.png', { type:'image/png' });
+    const file = new File([blob], 'Prime-Time-Results.png', { type:'image/png' });
     const canShare = navigator.canShare && navigator.canShare({ files:[file] });
     $('sharePoster').style.display = canShare ? '' : 'none';
-    $('sharePoster').onclick = () => navigator.share({ files:[file], title:'Pocket Arena results' }).catch(() => {});
+    $('sharePoster').onclick = () => navigator.share({ files:[file], title:'Prime Time results' }).catch(() => {});
     $('modal').classList.add('open');
-  } finally { btn.disabled = false; btn.textContent = "🎨 Generate today's poster"; }
+  } finally { btn.disabled = false; btn.textContent = "Generate tonight's poster"; }
 }
 $('makePoster').addEventListener('click', openPoster);
 $('closePoster').addEventListener('click', () => $('modal').classList.remove('open'));
@@ -674,7 +793,6 @@ const TWISTS = [
   "Victory lap: the winners walk a lap of the court waving to the crowd (all one of them).",
   "Finale: losers pack the shuttles away, winners pick the next session's theme!",
 ];
-const revealed = new Set();
 // current run of wins, counted across rounds in order (a rest doesn't break it)
 function hotStreaks(){
   const run = Object.fromEntries(PLAYERS.map(p => [p, 0]));
@@ -683,12 +801,12 @@ function hotStreaks(){
   return run;
 }
 let toastT = 0;
-function toast(html, ms = 3600){ const t = $('toast'); t.innerHTML = html; t.classList.add('show'); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('show'), ms); }
+function toast(html, ms = 3800){ const t = $('toast'); t.innerHTML = html; t.classList.add('show'); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('show'), ms); }
 const calm = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 function confetti(){
   if(calm()) return;
-  const cols = ['#FF7A59', '#FFE27A', '#8C7CF0', '#3FD4A0', '#FF7FA6', '#5BB8F5'];
-  for(let k = 0; k < 40; k++){ const c = document.createElement('i'); c.className = 'cf';
+  const cols = ['#D4FF3A', '#9B8CFF', '#7FD7FF', '#FF5B3A', '#FFD36B', '#FFFFFF'];
+  for(let k = 0; k < 42; k++){ const c = document.createElement('i'); c.className = 'cf';
     c.style.cssText = `left:${Math.random() * 100}vw;background:${cols[k % 6]};--d:${1.8 + Math.random() * 1.4}s;--x:${Math.round((Math.random() - .5) * 140)}px;--r:${Math.round(Math.random() * 720)}deg;animation-delay:${(Math.random() * .3).toFixed(2)}s`;
     document.body.appendChild(c); setTimeout(() => c.remove(), 3800); }
 }
@@ -698,61 +816,19 @@ function cheer(){
   const done = rounds.map((_, i) => i).filter(i => result(i));
   const fresh = seenDone ? done.filter(i => !seenDone.has(i)) : [];
   seenDone = new Set(done);
-  if(!fresh.length || Date.now() - bootAt < 4000) return false;
+  if(!fresh.length || Date.now() - bootAt < 4000) return;
   const i = fresh[fresh.length - 1], r = rounds[i], res = result(i);
   const win = res.aWin ? r.a : r.b, m = Math.abs(res.a - res.b), hi = Math.max(res.a, res.b);
-  const word = hi > 21 ? 'Extra-time thriller!' : m <= 2 ? 'Thriller!' : m >= 10 ? 'Demolition!' : m <= 4 ? 'Close one!' : 'Nice win!';
+  const word = hi > 21 ? 'Extra-time thriller' : m <= 2 ? 'Thriller' : m >= 10 ? 'Demolition' : m <= 4 ? 'Close one' : 'Nice win';
   const hot = hotStreaks(); const fire = win.filter(p => hot[p] >= 3);
-  toast(`<b>${word}</b><br>${amp(win)} take round ${i + 1}, ${hi}–${Math.min(res.a, res.b)}${fire.length ? `<br>🔥 ${amp(fire)} ${fire.length > 1 ? 'are' : 'is'} on fire: ${hot[fire[0]]} in a row!` : ''}`);
-  if(arena) arena.celebrate(win); else confetti();
-  return true;
+  toast(`<b>${word}!</b>${amp(win)} take round ${i + 1}, ${hi}–${Math.min(res.a, res.b)}${fire.length ? `<br>🔥 ${amp(fire)} ${fire.length > 1 ? 'are' : 'is'} on fire: ${hot[fire[0]]} in a row!` : ''}`);
+  confetti();
 }
 
-// ── the 3D stadium, with a lite version for battery savers and slower phones ──
-const MODE_KEY = 'pocket-arena-mode';
-const qMode = new URLSearchParams(location.search).get('mode');
-let arena = null, mode = null, lineupT = 0;
-function syncStage(delay = 0){
-  const open = firstOpen(), r = open >= 0 ? rounds[open] : null;
-  $('stageCap').innerHTML = r
-    ? `<span><b>Round ${open + 1}</b> on court:</span> <span>${amp(r.a)}</span> <i>VS</i> <span>${amp(r.b)}</span> <span>· 🧑‍⚖️ ${amp(r.sit)}</span>`
-    : '<span>🏁 <b>All 15 rounds done!</b> Take a bow, everyone.</span>';
-  clearTimeout(lineupT);
-  if(arena) lineupT = setTimeout(() => arena && arena.setLineup(r, r ? { top:`ROUND ${open + 1}`, bottom:`${r.a.join(' & ')}  v  ${r.b.join(' & ')}` } : { top:'FULL TIME', bottom:'Thanks for playing!' }), delay);
-}
-// reasons to start in lite mode without being asked
-async function liteReason(){
-  if(calm()) return 'reduced motion';
-  const c = navigator.connection; if(c && c.saveData) return 'data saver';
-  if(navigator.deviceMemory && navigator.deviceMemory < 4) return 'low memory';
-  if(navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 2) return 'few cores';
-  try{ const gl = document.createElement('canvas').getContext('webgl'); if(!gl) return 'no WebGL'; const lose = gl.getExtension('WEBGL_lose_context'); if(lose) lose.loseContext(); }catch(e){ return 'no WebGL'; }
-  try{ if(navigator.getBattery){ const b = await navigator.getBattery(); if(!b.charging && b.level < .2) return 'low battery'; } }catch(e){}
-  return null;
-}
-async function setMode(m, note){
-  mode = m;
-  $('modeBtn').textContent = m === '3d' ? '🔋 Lite' : '✨ 3D';
-  $('modeBtn').setAttribute('aria-label', m === '3d' ? 'Switch to lite mode to save battery' : 'Switch to the 3D stadium');
-  if(m === 'lite'){
-    if(arena){ arena.dispose(); arena = null; }
-    $('stage').classList.remove('live'); if(note) toast(note, 5000); return;
-  }
-  try{
-    const mod = await import('./arena3d.js');
-    const a = await mod.start($('stage3d'), { players:PLAYERS,
-      onSlow: qMode === '3d' ? null : () => setMode('lite', '🔋 Switched to <b>Lite</b> mode so your phone stays smooth.<br>Tap ✨ 3D to try again.') });
-    if(mode !== '3d' || arena){ a.dispose(); return; }
-    arena = a; window.__arena = a; $('stage').classList.add('live'); syncStage();
-  }catch(err){ console.error(err); setMode('lite'); }
-}
-async function initStage(){
-  if(qMode === '3d' || qMode === 'lite') return setMode(qMode);
-  let saved = null; try { saved = localStorage.getItem(MODE_KEY); } catch(e){}
-  if(saved === 'lite' || saved === '3d') return setMode(saved);   // the viewer chose before
-  setMode(await liteReason() ? 'lite' : '3d');
-}
-$('modeBtn').addEventListener('click', () => { const m = mode === '3d' ? 'lite' : '3d'; try { localStorage.setItem(MODE_KEY, m); } catch(e){} setMode(m); });
+// ── top bar: highlight the section in view ──
+const tabs = [...document.querySelectorAll('#tabs a')];
+const io = new IntersectionObserver(es => es.forEach(e => { if(e.isIntersecting) tabs.forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + e.target.id)); }), { rootMargin:'-45% 0px -50% 0px' });
+['live', 'rounds', 'table', 'poster'].forEach(id => io.observe($(id)));
 
 // ── boot ──
 async function boot(){
@@ -774,7 +850,7 @@ async function boot(){
     onValue(ref(db, DB_PATH), snap => {
       const all = snap.val() || {};
       const merged = {};
-      for(const k in all) if(k.startsWith('n5b')) merged[k] = all[k];
+      for(const k in all) if(k.startsWith('n6b')) merged[k] = all[k];
       for(const k in local) if(local[k].pend) merged[k] = clean(local[k]);
       scores = merged;
       for(const k in merged) local[k] = { ...merged[k], pend: !!(local[k] && local[k].pend) };
@@ -785,8 +861,8 @@ async function boot(){
   }
 }
 addEventListener('online', () => pushPending());
+setInterval(tickClock, 1000);
 boot();
-initStage();
 </script>
 </body>
 </html>
