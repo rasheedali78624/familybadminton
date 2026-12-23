@@ -15,7 +15,8 @@ Both Edition 3.0 pages have an **EN / BM** switch at the top. The choice is reme
 | `score.html` | Umpires and committee: tap-to-score console (sign-in required) |
 | `draw/` | The live group draw: audience screen (`draw/`) and organiser panel (`draw/control.html`). See `draw/README.md` |
 | `edition2/` | Edition 2.0 site and e-certificates, kept as an archive (`cert.html` in the root redirects there) |
-| `family/` | Family Badminton: the latest session (currently #3 "Sunset Smash", Sat 21 Nov 2026). `family-scoreboard.html` redirects here |
+| `family/` | Family Badminton: the latest session (currently #6 "Prime Time", Christmas Eve, Thu 24 Dec 2026). `family-scoreboard.html` redirects here |
+| `family-session-3.html` … `family-session-5.html` | Family sessions #3 Sunset Smash, #4 Monsoon Rally and #5 Pocket Arena, read-only archives |
 | `family-night-2.html` | Family Night #2 (Diwali Edition, 19 Nov 2026), read-only archive |
 | `family-night-1.html` | Family Night #1 (8 Oct 2026), read-only archive |
 
@@ -209,6 +210,25 @@ When a session is over, copy `family/index.html` to `family-night-N.html` (make 
   fair main event). Planned at 10 min a round (main event ≈ 9:40 PM). Scores under `familyNight/scores/n6b0` … `n6b14`.
   **Moved to Thu 24 Dec 2026 (Christmas Eve), same time and place**: 17 Dec didn't go ahead and nothing was scored,
   so the same page, schedule and `n6b` keys are reused with the new date and a small Christmas Eve touch.
+
+  **Final design (replaces the lime version described above):** midnight navy, champagne gold and ivory, set in Sofia Sans
+  Extra Condensed. The idea is one image: a shuttlecock falling like the Christmas star, sixteen gold trails from its sixteen
+  feathers (`family/art/shuttle-comet.svg`, drawn from real shuttle geometry), and the same shuttle seen head-on as the
+  event's emblem (`feather-star.svg`). Things worth knowing:
+  - **Match centre:** the court from above, each player's name in their own service court, the umpire at the net post. Once
+    play starts the titles shrink so the score boxes and Quick score are on the first screen of a phone.
+  - **Two ways to score:** type in the big boxes (after two digits it moves to the other box by itself), or **Quick score**:
+    tap the winner, tap the other score, save. "Fix this score" reopens the latest result. An unusual final score still
+    counts but asks for a second look. If someone else saves a score while you are typing, your round stays put until you finish.
+  - **Kits:** each player has their own shirt, used everywhere including the poster: Mama hoops, Kishan sash, Jishnu stripes,
+    Rasheed chevron, Geeta halves. The line-up is a podium that grows with every win.
+  - **No CDN:** fonts in `family/fonts/`, the Firebase SDK in `family/vendor/firebase-rtdb.min.js` (10.12.2, app + realtime
+    database only), art in `family/art/`. The page only talks to the database.
+  - `?demo=0` shows the empty page, `?demo=N` fills N rounds. Printing the page (or saving it as a PDF) gives a light version.
+  - Half an hour after 10 PM, if at least 5 games are in, the match centre settles on the winner; rounds can still be corrected below.
+  - **To archive it:** copy `family/index.html` to `family-session-6.html`, set `ARCHIVE = 'Thu 24 Dec'` near the top of the
+    script, put `family/` in front of the `fonts/`, `art/` and `vendor/` paths, drop `../` from the past-session links, and
+    update the title and `og:url`.
 
 `SESSION-PROMPT.md` is a copy-paste brief of the whole project (players, history, the per-session steps, schedule
 and standings rules, features, testing) for starting a new chat.
