@@ -16,16 +16,16 @@ Paste everything below into a new chat, then fill in **This session** at the end
 
 | # | Name | Date, time, venue | Score keys | Page now | Result |
 |---|---|---|---|---|---|
-| 1 | Night #1 | — | `r0`–`r9` | `family-night-1.html` | — |
+| 1 | Night #1 | 8 Oct 2026 | `r0`–`r9` | `family-night-1.html` | — |
 | 2 | Diwali Edition | 19 Nov 2026 | `n2b0`–`n2b14` | `family-night-2.html` | — |
 | 3 | Sunset Smash | Sat 21 Nov, 5–7 PM, Andalas Sports Complex | `n3b…` | `family-session-3.html` | — |
 | 4 | Monsoon Rally (rain theme) | Thu 10 Dec, 8–10 PM, Andalas | `n4b…` | `family-session-4.html` | Kishan 6–3 (bonus round 12 included) |
 | 5 | Pocket Arena (3D toy stadium) | Sat 12 Dec, 4–6 PM, Arena 89 | `n5b…` | `family-session-5.html` | Rasheed 7–2, +42 (round 10 skipped, bonus 11 played) |
-| 6 | Prime Time (dark broadcast design, no 3D) | Thu 24 Dec (Christmas Eve), 8–10 PM, Andalas; first planned for 17 Dec, not played | `n6b…` | `family/` (live) | — |
+| 6 | Prime Time (midnight and champagne broadcast design, falling-shuttle Christmas star) | Thu 24 Dec (Christmas Eve), 8–10 PM, Andalas; first planned for 17 Dec, not played | `n6b…` | `family/` (live) | — |
 
 ## The drill for every new session
 
-1. **Archive** the current `family/index.html` as `family-session-N.html` (read-only): add "(archive)" to the title, change `og:url`, make score inputs `readonly`, stop saving (`onScoreChange` returns), status text "Archive: final results from <date>", hide the pace tracker, poster button "Generate the results poster", footer "This is the archive of Session #N (final results). Go to the latest session →", and fix relative paths (the archive lives at the repo root, not in `family/`).
+1. **Archive** the current `family/index.html` as `family-session-N.html` (read-only): add "(archive)" to the title, change `og:url`, make score inputs `readonly`, stop saving (`onScoreChange` returns), status text "Archive: final results from <date>", hide the pace tracker, poster button "Generate the results poster", footer "This is the archive of Session #N (final results). Go to the latest session →", and fix relative paths (the archive lives at the repo root, not in `family/`). From Session 6 the page has an `ARCHIVE` constant that does the read-only part: set it to the date and fix the paths.
 2. **Build the new page** in `family/index.html`: new theme and name, date/time/venue, score keys `n<N>b0`–`n<N>b14`, phone storage key `fn<N>b-scores`, start/end times, minutes per round (about 10), the new schedule, set names, and past-session links in the footer.
 3. **Link preview**: a 1200×630 image `family/<theme>.jpg`, and the `og:` tags in both `family/index.html` and `family-scoreboard.html` (bump `?v=` so chat apps refresh it).
 4. **README**: add a section for the session.
@@ -53,6 +53,7 @@ Paste everything below into a new chat, then fill in **This session** at the end
 
 - **Live sync**: Firebase Realtime Database, project config already in `family/index.html`; node `familyNight/scores/<key>` holding `{a, b, t}` (scores as strings 0–30, `t` = finish time). Save to the phone first (localStorage with a "pending" flag), then send; show a status line ("Live", "Offline: saved on this phone", "Not syncing (code)"); resend pending scores when back online. The database rules block is in the README (keys starting with `n` are writable).
 - **Live view**: who's on court now (with the umpire and up next), player cards with win–loss, a 🔥 hot-streak badge for 3+ wins in a row, "umpire" tag on the resting player.
+- **Quick score**: tap the winner, tap the other score, save. Someone typing must never lose digits or have the round change under them because another phone saved.
 - **Round cards** grouped by set, big tap-friendly score boxes, winner highlighted, a checkpoint note after round 10.
 - **Pace tracker**: planned time per round until 2 rounds are scored, then real pace; says whether the main event and bonus set fit before the end time.
 - **Standings table** (with last-5 form) following the rules above.
@@ -63,15 +64,18 @@ Paste everything below into a new chat, then fill in **This session** at the end
 ## Design preferences
 
 - Phone first: test at iPhone 14 Pro Max size. Readable at night under court lights, big tap targets.
-- A different, attractive theme each session; the latest ask was "top quality webpage with an amazing design, no 3D".
+- A different, attractive theme each session, built around one strong idea rather than a set of effects. It should feel like a proper televised badminton event with family warmth. Avoid the usual AI look: generic gradients, glowing borders, pills, rounded cards everywhere, lots of emoji, tiny text.
+- Each player keeps their own kit: Mama hoops, Kishan sash, Jishnu stripes, Rasheed chevron, Geeta halves.
+- The scoreboard is a tool first: score entry, readability and reliability beat decoration.
 - If 3D is ever used (Three.js + GSAP), keep a lite still-image fallback for slow phones and low battery, cap the frame rate and pause when off-screen.
-- Keep libraries in the repo (vendored), not on a CDN.
+- Keep everything in the repo (fonts, Firebase SDK, art), not on a CDN.
 
 ## Testing checklist
 
 - Phone-size screenshots of the header, live view, round cards, table and poster; no page errors in the console.
 - Demo mode, plus real scores loaded through localStorage with the Firebase script blocked.
 - The standings verification above.
+- Two phones syncing against the Firebase emulator with the README rules: normal save, no signal then recovery, a refused write.
 - The newest archive page still loads with its final results and makes a poster.
 
 ## This session (fill in)
