@@ -207,3 +207,8 @@ When a session is over, copy `family/index.html` to `family-night-N.html` (make 
   in the pace tracker, and a table with each player's last-5 form. Twist cards, hot streaks and cheers carry over.
   New schedule: rounds 1–4 are four of the five match-ups not reached on Saturday (the fifth, round 14, can't fit a
   fair main event). Planned at 10 min a round (main event ≈ 9:40 PM). Scores under `familyNight/scores/n6b0` … `n6b14`.
+  **Moved to Thu 24 Dec 2026 (Christmas Eve), same time and place**: 17 Dec didn't go ahead and nothing was scored,
+  so the same page, schedule and `n6b` keys are reused with the new date and a small Christmas Eve touch.
+
+`SESSION-PROMPT.md` is a copy-paste brief of the whole project (players, history, the per-session steps, schedule
+and standings rules, features, testing) for starting a new chat.

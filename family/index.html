@@ -7,8 +7,8 @@
 <meta name="color-scheme" content="dark">
 <title>Prime Time · Family Badminton</title>
 <meta property="og:title" content="Prime Time · Family Badminton">
-<meta property="og:description" content="Thu 17 Dec · 8–10 PM · Andalas Sports Complex. Five players, ten rounds, live scores.">
-<meta property="og:image" content="https://rasheedali78624.github.io/familybadminton/family/prime-time.jpg?v=1">
+<meta property="og:description" content="Christmas Eve · Thu 24 Dec · 8–10 PM · Andalas Sports Complex. Five players, ten rounds, live scores.">
+<meta property="og:image" content="https://rasheedali78624.github.io/familybadminton/family/prime-time.jpg?v=2">
 <meta property="og:url" content="https://rasheedali78624.github.io/familybadminton/family/">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
@@ -251,12 +251,12 @@
     <path d="M86 196 L86 168 M314 196 L314 168 M86 172 L314 172" stroke="#D4FF3A" stroke-width="1.2" opacity=".35"/>
   </svg>
   <div class="wrap">
-    <div class="kicker"><span class="onair" id="onair"><i></i><span id="onairTxt">On air tonight</span></span><span>Family Badminton · Session 06</span></div>
+    <div class="kicker"><span class="onair" id="onair"><i></i><span id="onairTxt">On air tonight</span></span><span>Family Badminton · Session 06 · Christmas Eve 🎄</span></div>
     <h1 class="title"><span>Prime</span><span class="t2">Time</span></h1>
-    <p class="lede">Five players. Ten rounds. <b>One floodlit night.</b></p>
+    <p class="lede">Five players. Ten rounds. <b>One floodlit Christmas Eve.</b></p>
     <div class="clock"><span class="ck-l" id="ckL">First serve in</span><span class="ck-v" id="ckV">--:--:--</span></div>
     <dl class="facts">
-      <div><dt>Date</dt><dd>Thu 17 Dec</dd></div>
+      <div><dt>Date</dt><dd>Thu 24 Dec</dd></div>
       <div><dt>Time</dt><dd>8:00 – 10:00 PM</dd></div>
       <div><dt>Venue</dt><dd>Andalas Sports Complex</dd></div>
       <div><dt>Format</dt><dd>Doubles · first to 21</dd></div>
@@ -312,7 +312,8 @@
 
 <script type="module">
 // ─────────────────────────────────────────────────────────────
-//  Prime Time · Family Badminton Session #6 · Thu 17 Dec 2026 · Andalas Sports Complex
+//  Prime Time · Family Badminton Session #6 · Thu 24 Dec 2026 (Christmas Eve) · Andalas Sports Complex
+//  (first planned for Thu 17 Dec, which didn't go ahead; nothing was scored, so the n6b keys are unused)
 // ─────────────────────────────────────────────────────────────
 const firebaseConfig = {
   apiKey: "AIzaSyA9NZSPbMVI0KuvfSMKxmDRiZA7ToKdk4U",
@@ -329,11 +330,11 @@ const DB_PATH = 'familyNight/scores';
 const KEY = i => 'n6b' + i;
 const LOCAL = 'fn6b-scores';
 
-const DAY   = { y: 2026, m: 11, d: 17 };   // Thu 17 Dec 2026 (months count from 0)
+const DAY   = { y: 2026, m: 11, d: 24 };   // Thu 24 Dec 2026 (months count from 0)
 const START = { h: 20, m: 0 };            // 8:00 PM first serve
 const END   = { h: 22, m: 0 };            // 10:00 PM court booking ends
 const ENDTXT = '10:00';
-const SLOT_MIN = 10;                       // Saturday averaged 10.2 minutes a round
+const SLOT_MIN = 10;                       // Pocket Arena (12 Dec) averaged 10.2 minutes a round
 const PER_SET = 5;
 const MAIN = 10;                           // the main event: 2 sets; set 3 is a bonus
 
@@ -343,7 +344,7 @@ const SETCOL = ["#D4FF3A", "#7FD7FF", "#9B8CFF"];
 // 15 rounds, checked by script. Main event = rounds 1–10: everyone plays 8 and rests 2 (once per set,
 // never twice in a row), every two players partner exactly twice and face each other exactly 4 times.
 // Bonus set = rounds 11–15: after it, everyone has played 12, rested 3, partnered each other 3 times.
-// Rounds 1–4 are four of the five match-ups there was no time for on Saturday (the fifth is round 14:
+// Rounds 1–4 are four of the five match-ups there was no time for on 12 Dec (the fifth is round 14:
 // all five can't fit in a fair main event).
 const rounds = [
   { a:["Geeta","Rasheed"], b:["Kishan","Mama"], sit:["Jishnu"] },
@@ -365,7 +366,7 @@ const rounds = [
   { a:["Geeta","Jishnu"], b:["Kishan","Rasheed"], sit:["Mama"] },
 ];
 const SETS = [
-  { name:"Opening Act", note:"Everyone umpires once. Rounds 1–4 are match-ups there was no time for on Saturday." },
+  { name:"Opening Act", note:"Everyone umpires once. Rounds 1–4 are match-ups there was no time for at Pocket Arena (12 Dec)." },
   { name:"Main Event",  note:"Everyone umpires once. After round 10 everyone has played 8, rested 2 and partnered each other twice." },
   { name:"Overtime",    note:"Bonus set: play as many as time allows before 10:00. Every bonus game counts, even if it's only one or two.", bonus:true },
 ];
@@ -552,7 +553,7 @@ function renderPace(){
   const segs = rounds.map((_, i) => `${i === MAIN ? '<i class="gap"></i>' : ''}<i class="${i >= MAIN ? 'b' : ''} ${result(i) ? 'on' : ''} ${i === open ? 'cur' : ''}"></i>`).join('');
   const show = (ok, ico, msg) => box.innerHTML = `<div class="pace ${ok ? '' : 'warn'}"><div class="segs">${segs}</div><div class="p-msg"><span class="ico">${ico}</span><div>${msg}</div></div></div>`;
   if(d === N) return show(true, '🏆', 'All <b>15 rounds</b> done, bonus set included! Scroll down for the table and the poster.');
-  if(stamps.length < 2) return show(true, '⏱️', `Planned at <b>${SLOT_MIN} min</b> a round (Saturday's pace): the main <b>10 rounds</b> finish around <b>${plannedTime(MAIN)}</b>. The full bonus set would need until about <b>${plannedTime(N)}</b>, so play one or two bonus games if there's time. Once two rounds are in, this tracks the real pace.`);
+  if(stamps.length < 2) return show(true, '⏱️', `Planned at <b>${SLOT_MIN} min</b> a round (last session's pace): the main <b>10 rounds</b> finish around <b>${plannedTime(MAIN)}</b>. The full bonus set would need until about <b>${plannedTime(N)}</b>, so play one or two bonus games if there's time. Once two rounds are in, this tracks the real pace.`);
   const per = (stamps[stamps.length-1] - stamps[0]) / (stamps.length - 1);
   const last = stamps[stamps.length-1];
   const at = n => new Date(last + per * Math.max(0, n - d));
@@ -680,7 +681,7 @@ async function drawPoster(){
   font(0, 190 * k, 'D'); x.letterSpacing = '-1px';
   text('PRIME', 56, 282, 'left', C.ink);
   x.save(); x.shadowColor = 'rgba(212,255,58,.55)'; x.shadowBlur = 40; text('TIME', 56 + x.measureText('PRIME').width + 26 * k, 282, 'left', C.volt); x.restore(); x.letterSpacing = '0px';
-  spaced(19, 800, 3); text('THURSDAY 17 DECEMBER 2026  ·  8–10 PM  ·  ANDALAS SPORTS COMPLEX', 60, 334, 'left', C.ink2); x.letterSpacing = '0px';
+  spaced(19, 800, 3); text('CHRISTMAS EVE  ·  THU 24 DEC 2026  ·  8–10 PM  ·  ANDALAS SPORTS COMPLEX', 60, 334, 'left', C.ink2); x.letterSpacing = '0px';
   x.fillStyle = C.volt; x.fillRect(60, 362, 70, 4);
 
   // champion
@@ -753,7 +754,7 @@ async function drawPoster(){
   chips.forEach((c, n) => { x.save(); rr(cx, Y - 30, widths[n], 44, 22); x.fillStyle = 'rgba(255,255,255,.06)'; x.fill(); x.strokeStyle = n ? 'rgba(255,255,255,.12)' : 'rgba(212,255,58,.5)'; x.stroke(); x.restore();
     text(c, cx + widths[n] / 2, Y - 2, 'center', n ? C.ink : C.volt); cx += widths[n] + 14; });
   font(500, 15); text(fit(`${st.idx.length} games${st.skipped.length ? ` (R${st.skipped.map(i => i + 1).join(', R')} not played)` : ''} · ${playedNote(st)} · ranked by wins, then points difference`, 980), W / 2, Y + 42, 'center', C.faint);
-  font(0, 30, 'D'); x.letterSpacing = '2px'; text('SEE YOU AT THE NEXT SESSION', W / 2, Y + 96, 'center', C.volt); x.letterSpacing = '0px';
+  font(0, 30, 'D'); x.letterSpacing = '2px'; text('MERRY CHRISTMAS · SEE YOU NEXT SESSION', W / 2, Y + 96, 'center', C.volt); x.letterSpacing = '0px';
   return cv;
 }
 async function openPoster(){
