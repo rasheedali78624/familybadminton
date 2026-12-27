@@ -1,87 +1,121 @@
-# Family Badminton: session page brief
+# Family Badminton handoff
 
-Paste everything below into a new chat, then fill in **This session** at the end.
+Everything a new chat needs to build the next session page. Paste it all, then add your theme and ideas in section 2.
 
----
+## 1. The project
 
-## The project
+- Five family players, doubles, first to 21 (deuce allowed, 30 maximum): **Mama (he), Kishan, Jishnu, Rasheed, Geeta**.
+- Each session gets its own themed, phone-first live scoreboard. Everyone opens one link, types scores, and all phones update.
+- Live page: https://rasheedali78624.github.io/familybadminton/family/
+- Repo: `rasheedali78624/familybadminton`, a static site on GitHub Pages with no build step. `family/index.html` is always the newest session; `family-scoreboard.html` redirects to it.
+- No Pemberani branding on family pages. The rest of the repo is a separate tournament site: leave it alone.
 
-- A family badminton group with five regular players: **Mama, Kishan, Jishnu, Rasheed, Geeta**. Doubles, first to 21 (deuce allowed, up to 30).
-- Every session gets its own themed, phone-first live scoreboard page. Everyone opens the same link, types scores in, and sees them update instantly.
-- No Pemberani branding on the family pages.
-- Repo: `github.com/rasheedali78624/familybadminton` (static site on GitHub Pages).
-- Live page: https://rasheedali78624.github.io/familybadminton/family/ (`family/index.html` is always the latest session; `family-scoreboard.html` redirects there so old links keep working).
+## 2. Next session: Session 7, the last one of 2026
 
-## Session history
+- **Date:** Tuesday 29 December 2026, 8:00 to 10:00 PM (Malaysia time)
+- **Venue:** Andalas Sports Complex (assumed, please confirm)
+- **Players:** the usual five
+- **Mama plays only 5 or 6 games** because he gets tired. The others play as usual.
+- **Theme:** new, and the final one of 2026. Name and idea: ______
+- **Anything else you want:** ______
 
-| # | Name | Date, time, venue | Score keys | Page now | Result |
-|---|---|---|---|---|---|
-| 1 | Night #1 | 8 Oct 2026 | `r0`–`r9` | `family-night-1.html` | — |
-| 2 | Diwali Edition | 19 Nov 2026 | `n2b0`–`n2b14` | `family-night-2.html` | — |
-| 3 | Sunset Smash | Sat 21 Nov, 5–7 PM, Andalas Sports Complex | `n3b…` | `family-session-3.html` | — |
-| 4 | Monsoon Rally (rain theme) | Thu 10 Dec, 8–10 PM, Andalas | `n4b…` | `family-session-4.html` | Kishan 6–3 (bonus round 12 included) |
-| 5 | Pocket Arena (3D toy stadium) | Sat 12 Dec, 4–6 PM, Arena 89 | `n5b…` | `family-session-5.html` | Rasheed 7–2, +42 (round 10 skipped, bonus 11 played) |
-| 6 | Prime Time (midnight and champagne broadcast design, falling-shuttle Christmas star) | Thu 24 Dec (Christmas Eve), 8–10 PM, Andalas; first planned for 17 Dec, not played | `n6b…` | `family/` (live) | — |
+### Schedule (worked out and checked, use as it is)
 
-## The drill for every new session
+Mama plays the odd rounds, so he always rests between games. Rounds 1 to 10 are the main event and give him 5 games. Round 11 is his optional sixth. Rounds 11 and 12 are the bonus.
 
-1. **Archive** the current `family/index.html` as `family-session-N.html` (read-only): add "(archive)" to the title, change `og:url`, make score inputs `readonly`, stop saving (`onScoreChange` returns), status text "Archive: final results from <date>", hide the pace tracker, poster button "Generate the results poster", footer "This is the archive of Session #N (final results). Go to the latest session →", and fix relative paths (the archive lives at the repo root, not in `family/`). From Session 6 the page has an `ARCHIVE` constant that does the read-only part: set it to the date and fix the paths.
-2. **Build the new page** in `family/index.html`: new theme and name, date/time/venue, score keys `n<N>b0`–`n<N>b14`, phone storage key `fn<N>b-scores`, start/end times, minutes per round (about 10), the new schedule, set names, and past-session links in the footer.
-3. **Link preview**: a 1200×630 image `family/<theme>.jpg`, and the `og:` tags in both `family/index.html` and `family-scoreboard.html` (bump `?v=` so chat apps refresh it).
-4. **README**: add a section for the session.
-5. **Test** (checklist below).
-6. **Ship**: commit on the working branch, push, open a pull request and merge it, then confirm the GitHub Pages deploy finished.
-7. **Report back** with phone screenshots and a sample poster.
+| Round | Team A | Team B | Rests / umpire |
+|---|---|---|---|
+| 1 | Geeta & Mama | Jishnu & Kishan | Rasheed |
+| 2 | Kishan & Rasheed | Geeta & Jishnu | Mama |
+| 3 | Kishan & Mama | Jishnu & Rasheed | Geeta |
+| 4 | Geeta & Rasheed | Jishnu & Kishan | Mama |
+| 5 | Rasheed & Mama | Geeta & Jishnu | Kishan |
+| 6 | Jishnu & Rasheed | Geeta & Kishan | Mama |
+| 7 | Kishan & Mama | Geeta & Rasheed | Jishnu |
+| 8 | Kishan & Rasheed | Geeta & Jishnu | Mama |
+| 9 | Jishnu & Mama | Geeta & Kishan | Rasheed |
+| 10 | Geeta & Rasheed | Jishnu & Kishan | Mama |
+| 11 (bonus, Mama's optional 6th) | Jishnu & Mama | Kishan & Rasheed | Geeta |
+| 12 (bonus) | Jishnu & Rasheed | Geeta & Kishan | Mama |
 
-## Schedule rules (5 players)
+- Games after round 10: Mama 5, Rasheed 8, Geeta 9, Kishan 9, Jishnu 9. After 12: Mama 6, Rasheed 10, Geeta 10, Kishan 11, Jishnu 11.
+- Nobody else gets a rest in the even rounds, because all four are needed on court. Rasheed and Geeta get the extra rest because they played the most games this year.
+- Over 12 rounds the other four partner each other exactly 3 times each, and Mama faces each of them exactly 3 times. No partnership happens twice in a row. Rounds 1, 2 and 3 are match-ups not reached on 24 December.
+- If Mama stops at 5, skip round 11 and play round 12.
 
-- 15 rounds = every possible 2-vs-2 match-up exactly once, in 3 sets of 5 rounds. Each round 4 play and 1 rests; the resting player is the umpire.
-- **Main event = rounds 1–10**: everyone plays 8 and rests 2 (once per set, never twice in a row); every two players partner exactly twice and face each other exactly 4 times; no partnership in two rounds back to back.
-- **Bonus set = rounds 11–15**: after all 15, everyone has played 12, rested 3 and partnered each other 3 times.
-- For a new session, reorder/relabel so match-ups not reached last time come first, and check every rule above with a script before using it.
+### Decision needed: how to rank this session
 
-## Standings rules (fixed after real mistakes, don't change)
+The normal rule is most wins. With 5 or 6 games against 8 to 11, Mama could win every game and still not come first. **Recommended for this session only: rank by win rate (wins divided by games), then points difference per game, for anyone with at least 5 games.** Show W, L, games played and win rate so it is clear. If you prefer the usual rule, say so.
 
-- Every game with a final score counts once at least 5 games are in: main or bonus, played out of order, or after a skipped round. Sometimes only 1–2 bonus games are played; they still count.
-- A score counts only when both boxes are filled and the scores differ. Half-typed or level scores are ignored.
-- Rank by wins, then points difference, then points scored; players level on all three share the rank.
-- Show a P (played) column, a heading that says who played how many (e.g. "11 games: Kishan, Rasheed, Jishnu & Geeta played 9 · Mama played 8"), and name any skipped main rounds.
-- The win–loss under each player, the table, the heading, the poster and the poster note must all agree.
-- Verify against an independent calculation (e.g. Python) on many score sheets: main only, partial bonus (1 or 2 games, any rounds), all 15, skipped rounds, ties.
+## 3. Sessions so far
 
-## Features every page keeps
+| # | Name and theme | When and where | Games | Champion | Score keys | Page |
+|---|---|---|---|---|---|---|
+| 1 | Night #1 | Thu 8 Oct, 8 PM | 10 | Rasheed 6–2 | `r0`–`r9` | `family-night-1.html` |
+| 2 | Diwali Edition | Thu 19 Nov, 8–10 PM, Andalas | 12 | Mama 5–3 (first ten rounds) | `n2b…` | `family-night-2.html` |
+| 3 | Sunset Smash | Sat 21 Nov, 5–7 PM, Andalas | 12 | Kishan 8–2 | `n3b…` | `family-session-3.html` |
+| 4 | Monsoon Rally, rainy night | Thu 10 Dec, 8–10 PM, Andalas | 11 | Kishan 6–3 | `n4b…` | `family-session-4.html` |
+| 5 | Pocket Arena, 3D toy stadium | Sat 12 Dec, 4–6 PM, Arena 89 | 10 | Rasheed 7–2 | `n5b…` | `family-session-5.html` |
+| 6 | Prime Time, Christmas Eve, navy and gold, falling-shuttle star | Thu 24 Dec, 8–10 PM, Andalas | 11 | Rasheed 7–2 | `n6b…` | `family/` until archived |
 
-- **Live sync**: Firebase Realtime Database, project config already in `family/index.html`; node `familyNight/scores/<key>` holding `{a, b, t}` (scores as strings 0–30, `t` = finish time). Save to the phone first (localStorage with a "pending" flag), then send; show a status line ("Live", "Offline: saved on this phone", "Not syncing (code)"); resend pending scores when back online. The database rules block is in the README (keys starting with `n` are writable).
-- **Live view**: who's on court now (with the umpire and up next), player cards with win–loss, a 🔥 hot-streak badge for 3+ wins in a row, "umpire" tag on the resting player.
-- **Quick score**: tap the winner, tap the other score, save. Someone typing must never lose digits or have the round change under them because another phone saved.
-- **Round cards** grouped by set, big tap-friendly score boxes, winner highlighted, a checkpoint note after round 10.
-- **Pace tracker**: planned time per round until 2 rounds are scored, then real pace; says whether the main event and bonus set fit before the end time.
-- **Standings table** (with last-5 form) following the rules above.
-- **Results poster** drawn on a canvas on the phone (share or save): champion, 2nd and 3rd, highlights (match of the night, biggest win, best partnership, unluckiest record or top scorer), full table, footer stats.
-- **Fun extras**: a tap-to-reveal "twist" card for the round on court (optional fun rules that don't change scoring), a cheer pop-up ("Thriller!", "Demolition!") with confetti when a round is scored.
-- **Testing hooks**: `?demo=N` fills N rounds with fake scores and saves nothing; `window.__drawPoster` returns the poster canvas.
+Mama keeps the Diwali title: it was decided over ten rounds on the night and only points difference separated three players.
 
-## Design preferences
+**2026 so far: 6 sessions, 66 games, 2,437 points**
 
-- Phone first: test at iPhone 14 Pro Max size. Readable at night under court lights, big tap targets.
-- A different, attractive theme each session, built around one strong idea rather than a set of effects. It should feel like a proper televised badminton event with family warmth. Avoid the usual AI look: generic gradients, glowing borders, pills, rounded cards everywhere, lots of emoji, tiny text.
-- Each player keeps their own kit: Mama hoops, Kishan sash, Jishnu stripes, Rasheed chevron, Geeta halves.
-- The scoreboard is a tool first: score entry, readability and reliability beat decoration.
-- If 3D is ever used (Three.js + GSAP), keep a lite still-image fallback for slow phones and low battery, cap the frame rate and pause when off-screen.
-- Keep everything in the repo (fonts, Firebase SDK, art), not on a CDN.
+| Player | Played | Won–lost | Win rate | +/− | Points | Titles |
+|---|---|---|---|---|---|---|
+| Rasheed | 54 | 37–17 | 69% | +159 | 1,078 | 3 |
+| Kishan | 53 | 32–21 | 60% | +61 | 1,001 | 2 |
+| Geeta | 54 | 23–31 | 43% | −67 | 962 | 0 |
+| Mama | 50 | 20–30 | 40% | −60 | 893 | 1 |
+| Jishnu | 53 | 20–33 | 38% | −93 | 940 | 0 |
 
-## Testing checklist
+The year posters were made with these totals, so they need updating after Session 7.
 
-- Phone-size screenshots of the header, live view, round cards, table and poster; no page errors in the console.
-- Demo mode, plus real scores loaded through localStorage with the Firebase script blocked.
-- The standings verification above.
-- Two phones syncing against the Firebase emulator with the README rules: normal save, no signal then recovery, a refused write.
-- The newest archive page still loads with its final results and makes a poster.
+## 4. Steps for a new session
 
-## This session (fill in)
+1. **Archive** the current page: copy `family/index.html` to `family-session-6.html`, set `ARCHIVE = 'Thu 24 Dec'` near the top of the script (makes it read-only), put `family/` in front of the `fonts/`, `art/` and `vendor/` paths, drop `../` from the past-session links, and change the title and `og:url`.
+2. **Build** the new `family/index.html`: theme, name, date, venue, the schedule above, keys `n7b0` onwards, phone storage key `fn7b-scores`, start and end times, and a link to the Session 6 archive in the footer.
+3. **Change everything that assumes 15 equal rounds**: set sizes (10 main + 2 bonus), the checkpoint text, "everyone plays 8", the pace tracker, demo mode, poster and ranking.
+4. **Link preview**: a 1200 × 630 image, with the `og:` tags in `family/index.html` and `family-scoreboard.html`. Raise the `?v=` number so chat apps refresh it.
+5. **Test** (section 8), update `README.md` and this file, open a pull request, merge, and confirm the site has updated.
+6. **After the session**: check the scores, make the results poster, and update the year totals.
 
-- Session number and name/theme idea:
-- Date, start and end time:
-- Venue:
-- Players (default: the usual five) and any changes (someone away, a guest, a new player):
-- Anything special (e.g. carry over unplayed match-ups, a holiday theme):
+## 5. Scoring rules that must not change
+
+- Every finished game counts once 5 games are in: main or bonus, out of order, or after a skipped round. Often only one bonus game is played.
+- A game counts only when both scores are in and they differ.
+- Usual ranking: wins, then points difference, then points scored. (Session 7 may use win rate, see section 2.)
+- Always show games played, and say who played how many when it is uneven. Name any skipped rounds.
+- The table, player records, heading and poster must always agree.
+
+## 6. What every page has
+
+- Who is on court, the umpire and who is next, with two large score boxes.
+- **Quick score**: tap the winner, tap the other score, save. Plus "Fix this score" for the latest result.
+- Player line-up with records, a flame for 3 or more wins in a row, and an umpire label.
+- All rounds with editable scores, a checkpoint after round 10, a pace tracker, a live clock and a LIVE sign.
+- Table with last-5 form, and a results poster drawn on the phone to share or save.
+- Optional twist cards, plus a cheer and confetti after each game.
+
+**How it saves:** Firebase Realtime Database, node `familyNight/scores/<key>`, each game stored as `{a, b, t}` (scores as text, `t` = finish time). It saves on the phone first and sends later if there is no signal. Someone typing must never lose digits or be moved to another round because another phone saved. The database rules are in `README.md` and already allow any key starting with `n`.
+
+**Files:** one HTML file with its CSS and script inside, plus `family/fonts/`, `family/art/` and `family/vendor/` (Firebase SDK). No CDN. `?demo=N` fills N rounds without saving; `window.__drawPoster` returns the poster.
+
+## 7. Design taste
+
+- A new theme every time, built on one strong idea. Don't reuse earlier looks: Diwali, sunset, rain, 3D toy stadium, navy and gold with the falling shuttle, or red, black and white (the year posters).
+- It should feel like a real sports event with family warmth. Premium, bold, easy to read at night.
+- Avoid the usual AI look: generic gradients, glowing borders, pills, rounded cards everywhere, lots of emoji, tiny text.
+- Player shirts can carry over: Mama hoops, Kishan sash, Jishnu stripes, Rasheed chevron, Geeta halves.
+- Phone first. Scoring must be easy with one hand. Function beats decoration. Respect reduced motion.
+- Posters: tall phone size (2160 × 3840), high quality, with stats and graphs. Messages for the family chat: short, warm, no stats.
+
+## 8. Tests before going live
+
+- Schedule checked by a script, separately from the code that made it.
+- Table compared with an independent calculation on many score sheets: main only, one or both bonus games, skipped rounds, Mama on 5 and on 6 games, ties.
+- Two phones syncing on the Firebase emulator with the README rules: normal save, no signal then recovery, a refused save. Never test by writing to the real scores.
+- Before, live, late and after states; large and small phones, tablet and desktop; no errors and no sideways scrolling.
+- Poster checked for long names, joint winners and names with a tail like the J in Jishnu.
+- The Session 6 archive still opens with its final results and poster.

@@ -225,6 +225,7 @@ When a session is over, copy `family/index.html` to `family-night-N.html` (make 
   - **No CDN:** fonts in `family/fonts/`, the Firebase SDK in `family/vendor/firebase-rtdb.min.js` (10.12.2, app + realtime
     database only), art in `family/art/`. The page only talks to the database.
   - `?demo=0` shows the empty page, `?demo=N` fills N rounds. Printing the page (or saving it as a PDF) gives a light version.
+  - **Final result (24 Dec):** Rasheed champion 7–2, +22; 11 games (all ten main rounds and bonus round 11).
   - Half an hour after 10 PM, if at least 5 games are in, the match centre settles on the winner; rounds can still be corrected below.
   - **To archive it:** copy `family/index.html` to `family-session-6.html`, set `ARCHIVE = 'Thu 24 Dec'` near the top of the
     script, put `family/` in front of the `fonts/`, `art/` and `vendor/` paths, drop `../` from the past-session links, and
