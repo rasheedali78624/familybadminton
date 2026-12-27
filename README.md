@@ -15,8 +15,8 @@ Both Edition 3.0 pages have an **EN / BM** switch at the top. The choice is reme
 | `score.html` | Umpires and committee: tap-to-score console (sign-in required) |
 | `draw/` | The live group draw: audience screen (`draw/`) and organiser panel (`draw/control.html`). See `draw/README.md` |
 | `edition2/` | Edition 2.0 site and e-certificates, kept as an archive (`cert.html` in the root redirects there) |
-| `family/` | Family Badminton: the latest session (currently #6 "Prime Time", Christmas Eve, Thu 24 Dec 2026). `family-scoreboard.html` redirects here |
-| `family-session-3.html` … `family-session-5.html` | Family sessions #3 Sunset Smash, #4 Monsoon Rally and #5 Pocket Arena, read-only archives |
+| `family/` | Family Badminton: the latest session (currently #7 "The Final Rally", Closing Night, Tue 29 Dec 2026). `family-scoreboard.html` redirects here |
+| `family-session-3.html` … `family-session-6.html` | Family sessions #3 Sunset Smash, #4 Monsoon Rally, #5 Pocket Arena and #6 Prime Time, read-only archives |
 | `family-night-2.html` | Family Night #2 (Diwali Edition, 19 Nov 2026), read-only archive |
 | `family-night-1.html` | Family Night #1 (8 Oct 2026), read-only archive |
 
@@ -230,6 +230,23 @@ When a session is over, copy `family/index.html` to `family-night-N.html` (make 
   - **To archive it:** copy `family/index.html` to `family-session-6.html`, set `ARCHIVE = 'Thu 24 Dec'` near the top of the
     script, put `family/` in front of the `fonts/`, `art/` and `vendor/` paths, drop `../` from the past-session links, and
     update the title and `og:url`.
+
+  Archived read-only at `family-session-6.html`.
+
+- **Session #7 · The Final Rally (Tue 29 Dec 2026, 8–10 PM, Andalas Sports Complex):** Closing Night, the last session of
+  2026. An indoor championship hall: the match is played on a real court drawn in CSS 3D, and the score boxes are split flaps
+  in a titanium frame. No 3D library and no CDN: CSS 3D, SVG and one small canvas that stops when nothing is moving.
+  - **12 rounds, not 15:** 10 main and 2 bonus. Mama plays the odd rounds only (5 games), and round 11 is his optional sixth.
+  - **Skipping a round:** "Skip to round 12" stores blank scores with a time, `{a:'', b:'', t}`, which the rules already
+    allow. It syncs to everyone, is named in the table and on the poster, and can be undone in the rounds list.
+  - **Ranking for this session only:** win rate, then points difference per game, for players with at least 5 games. Compared
+    exactly, not on rounded numbers; players level on both share the place. Places appear once four players have 5 games
+    (after round 6), so nobody is first just for being first to 5.
+  - After a result the board holds it for two seconds before the next pair walks on; touching the board skips the wait.
+  - Sound can be switched off at the top; reduced-motion phones get no flips, lean, shuttle or confetti.
+  - Poster button also offers short messages for the family chat. Preview with `?demo=N`, or `?demo=12&skip=11`.
+  - Scores under `familyNight/scores/n7b0` … `n7b11`, phone copy `fn7b-scores`. Archive it like Session 6, with
+    `ARCHIVE = 'Tue 29 Dec'`; only `fonts/` and `vendor/` need the `family/` prefix.
 
 `SESSION-PROMPT.md` is a copy-paste brief of the whole project (players, history, the per-session steps, schedule
 and standings rules, features, testing) for starting a new chat.
