@@ -234,8 +234,8 @@ When a session is over, copy `family/index.html` to `family-night-N.html` (make 
   Archived read-only at `family-session-6.html`.
 
 - **Session #7 · The Final Rally (Tue 29 Dec 2026, 8–10 PM, Andalas Sports Complex):** Closing Night, the last session of
-  2026. An indoor championship hall: the match is played on a real court drawn in CSS 3D, and the score boxes are split flaps
-  in a titanium frame. No 3D library and no CDN: CSS 3D, SVG and one small canvas that stops when nothing is moving.
+  2026, as a bright year-end party: bunting, paper confetti and blocks of sunshine yellow, hot pink, turquoise and grape. The
+  match is played on a real court drawn in CSS 3D with sticker shirts that bounce, and the score boxes are split flaps. No 3D library and no CDN: CSS 3D, SVG and one small canvas that stops when nothing is moving.
   - **12 rounds, not 15:** 10 main and 2 bonus. Mama plays the odd rounds only (5 games), and round 11 is his optional sixth.
   - **Skipping a round:** "Skip to round 12" stores blank scores with a time, `{a:'', b:'', t}`, which the rules already
     allow. It syncs to everyone, is named in the table and on the poster, and can be undone in the rounds list.
