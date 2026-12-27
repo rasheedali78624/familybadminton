@@ -236,12 +236,16 @@ When a session is over, copy `family/index.html` to `family-night-N.html` (make 
 - **Session #7 · The Final Rally (Tue 29 Dec 2026, 8–10 PM, Andalas Sports Complex):** Closing Night, the last session of
   2026, as a bright year-end party: bunting, paper confetti and blocks of sunshine yellow, hot pink, turquoise and grape. The
   match is played on a real court drawn in CSS 3D with sticker shirts that bounce, and the score boxes are split flaps. No 3D library and no CDN: CSS 3D, SVG and one small canvas that stops when nothing is moving.
+  - **Six players:** the usual five plus **Karthik, a guest** (`GUESTS` in the page adds the tag). Karthik is ranked on the
+    night like everyone else, but is not part of the 2026 totals. Two people sit out each round: `sit` lists the umpire
+    first, then whoever is resting.
   - **12 rounds, not 15:** 10 main and 2 bonus. Mama plays the odd rounds only (5 games), and round 11 is his optional sixth.
+    The others play 7 main games each. After all 12: Kishan and Geeta 9, Rasheed, Jishnu and Karthik 8, Mama 6.
   - **Skipping a round:** "Skip to round 12" stores blank scores with a time, `{a:'', b:'', t}`, which the rules already
     allow. It syncs to everyone, is named in the table and on the poster, and can be undone in the rounds list.
   - **Ranking for this session only:** win rate, then points difference per game, for players with at least 5 games. Compared
     exactly, not on rounded numbers; players level on both share the place. Places appear once four players have 5 games
-    (after round 6), so nobody is first just for being first to 5.
+    (usually after round 7), so nobody is first just for being first to 5.
   - After a result the board holds it for two seconds before the next pair walks on; touching the board skips the wait.
   - Sound can be switched off at the top; reduced-motion phones get no flips, lean, shuttle or confetti.
   - Poster button also offers short messages for the family chat. Preview with `?demo=N`, or `?demo=12&skip=11`.

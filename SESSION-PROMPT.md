@@ -4,7 +4,7 @@ Everything a new chat needs to build the next session page. Paste it all, then f
 
 ## 1. The project
 
-- Five family players, doubles, first to 21 (deuce allowed, 30 maximum): **Mama (he), Kishan, Jishnu, Rasheed, Geeta**.
+- Five family players, doubles, first to 21 (deuce allowed, 30 maximum): **Mama (he), Kishan, Jishnu, Rasheed, Geeta**. Session 7 adds **Karthik as a guest**: ranked on the night, not in the year totals.
 - Each session gets its own themed, phone-first live scoreboard. Everyone opens one link, types scores, and all phones update.
 - Live page: https://rasheedali78624.github.io/familybadminton/family/
 - Repo: `rasheedali78624/familybadminton`, a static site on GitHub Pages with no build step. `family/index.html` is always the newest session; `family-scoreboard.html` redirects to it.
@@ -30,7 +30,7 @@ always equals the number of rests the other four take, so 5 or 6 games means one
 | 4 | Monsoon Rally, rainy night | Thu 10 Dec, 8–10 PM, Andalas | 11 | Kishan 6–3 | `n4b…` | `family-session-4.html` |
 | 5 | Pocket Arena, 3D toy stadium | Sat 12 Dec, 4–6 PM, Arena 89 | 10 | Rasheed 7–2 | `n5b…` | `family-session-5.html` |
 | 6 | Prime Time, Christmas Eve, navy and gold, falling-shuttle star | Thu 24 Dec, 8–10 PM, Andalas | 11 | Rasheed 7–2 | `n6b…` | `family-session-6.html` |
-| 7 | The Final Rally, Closing Night, bright year-end party with bunting, a turquoise 3D court and split flaps | Tue 29 Dec, 8–10 PM, Andalas | to play | – | `n7b0`–`n7b11` | `family/` |
+| 7 | The Final Rally, Closing Night, bright year-end party with bunting, a turquoise 3D court and split flaps; six players with guest Karthik | Tue 29 Dec, 8–10 PM, Andalas | to play | – | `n7b0`–`n7b11` | `family/` |
 
 Mama keeps the Diwali title: it was decided over ten rounds on the night and only points difference separated three players.
 
