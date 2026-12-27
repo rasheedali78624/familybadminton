@@ -8,7 +8,7 @@
 <meta name="description" content="Live scores for Family Badminton's Closing Night, the 2026 finale. Tuesday 29 December 2026, 8–10 PM, Andalas Sports Complex.">
 <meta property="og:title" content="The Final Rally · Family Badminton, Closing Night 2026">
 <meta property="og:description" content="Tue 29 Dec, 8–10 PM, Andalas Sports Complex. The last session of 2026, with live scores.">
-<meta property="og:image" content="https://rasheedali78624.github.io/familybadminton/family/final-rally.jpg?v=2">
+<meta property="og:image" content="https://rasheedali78624.github.io/familybadminton/family/final-rally.jpg?v=3">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta property="og:url" content="https://rasheedali78624.github.io/familybadminton/family/">
 <meta property="og:type" content="website">
@@ -75,6 +75,9 @@
   .chair{ position:absolute; left:50%; bottom:0; width:40px; height:30px; margin-left:-20px; opacity:0; transition:opacity .35s; }
   .tok.ump .chair{ opacity:1; } .tok.ump .up{ padding-bottom:22px; } .tok .role{ display:none; } .tok.ump .role{ display:block; color:var(--hot); font-weight:700; font-size:15px; line-height:1.05; }
   .tok.ump .nm{ order:-1; text-shadow:none; margin:0 0 1px; font-size:clamp(18px, 4.8vw, 25px); } .tok.ump .role{ order:-2; } .tok.ump .bod{ width:clamp(34px, 9vw, 50px); } .tok.ump .fire{ display:none; }
+  .seat{ position:absolute; left:50%; bottom:0; width:54px; height:13px; margin-left:-27px; opacity:0; transition:opacity .35s; }
+  .tok.bench .seat{ opacity:1; } .tok.bench .up{ padding-bottom:11px; } .tok.bench .role{ display:block; order:-2; color:#5B1FCB; font-weight:750; font-size:15px; line-height:1.05; text-shadow:0 1px 0 #fff, 0 -1px 0 #fff, 1px 0 0 #fff, -1px 0 0 #fff; } .tok.bench .nm{ font-size:clamp(18px, 4.8vw, 25px); } .tok.bench .bod{ width:clamp(34px, 9vw, 50px); } .tok.bench .fire{ display:none; } .tok.bench.go .bod{ animation:none; }
+  .guest{ background:var(--ink); color:#fff; font-weight:750; font-stretch:88%; font-size:12.5px; line-height:1; padding:3px 5px 2px; border-radius:4px; white-space:nowrap; } .tok .guest{ position:absolute; left:50%; bottom:1px; transform:translateX(-50%) translateZ(3px) rotate(-5deg); font-size:11.5px; } .tok.ump .guest, .tok.bench .guest{ display:none; }
   .fire{ position:absolute; z-index:2; display:flex; align-items:center; gap:2px; background:var(--ink); color:var(--sun); font-weight:800; font-size:16px; line-height:1; padding:3px 5px 3px 3px; border-radius:3px; } .fire svg{ width:13px; height:15px; animation:lick .7s ease-in-out 16 alternate; transform-origin:50% 100%; } .bod .fire{ right:auto; left:-17px; top:-8px; transform:translateZ(3px); }
   @keyframes lick{ from{ transform:scaleY(.86) skewX(4deg); } to{ transform:scaleY(1.1) skewX(-5deg) translateY(-1px); } }
 
@@ -115,12 +118,12 @@
   /* ── line-up: five lockers ── */
   .blk{ padding-block:42px 46px; background:var(--bg); }
   #players{ --bg:var(--pink); --fg:#fff; --mute:#fff; color:#fff; } #table{ --bg:var(--aqua); --mute:#36195F; --line:rgba(43,15,84,.2); }
-  .lockers{ display:grid; grid-template-columns:repeat(5, 1fr); gap:6px; margin-top:22px; }
-  .lk{ position:relative; --band:calc(min(13.6vw, 92px) + clamp(22px, 6.1vw, 36px) + 34px); --fg:var(--ink); --mute:#5E4688; color:var(--ink); background:linear-gradient(180deg, var(--own) 0 var(--band), #fff var(--band)); border-radius:12px; padding:8px 2px 12px; text-align:center; min-width:0; }
-  .lk[data-p=Mama]{ --own:#FFC58A; } .lk[data-p=Kishan]{ --own:#CDF08A; } .lk[data-p=Jishnu]{ --own:#A9DDFF; } .lk[data-p=Rasheed]{ --own:#FFB3BE; } .lk[data-p=Geeta]{ --own:#DBC0FF; }
-  .lk .rail{ height:3px; border-radius:2px; background:var(--ink); margin:17px 5px 0; } .lk .role{ position:absolute; top:5px; left:0; right:0; font-size:14px; line-height:1.15; font-weight:750; color:var(--ink); font-stretch:82%; } .lk .hang{ position:relative; width:min(13.6vw, 92px); margin:-3px auto 0; } .lk .hang .kit{ width:100%; height:auto; aspect-ratio:1; } .lk .fire{ right:-6px; top:4px; }
-  .lk .nm{ font-stretch:56%; font-weight:850; font-size:clamp(22px, 6.1vw, 36px); line-height:1; margin-top:6px; } .lk .wr{ font-stretch:60%; font-weight:800; font-size:clamp(31px, 8.7vw, 52px); line-height:1; margin-top:7px; } .lk .wr small{ font-size:.55em; font-weight:700; } .lk .rec{ font-size:15px; line-height:1.25; font-stretch:80%; color:var(--mute); } .lk .rec b{ color:var(--fg); font-size:18px; }
-  .pips{ display:flex; flex-wrap:wrap; justify-content:center; gap:3px; margin:9px auto 0; width:51px; min-height:25px; align-content:flex-start; } .pips i{ width:6px; height:11px; background:none; box-shadow:inset 0 0 0 1px #BBA9D3; } .pips i.w{ background:var(--pink); box-shadow:none; } .pips i.l{ background:#C9BBDC; box-shadow:none; }
+  .lockers{ --hw:min(18.5vw, 92px); --nz:clamp(27px, 7.8vw, 36px); display:grid; grid-template-columns:repeat(3, 1fr); gap:16px 9px; margin-top:22px; }
+  .lk{ position:relative; --band:calc(var(--hw) + var(--nz) + 34px); --fg:var(--ink); --mute:#5E4688; color:var(--ink); background:linear-gradient(180deg, var(--own) 0 var(--band), #fff var(--band)); border-radius:12px; padding:8px 2px 12px; text-align:center; min-width:0; }
+  .lk[data-p=Mama]{ --own:#FFC58A; } .lk[data-p=Kishan]{ --own:#CDF08A; } .lk[data-p=Jishnu]{ --own:#A9DDFF; } .lk[data-p=Rasheed]{ --own:#FFB3BE; } .lk[data-p=Geeta]{ --own:#DBC0FF; } .lk[data-p=Karthik]{ --own:#FFF29A; }
+  .lk .rail{ height:3px; border-radius:2px; background:var(--ink); margin:17px 5px 0; } .lk .role{ position:absolute; top:5px; left:0; right:0; font-size:14px; line-height:1.15; font-weight:750; color:var(--ink); font-stretch:82%; } .lk .guest{ position:absolute; left:50%; bottom:1px; transform:translateX(-50%) rotate(-5deg); font-size:13.5px; } .lk .hang{ position:relative; width:var(--hw); margin:-3px auto 0; } .lk .hang .kit{ width:100%; height:auto; aspect-ratio:1; } .lk .fire{ right:-6px; top:4px; }
+  .lk .nm{ font-stretch:56%; font-weight:850; font-size:var(--nz); line-height:1; margin-top:6px; } .lk .wr{ font-stretch:60%; font-weight:800; font-size:clamp(31px, 8.7vw, 52px); line-height:1; margin-top:7px; } .lk .wr small{ font-size:.55em; font-weight:700; } .lk .rec{ font-size:15px; line-height:1.25; font-stretch:80%; color:var(--mute); } .lk .rec b{ color:var(--fg); font-size:18px; }
+  .pips{ display:flex; flex-wrap:wrap; justify-content:center; gap:3px; margin:9px auto 0; min-height:11px; align-content:flex-start; } .pips i{ width:6px; height:11px; background:none; box-shadow:inset 0 0 0 1px #BBA9D3; } .pips i.w{ background:var(--pink); box-shadow:none; } .pips i.l{ background:#C9BBDC; box-shadow:none; }
   .lk.lead{ background:var(--sun); box-shadow:0 0 0 4px #fff, 0 9px 0 4px #A80C43; } .lk.lead .rec{ color:var(--ink); } .lk.lead .pips i{ box-shadow:inset 0 0 0 1px #A8821A; } .lk.lead .pips i.w, .lk.lead .pips i.l{ box-shadow:none; } .lk.lead .pips i.l{ background:#C99A00; } .lk.lead .hang{ animation:bob .8s ease-in-out 16 alternate; }
 
   /* ── rounds ── */
@@ -144,7 +147,7 @@
   table{ width:100%; border-collapse:collapse; margin-top:16px; } th{ font-weight:550; font-size:15px; font-stretch:82%; color:var(--mute); padding:0 0 7px 6px; border-bottom:4px solid var(--ink); text-align:right; } th:nth-child(1), th:nth-child(2){ text-align:left; padding-left:0; }
   td{ height:66px; padding:0 0 0 6px; border-bottom:1px solid var(--line); text-align:right; font-stretch:62%; font-weight:700; font-size:25px; line-height:1; vertical-align:middle; } td.rk{ width:25px; padding:0; text-align:left; font-weight:850; font-size:34px; font-stretch:56%; color:var(--mute); } td.pn{ text-align:left; padding:0; } td.pn div{ display:flex; align-items:center; gap:7px; font-stretch:56%; font-weight:850; font-size:clamp(25px, 6.9vw, 34px); }
   td.wr{ font-weight:850; font-size:29px; } td.wr small{ font-size:.6em; } td.d{ min-width:42px; } td small.pg{ display:block; font:500 14px/1.15 var(--f); font-stretch:80%; color:var(--mute); margin-top:3px; white-space:nowrap; } td.fm, th.fm{ width:43px; padding-left:9px; } .form{ display:inline-flex; gap:3px; height:28px; align-items:center; } .form i{ width:5px; height:13px; } .form i.w{ background:var(--ink); translate:0 -7px; } .form i.l{ background:#fff; translate:0 7px; }
-  tr.first{ background:var(--sun); } tr.first td{ height:82px; box-shadow:inset 0 0 0 99px var(--sun), -1px 0 0 var(--sun); } tr.first td:first-child{ box-shadow:inset 0 0 0 99px var(--sun); } tr.first td.rk{ color:var(--fg); padding-left:8px; width:34px; font-size:46px; } tr.first td.pn div{ font-size:clamp(31px, 8.6vw, 46px); } tr.first td.wr{ color:var(--hot); font-size:34px; } tr.first td small.pg{ color:var(--ink); } tr.first td:last-child{ padding-right:7px; } tr.first .form i.l{ background:#C99A00; } tr.un td.rk{ font-size:26px; } tr.un td.pn div{ color:var(--mute); }
+  td.pn .guest{ display:table; margin-top:4px; font-size:12.5px; } tr.first{ background:var(--sun); } tr.first td{ height:82px; box-shadow:inset 0 0 0 99px var(--sun), -1px 0 0 var(--sun); } tr.first td:first-child{ box-shadow:inset 0 0 0 99px var(--sun); } tr.first td.rk{ color:var(--fg); padding-left:8px; width:34px; font-size:46px; } tr.first td.pn div{ font-size:clamp(31px, 8.6vw, 46px); } tr.first td.wr{ color:var(--hot); font-size:34px; } tr.first td small.pg{ color:var(--ink); } tr.first td:last-child{ padding-right:7px; } tr.first .form i.l{ background:#C99A00; } tr.un td.rk{ font-size:26px; } tr.un td.pn div{ color:var(--mute); }
   .fine{ margin-top:12px; font-size:15px; line-height:1.45; color:var(--mute); } .fine.note{ color:var(--ink); font-weight:600; }
   .locked{ margin-top:18px; border-block:1px solid var(--line); padding:18px 0; display:flex; gap:16px; align-items:center; } .five{ display:flex; gap:5px; } .five i{ width:10px; height:42px; border-radius:3px; background:rgba(43,15,84,.22); } .five i.on{ background:var(--pink); } .locked span{ display:block; color:var(--mute); }
 
@@ -166,14 +169,14 @@
 
   .sub .sm{ display:none; }
   @media (max-width:619px){ .sub .sm{ display:inline; } .sub .dt{ display:none; } }
-  @media (max-width:389px){ .rd{ grid-template-columns:35px 1fr; } .rd-no b{ font-size:36px; } .tm{ grid-template-columns:auto 1fr 64px; gap:7px; } .tm .kit{ width:20px; height:20px; } td{ font-size:22px; padding-left:4px; } td.wr{ font-size:25px; } td.pn .kit{ width:19px; height:19px; } td.pn div{ gap:5px; } td.fm, th.fm{ width:36px; padding-left:6px; } .form{ gap:2px; } td.rk{ width:21px; } tr.first td.rk{ width:28px; font-size:38px; padding-left:5px; } tr.first td.wr{ font-size:28px; } .pips{ width:46px; } .pips i{ width:5px; } .top{ font-size:14.5px; } .clk b{ font-size:19px; } }
+  @media (max-width:389px){ .rd{ grid-template-columns:35px 1fr; } .rd-no b{ font-size:36px; } .tm{ grid-template-columns:auto 1fr 64px; gap:7px; } .tm .kit{ width:20px; height:20px; } td{ font-size:22px; padding-left:4px; } td.wr{ font-size:25px; } td.pn .kit{ width:19px; height:19px; } td.pn div{ gap:5px; } td.fm, th.fm{ width:36px; padding-left:6px; } .form{ gap:2px; } td.rk{ width:21px; } tr.first td.rk{ width:28px; font-size:38px; padding-left:5px; } tr.first td.wr{ font-size:28px; } .top{ font-size:14.5px; } .clk b{ font-size:19px; } }
   @media (max-width:959px) and (max-height:680px){ .stage{ height:44.5vw; } .floor{ top:26px; } .top{ padding-top:23px; } .bunting{ height:26px; } .sub{ margin-top:7px; } .acts{ margin-top:14px; } .btn{ min-height:50px; } }
   @media (min-width:620px) and (max-width:959px){ .stage{ height:50vw; } .floor{ left:12%; width:76%; top:74px; } .tok .nm{ font-size:27px; } }
-  @media (min-width:620px){ .tm{ grid-template-columns:auto 1fr 92px; } .kits .kit{ width:30px; height:30px; } .rd{ grid-template-columns:58px 1fr; } td{ font-size:30px; } td.fm, th.fm{ width:84px; } .form i{ width:9px; } .pips{ width:auto; max-width:110px; } .pips i{ width:9px; height:15px; } .acts{ grid-template-columns:2fr 1fr; } .acts > :only-child{ grid-column:1 / -1; } }
+  @media (min-width:620px){ .tm{ grid-template-columns:auto 1fr 92px; } .kits .kit{ width:30px; height:30px; } .lockers{ grid-template-columns:repeat(6, 1fr); gap:8px; --hw:min(11.5vw, 92px); --nz:clamp(26px, 3.6vw, 36px); } .rd{ grid-template-columns:58px 1fr; } td{ font-size:30px; } td.fm, th.fm{ width:84px; } .form i{ width:9px; } .pips{ max-width:110px; min-height:33px; } .pips i{ width:9px; height:15px; } .acts{ grid-template-columns:2fr 1fr; } .acts > :only-child{ grid-column:1 / -1; } }
   @media (min-width:960px){
     :root{ --bar:56px; } body{ padding-bottom:0; } section, .rd{ scroll-margin-top:72px; } .tabs{ position:sticky; top:0; bottom:auto; display:flex; gap:32px; padding:0 max(var(--pad), calc((100vw - 1180px) / 2 + var(--pad))); border-top:0; border-bottom:3px solid var(--ink); } .tabs a.on::before{ top:auto; bottom:-3px; } .toast{ top:70px; }
     .hall{ display:grid; grid-template-columns:minmax(0, 1.32fr) minmax(0, 1fr); column-gap:44px; align-items:start; } .stage{ height:470px; margin-top:6px; } .floor{ left:4%; width:92%; top:88px; } .scraps{ width:690px; left:max(0px, calc(50% - 620px)); top:60px; } h1{ font-size:min(16.4vw, 200px); } .mc{ padding:26px 0 34px; } .duo{ display:grid; grid-template-columns:1fr 1fr; column-gap:56px; } .rd.now{ margin-inline:-16px; padding-inline:16px; } .sheet{ inset:0; margin:auto; height:max-content; border-radius:20px; }
-    .tok .nm{ font-size:30px; } .bod{ width:66px; } .tok.ump .bod{ width:52px; } .lk .hang{ width:92px; }
+    .tok .nm{ font-size:30px; } .bod{ width:66px; } .tok.ump .bod{ width:52px; }
   }
   @media (prefers-reduced-motion:reduce){ html{ scroll-behavior:auto; } *, *::before, *::after{ animation:none !important; transition:none !important; } #fx{ display:none; } }
   @media print{ :root{ --bg:#fff !important; --sun:#ddd; } body{ padding:0; } .arena, .blk, .poster, .pace, .lk.lk{ background:none; } #players, .poster{ --fg:#000; --mute:#444; color:#000; } .bunting, .scraps, .stage, .tabs, .toast, .btn, .twist, .snd, #fx, .board, .link{ display:none !important; } .rd, tr, .lk{ break-inside:avoid; } }
@@ -229,7 +232,7 @@
 
   <section id="rounds" class="blk"><div class="wrap">
     <h2>Rounds</h2>
-    <p class="intro">Tap a team to type its score. Mama plays every odd round, so he always gets a rest in between.</p>
+    <p class="intro">Tap a team to type its score. Mama plays every odd round, so he always gets a rest in between. Two people sit out each round: one umpires, one rests.</p>
     <div class="set-h"><h3>Main event</h3><span class="num" id="set-0"></span></div>
     <div class="duo" id="mainSet"></div>
     <div class="check"><div class="flipc" id="flipc"><div class="fr"><h3>Checkpoint after round 10</h3><p id="ckFront"></p></div><div class="bk"><h3>Main event complete</h3><p id="ckBack"></p></div></div></div>
@@ -313,33 +316,34 @@ const MAIN = 10;                           // rounds 1–10 are the main event; 
 const OPTIONAL = 10;                       // index of round 11, Mama's optional sixth game
 const MIN_GAMES = 5;                       // games needed for a place in the table (and for the table to open)
 
-const PLAYERS = ["Mama", "Kishan", "Jishnu", "Rasheed", "Geeta"];
+const PLAYERS = ["Mama", "Kishan", "Jishnu", "Rasheed", "Geeta", "Karthik"], GUESTS = ["Karthik"];   // a guest is ranked like everyone else, with a tag
 // each player's kit: the same shirt marks them on court, in the rounds, in the table and on the poster
 const KIT = {
   Mama:   { base:'#FF7A00', ink:'#FFF3C9', d:'M0 9.2H24V12.4H0ZM0 15.4H24V18.6H0Z' },                     // hoops
   Kishan: { base:'#3FB618', ink:'#FFFFFF', d:'M4.4 0H10.2L21 23H15.2Z' },                                // sash
   Jishnu: { base:'#2F9BFF', ink:'#0A2A7A', d:'M7.2 0H9.2V24H7.2ZM11 0H13V24H11ZM14.8 0H16.8V24H14.8Z' }, // stripes
   Rasheed:{ base:'#EF1F3C', ink:'#FFE94A', d:'M4 8.6L12 14L20 8.6V13L12 18.4L4 13Z' },                   // chevron
-  Geeta:  { base:'#B26BFF', ink:'#4A12A8', d:'M12 0H24V24H12Z' },                                        // halves
+  Geeta:  { base:'#B26BFF', ink:'#4A12A8', d:'M12 0H24V24H12Z' }, // halves
+  Karthik:{ base:'#FFE500', ink:'#2B0F54', d:'M10.65 9a1.35 1.35 0 1 0 2.7 0a1.35 1.35 0 1 0 -2.7 0ZM6.25 7a1.35 1.35 0 1 0 2.7 0a1.35 1.35 0 1 0 -2.7 0ZM15.05 7a1.35 1.35 0 1 0 2.7 0a1.35 1.35 0 1 0 -2.7 0ZM2.05 9a1.35 1.35 0 1 0 2.7 0a1.35 1.35 0 1 0 -2.7 0ZM19.25 9a1.35 1.35 0 1 0 2.7 0a1.35 1.35 0 1 0 -2.7 0ZM8.25 13a1.35 1.35 0 1 0 2.7 0a1.35 1.35 0 1 0 -2.7 0ZM13.05 13a1.35 1.35 0 1 0 2.7 0a1.35 1.35 0 1 0 -2.7 0ZM5.85 17a1.35 1.35 0 1 0 2.7 0a1.35 1.35 0 1 0 -2.7 0ZM10.65 17a1.35 1.35 0 1 0 2.7 0a1.35 1.35 0 1 0 -2.7 0ZM15.45 17a1.35 1.35 0 1 0 2.7 0a1.35 1.35 0 1 0 -2.7 0ZM8.25 21a1.35 1.35 0 1 0 2.7 0a1.35 1.35 0 1 0 -2.7 0ZM13.05 21a1.35 1.35 0 1 0 2.7 0a1.35 1.35 0 1 0 -2.7 0Z' }, // polka dots
 };
 const SHIRT = 'M8.1 1.6L3.2 3.9L.6 9.8L4.9 11.8V22.4H19.1V11.8L23.4 9.8L20.8 3.9L15.9 1.6C15 4.4 9 4.4 8.1 1.6Z';
 // 12 rounds, checked by a separate script. Mama plays only the odd rounds, so he always rests in between:
 // 5 games in the main event, and round 11 is his optional sixth. Over all 12 rounds the other four partner
 // each other exactly 3 times each, Mama faces each of them exactly 3 times, and nobody has the same partner twice running.
-const rounds = [
-  { a:["Geeta","Mama"], b:["Jishnu","Kishan"], sit:["Rasheed"] },
-  { a:["Kishan","Rasheed"], b:["Geeta","Jishnu"], sit:["Mama"] },
-  { a:["Kishan","Mama"], b:["Jishnu","Rasheed"], sit:["Geeta"] },
-  { a:["Geeta","Rasheed"], b:["Jishnu","Kishan"], sit:["Mama"] },
-  { a:["Rasheed","Mama"], b:["Geeta","Jishnu"], sit:["Kishan"] },
-  { a:["Jishnu","Rasheed"], b:["Geeta","Kishan"], sit:["Mama"] },
-  { a:["Kishan","Mama"], b:["Geeta","Rasheed"], sit:["Jishnu"] },
-  { a:["Kishan","Rasheed"], b:["Geeta","Jishnu"], sit:["Mama"] },
-  { a:["Jishnu","Mama"], b:["Geeta","Kishan"], sit:["Rasheed"] },
-  { a:["Geeta","Rasheed"], b:["Jishnu","Kishan"], sit:["Mama"] },
+const rounds = [   // sit: the umpire first, then whoever is resting
+  { a:["Karthik","Mama"], b:["Kishan","Geeta"], sit:["Jishnu","Rasheed"] },
+  { a:["Rasheed","Kishan"], b:["Geeta","Jishnu"], sit:["Karthik","Mama"] },
+  { a:["Rasheed","Mama"], b:["Jishnu","Karthik"], sit:["Kishan","Geeta"] },
+  { a:["Kishan","Jishnu"], b:["Geeta","Karthik"], sit:["Rasheed","Mama"] },
+  { a:["Kishan","Mama"], b:["Rasheed","Geeta"], sit:["Karthik","Jishnu"] },
+  { a:["Rasheed","Jishnu"], b:["Kishan","Karthik"], sit:["Geeta","Mama"] },
+  { a:["Geeta","Mama"], b:["Jishnu","Karthik"], sit:["Rasheed","Kishan"] },
+  { a:["Rasheed","Karthik"], b:["Kishan","Geeta"], sit:["Jishnu","Mama"] },
+  { a:["Jishnu","Mama"], b:["Rasheed","Kishan"], sit:["Geeta","Karthik"] },
+  { a:["Rasheed","Jishnu"], b:["Geeta","Karthik"], sit:["Kishan","Mama"] },
 
-  { a:["Jishnu","Mama"], b:["Kishan","Rasheed"], sit:["Geeta"] },
-  { a:["Jishnu","Rasheed"], b:["Geeta","Kishan"], sit:["Mama"] },
+  { a:["Geeta","Mama"], b:["Kishan","Karthik"], sit:["Jishnu","Rasheed"] },
+  { a:["Rasheed","Geeta"], b:["Kishan","Jishnu"], sit:["Karthik","Mama"] },
 ];
 const N = rounds.length;
 
@@ -376,6 +380,7 @@ $('sprite').innerHTML = `<defs><clipPath id="shirt"><path d="${SHIRT}"/></clipPa
   + PLAYERS.map(p => `<symbol id="kit-${p}" viewBox="-1.300 -.6 26.600 25"><path d="${SHIRT}" fill="#fff" stroke="#fff" stroke-width="2.200" stroke-linejoin="round"/><path d="${SHIRT}" fill="${KIT[p].base}"/><path d="${KIT[p].d}" fill="${KIT[p].ink}" clip-path="url(#shirt)"/></symbol>`).join('')
   + '<symbol id="flame" viewBox="0 0 16 18"><path fill="currentColor" d="M8.6.6c.5 3-3.9 4.700-5.400 7.600C1.300 11.800 3.400 17.400 8.100 17.400c4.300 0 6.500-3.300 5.900-6.700-.4-2.200-1.700-3.200-1.900-5-.9.5-1.500 1.400-1.600 2.600C9.400 6.400 10.500 3 8.600.6Z"/></symbol>';
 const kit = (p, c = '') => `<svg class="kit ${c}" aria-hidden="true"><use href="#kit-${p}"/></svg>`;
+const guestTag = p => GUESTS.includes(p) ? '<span class="guest">Guest</span>' : '';
 const fireTag = n => `<span class="fire"><svg aria-hidden="true"><use href="#flame"/></svg>${n}<span class="vh"> wins in a row</span></span>`;
 
 // ── the clock: countdown to first serve, then court time left ──
@@ -425,15 +430,15 @@ function paintCell(side, v, win){
 // ── the court: shirts that stand on a CSS 3D floor ──
 const stage = $('stage'), floor = $('floor'), tok = {};
 PLAYERS.forEach(p => { const e = document.createElement('div'); e.className = 'tok';
-  e.innerHTML = `<i class="sh"></i><div class="up"><div class="bod">${[5, 4, 3, 2, 1].map(k => kit(p, 'ed').replace('<svg', `<svg style="transform:translateZ(${-k * 1.5}px)"`)).join('')}${kit(p)}<span class="hot"></span></div><div class="nm">${esc(p)}</div><div class="role">Umpire</div><svg class="chair" viewBox="0 0 40 30" aria-hidden="true"><path d="M9 3H31V7H9Z" fill="#E8175F"/><path d="M11 7L6 30M29 7L34 30M9.500 14H30.500M8 21H32" stroke="#2B0F54" stroke-width="2.600" fill="none"/></svg></div>`;
+  e.innerHTML = `<i class="sh"></i><div class="up"><div class="bod">${[5, 4, 3, 2, 1].map(k => kit(p, 'ed').replace('<svg', `<svg style="transform:translateZ(${-k * 1.5}px)"`)).join('')}${kit(p)}<span class="hot"></span>${guestTag(p)}</div><div class="nm">${esc(p)}</div><div class="role"></div><svg class="chair" viewBox="0 0 40 30" aria-hidden="true"><path d="M9 3H31V7H9Z" fill="#E8175F"/><path d="M11 7L6 30M29 7L34 30M9.500 14H30.500M8 21H32" stroke="#2B0F54" stroke-width="2.600" fill="none"/></svg><svg class="seat" viewBox="0 0 60 14" aria-hidden="true"><path d="M2 1H58V6H2Z" fill="#6A2BE0"/><path d="M10 6V14M50 6V14" stroke="#2B0F54" stroke-width="4"/></svg></div>`;
   floor.appendChild(e); tok[p] = e; });
-const SPOT = { a:[[.345, .27], [.15, .80]], b:[[.88, .24], [.68, .80]], u:[.5, -.14] };
+const SPOT = { a:[[.345, .27], [.15, .80]], b:[[.88, .24], [.68, .80]], u:[.5, -.14], r:[.9, 1.34] };
 function placePlayers(r, jump){
   const w = floor.offsetWidth, h = floor.offsetHeight; if(!w) return;
   floor.style.setProperty('--fh', h + 'px'); floor.style.setProperty('--nh', (w * .116).toFixed(1) + 'px');
-  const at = {}; r.a.forEach((p, k) => at[p] = SPOT.a[k]); r.b.forEach((p, k) => at[p] = SPOT.b[k]); r.sit.forEach(p => at[p] = SPOT.u);
+  const at = {}; r.a.forEach((p, k) => at[p] = SPOT.a[k]); r.b.forEach((p, k) => at[p] = SPOT.b[k]); at[r.sit[0]] = SPOT.u; at[r.sit[1]] = SPOT.r;
   PLAYERS.forEach(p => { const e = tok[p], [x, y] = [at[p][0] * w, at[p][1] * h], to = `translate3d(${x.toFixed(1)}px,${y.toFixed(1)}px,0)`, was = e._p;
-    e.classList.toggle('ump', r.sit.includes(p)); e.style.transform = to; e._p = [x, y];
+    const job = r.sit.indexOf(p); e.classList.toggle('ump', job === 0); e.classList.toggle('bench', job === 1); put(e.querySelector('.role'), ['Umpire', 'Resting'][job] || ''); e.style.transform = to; e._p = [x, y];
     if(was && !jump && !calm() && Math.hypot(was[0] - x, was[1] - y) > 4) e.animate([{ transform:`translate3d(${was[0]}px,${was[1]}px,0)` }, { transform:`translate3d(${(was[0] + x) / 2}px,${(was[1] + y) / 2}px,30px)`, easing:'ease-out' }, { transform:to }], { duration:720, easing:'cubic-bezier(.45,.05,.4,1)' }); });
 }
 // a small parallax: a sideways drag or a scroll leans the court by a few degrees, then it comes to rest
@@ -530,7 +535,7 @@ function renderCentre(){
     put($('mcOpt'), ARCHIVE || res ? '' : i === OPTIONAL ? `<div class="opt"><p><b>Mama's optional sixth game.</b> If he's had enough, go straight to round 12.</p><div><button class="btn steel" type="button" data-skip="${i}">Skip to round 12</button><button class="btn steel" type="button" data-finish="1">Finish here</button></div></div>`
       : i > OPTIONAL ? '<div class="opt"><p><b>The last game of 2026.</b> Make it a good one.</p><div><button class="btn steel" type="button" data-finish="1">Finish without it</button></div></div>' : '');
     const nx = rounds.findIndex((_, k) => k > i && !result(k) && !isSkip(k));
-    put($('mcNext'), nx < 0 ? 'Nothing after this. Leave it all on court.' : `Next, round ${nx + 1}: <b>${amp(rounds[nx].a)}</b> v <b>${amp(rounds[nx].b)}</b>. ${amp(rounds[nx].sit)} umpires.${i < MAIN && doneCount() && !res ? ` <button class="link" type="button" data-skip="${i}">Skip round ${i + 1}</button>` : ''}`);
+    put($('mcNext'), nx < 0 ? 'Nothing after this. Leave it all on court.' : `Next, round ${nx + 1}: <b>${amp(rounds[nx].a)}</b> v <b>${amp(rounds[nx].b)}</b>. ${esc(rounds[nx].sit[0])} umpires, ${esc(rounds[nx].sit[1])} rests.${i < MAIN && doneCount() && !res ? ` <button class="link" type="button" data-skip="${i}">Skip round ${i + 1}</button>` : ''}`);
     put($('mcTwist'), revealed.has(i) ? `<div><b>Finale twist.</b> ${TWISTS[i % TWISTS.length]}</div>` : `<button type="button" data-tw="${i}">Optional twist<span>Turn the card</span></button>`);
   }
   // the latest result, with a quick way to put a typo right
@@ -545,14 +550,14 @@ $('mcTwist').addEventListener('click', e => { const b = e.target.closest('[data-
 function warmUp(){ if(calm()) return; PLAYERS.forEach(p => tok[p].classList.remove("go")); void stage.offsetWidth; PLAYERS.forEach((p, k) => setTimeout(() => tok[p].classList.add("go"), k * 130)); }
 setTimeout(warmUp, 900);
 
-// ── the line-up: five lockers ──
-$('lockers').innerHTML = PLAYERS.map(p => `<div class="lk" data-p="${p}"><div class="role"></div><div class="rail"></div><div class="hang">${kit(p)}<span class="hot"></span></div><div class="nm">${esc(p)}</div><div class="wr num"></div><div class="rec num"></div><div class="pips" role="img"></div></div>`).join('');
+// ── the line-up: a card each ──
+$('lockers').innerHTML = PLAYERS.map(p => `<div class="lk" data-p="${p}"><div class="role"></div><div class="rail"></div><div class="hang">${kit(p)}<span class="hot"></span>${guestTag(p)}</div><div class="nm">${esc(p)}</div><div class="wr num"></div><div class="rec num"></div><div class="pips" role="img"></div></div>`).join('');
 const pct = p => Math.round(100 * p.w / p.played);
 function renderPlayers(){
   const T = tallies(), st = stats(), streak = hotStreaks(), resting = isOver() || mcRound < 0 ? [] : rounds[mcRound].sit;
   document.querySelectorAll('.lk').forEach(el => { const p = el.dataset.p, t = T[p], row = st && st.list.find(x => x.name === p);
     el.classList.toggle('lead', !!row && row.rank === 1);
-    el.querySelector('.role').textContent = resting.includes(p) ? 'Umpire' : row && row.rank ? nth(row.rank) : '';
+    el.querySelector('.role').textContent = resting.includes(p) ? ['Umpire', 'Resting'][resting.indexOf(p)] : row && row.rank ? nth(row.rank) : '';
     put(el.querySelector('.wr'), t.played ? `${pct(t)}<small>%</small>` : '–');
     put(el.querySelector('.rec'), `<b>${t.w}–${t.l}</b><br>${t.played} game${t.played === 1 ? '' : 's'}`);
     const plan = rounds.map((r, i) => ({ i, in:r.a.includes(p) || r.b.includes(p) })).filter(o => o.in && !isSkip(o.i));
@@ -566,7 +571,7 @@ const revealed = new Set();
 const roundHtml = (r, i) => { const team = s => `<label class="tm" data-t="${s}"><span class="kits">${r[s].map(p => kit(p)).join('')}</span><span class="nm">${amp(r[s])}<span class="vh won"></span></span>
       <input class="score" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="2" autocomplete="off" enterkeyhint="done" placeholder="–" aria-label="Round ${i + 1} score, ${r[s].join(' and ')}" data-i="${i}" data-side="${s}" ${ARCHIVE ? 'readonly tabindex="-1"' : ''}></label>`;
   return `<article class="rd" id="card-${i}"><div class="rd-no"><b class="num"><span class="vh">Round </span>${i + 1}</b><span class="num">${plannedTime(i).replace(/\s?[ap]\.?m\.?/i, '')}</span></div>
-    <div class="rd-b">${team('a')}${team('b')}<div class="rd-f"><span>Umpire <b>${amp(r.sit)}</b></span><span class="st"></span></div><p class="odd"></p><div class="rd-x"></div></div></article>`; };
+    <div class="rd-b">${team('a')}${team('b')}<div class="rd-f"><span>Umpire <b>${esc(r.sit[0])}</b>, ${esc(r.sit[1])} rests</span><span class="st"></span></div><p class="odd"></p><div class="rd-x"></div></div></article>`; };
 $('mainSet').innerHTML = [[0, 5], [5, 10]].map(([x, y]) => `<div>${rounds.slice(x, y).map((r, k) => roundHtml(r, x + k)).join('')}</div>`).join('');
 $('bonusSet').innerHTML = rounds.slice(MAIN).map((r, k) => roundHtml(r, MAIN + k)).join('');
 
@@ -584,7 +589,7 @@ function renderRounds(){
   const m = rounds.slice(0, MAIN).filter((_, i) => result(i)).length, set = rounds.slice(0, MAIN).filter((_, i) => result(i) || isSkip(i)).length, b = rounds.slice(MAIN).filter((_, i) => result(MAIN + i)).length, st = stats();
   $('set-0').textContent = `${m} of ${MAIN} played`; $('set-1').textContent = `${b} of ${N - MAIN} played`;
   $('flipc').classList.toggle('on', set === MAIN);
-  $('ckFront').textContent = `${m} of ${MAIN} main rounds played. This is a fair place to stop: Mama has his 5 games and everyone else has 8 or 9.`;
+  $('ckFront').textContent = `${m} of ${MAIN} main rounds played. This is a fair place to stop: Mama has his 5 games and everyone else has 7.`;
   $('ckBack').textContent = `${!st || !st.champs.length ? '' : st.champs.length > 1 ? `${and(st.champs.map(p => p.name))} are level at the top on ${pct(st.champs[0])}%. ` : `${st.champs[0].name} leads with a ${pct(st.champs[0])}% win rate. `}Stop here, or play the last two. Round 11 is Mama's optional sixth: skip it if he's had enough.`;
 }
 
@@ -681,7 +686,7 @@ function stats(){
     tail:p.seq.length - 1 - p.seq.lastIndexOf('L') }));
   const by = (x, y) => (!x.played - !y.played) || better(x, y) || x.name.localeCompare(y.name);
   const ranked = all.filter(p => p.played >= MIN_GAMES).sort(by), rest = all.filter(p => p.played < MIN_GAMES).sort(by);
-  // no places until four players have their 5 games (after round 6), so nobody is "1st" just for being first to 5
+  // no places until four players have their 5 games (after round 7), so nobody is "1st" just for being first to 5
   const placed = ranked.length >= 4 || isOver();
   ranked.forEach((p, k) => p.rank = !placed ? null : k && better(ranked[k-1], p) === 0 ? ranked[k-1].rank : k + 1); rest.forEach(p => p.rank = null);
   const pairs = {}, games = idx.map(i => { const r = rounds[i], s = result(i);
@@ -715,8 +720,8 @@ function renderStandings(){
   const form = p => { const f = p.seq.slice(-5); return `<span class="form" role="img" aria-label="Last ${f.length}: ${f.map(x => x === 'W' ? 'won' : 'lost').join(', ')}">${f.map(x => `<i class="${x === 'W' ? 'w' : 'l'}"></i>`).join('')}</span>`; };
   const was = Object.fromEntries([...document.querySelectorAll('#stand tbody tr')].map(r => [r.dataset.p, r.getBoundingClientRect().top]));
   const changed = put($('stand'), `<table><thead><tr><th scope="col"><span class="vh">Position</span></th><th scope="col">Player</th><th scope="col"><abbr title="Played" style="text-decoration:none">P</abbr></th><th scope="col"><abbr title="Won" style="text-decoration:none">W</abbr></th><th scope="col"><abbr title="Lost" style="text-decoration:none">L</abbr></th><th scope="col">Win rate</th><th scope="col"><span aria-label="Points difference">+/−</span></th><th scope="col" class="fm">Last 5</th></tr></thead><tbody>
-    ${st.list.map(p => `<tr class="${p.rank === 1 ? 'first' : p.rank ? '' : 'un'}" data-p="${p.name}"><td class="rk num">${p.rank || '–'}</td><td class="pn"><div>${kit(p.name)}<span>${esc(p.name)}</span></div></td><td class="num">${p.played}</td><td class="num">${p.w}</td><td class="num">${p.l}</td><td class="wr num">${p.played ? `${pct(p)}<small>%</small>` : '–'}</td><td class="d num">${sg(p.diff)}${p.played ? `<small class="pg">${perGame(p)} a game</small>` : ''}</td><td class="fm">${form(p)}</td></tr>`).join('')}
-  </tbody></table>${!st.placed ? `<p class="fine note">Places appear once four players have played ${MIN_GAMES} games, usually after round 6.</p>` : st.rest.length ? `<p class="fine note">${shortNote(st)}</p>` : ''}<p class="fine">Win rate is wins divided by games. If two players match, points difference per game decides; if that matches too, they share the place. In the last 5, a mark up is a win and a mark down is a loss.</p>`);
+    ${st.list.map(p => `<tr class="${p.rank === 1 ? 'first' : p.rank ? '' : 'un'}" data-p="${p.name}"><td class="rk num">${p.rank || '–'}</td><td class="pn"><div>${kit(p.name)}<span>${esc(p.name)}${guestTag(p.name)}</span></div></td><td class="num">${p.played}</td><td class="num">${p.w}</td><td class="num">${p.l}</td><td class="wr num">${p.played ? `${pct(p)}<small>%</small>` : '–'}</td><td class="d num">${sg(p.diff)}${p.played ? `<small class="pg">${perGame(p)} a game</small>` : ''}</td><td class="fm">${form(p)}</td></tr>`).join('')}
+  </tbody></table>${!st.placed ? `<p class="fine note">Places appear once four players have played ${MIN_GAMES} games, usually after round 7.</p>` : st.rest.length ? `<p class="fine note">${shortNote(st)}</p>` : ''}<p class="fine">Win rate is wins divided by games. If two players match, points difference per game decides; if that matches too, they share the place. In the last 5, a mark up is a win and a mark down is a loss.</p>`);
   if(changed && renders && !calm()) document.querySelectorAll('#stand tbody tr').forEach(r => { const dy = was[r.dataset.p] - r.getBoundingClientRect().top; if(dy) r.animate([{ transform:`translateY(${dy}px)` }, { transform:'none' }], { duration:560, easing:'cubic-bezier(.2,.9,.25,1)' }); });
 }
 
@@ -727,7 +732,7 @@ function highlights(st){
   const motn = pick(st.games, g => -g.margin * 10 + (Math.max(g.a, g.b) > 21 ? 30 : 0) + (g.a + g.b) / 100);
   const big = pick(st.games, g => g.margin);
   const beat = g => g.aWin ? [g.r.a, g.r.b, `${g.a} – ${g.b}`] : [g.r.b, g.r.a, `${g.b} – ${g.a}`];
-  const pair = st.pairs.slice().sort((x,y) => (y.w / y.p) - (x.w / x.p) || y.w - x.w || y.diff - x.diff)[0];
+  const often = st.pairs.filter(x => x.p > 1), pair = (often.length ? often : st.pairs).slice().sort((x,y) => (y.w / y.p) - (x.w / x.p) || y.w - x.w || y.diff - x.diff)[0];
   const unlucky = st.list.filter(p => p.w < p.l && p.diff > 0).sort((x,y) => y.diff - x.diff)[0];
   const top = st.list.slice().sort((x,y) => y.pf - x.pf)[0];
   return { motn, big, beat, pair, unlucky, top };
@@ -804,12 +809,12 @@ async function drawPoster(){
   let Y = 1130; const cols = [[722, 'P'], [768, 'W'], [814, 'L'], [900, 'Win rate'], [W - M - 10, '+/− a game']], sx = 322, sw = 29;
   T('Player', M + 54, Y, 21, C.mute); T('Round by round', sx, Y, 21, C.mute); cols.forEach(([X, t]) => T(t, X, Y, 21, C.mute, 'right'));
   Y += 13; x.fillStyle = C.ink; x.fillRect(M, Y, W - 2 * M, 4); Y += 4;
-  st.list.forEach(p => { const h = 66, top = p.rank === 1; if(top){ x.fillStyle = C.sun; x.fillRect(M, Y, W - 2 * M, h); } else { x.fillStyle = C.line; x.fillRect(M, Y + h - 1.5, W - 2 * M, 1.5); }
-    D(p.rank ? String(p.rank) : '–', M + 12, Y + 48, 43, top ? C.ink : C.mute); shirt(p.name, M + 50, Y + 13, 40); D(p.name, M + 102, Y + 48, 44);
-    for(let i = 0; i < rounds.length; i++){ const r = rounds[i], s = result(i), X = sx + i * sw, mine = r.a.includes(p.name) || r.b.includes(p.name); if(i === MAIN){ x.fillStyle = C.pink; x.fillRect(X - 3, Y + 12, 2, h - 24); }
+  st.list.forEach(p => { const h = 330 / st.list.length, top = p.rank === 1; if(top){ x.fillStyle = C.sun; x.fillRect(M, Y, W - 2 * M, h); } else { x.fillStyle = C.line; x.fillRect(M, Y + h - 1.5, W - 2 * M, 1.5); }
+    D(p.rank ? String(p.rank) : '–', M + 12, Y + h * .73, 43, top ? C.ink : C.mute); shirt(p.name, M + 50, Y + h / 2 - 20, 40); const nw = D(p.name, M + 102, Y + h * .73, 42); if(GUESTS.includes(p.name)){ box(M + 108 + nw, Y + h / 2 - 11, 52, 23, 5, C.ink); T('Guest', M + 134 + nw, Y + h / 2 + 6, 17, C.white, 'center', 700); };
+    for(let i = 0; i < rounds.length; i++){ const r = rounds[i], s = result(i), X = sx + i * sw, mine = r.a.includes(p.name) || r.b.includes(p.name); if(i === MAIN){ x.fillStyle = C.pink; x.fillRect(X - 3, Y + 9, 2, h - 18); }
       const X2 = X + (i >= MAIN ? 5 : 0); if(!s){ if(i < MAIN || isSkip(i)){ x.fillStyle = top ? '#B98D00' : '#CDBFE0'; x.fillRect(X2 + 9, Y + h / 2 - 2, 4, 4); } continue; } if(!mine){ x.fillStyle = top ? '#B98D00' : '#BBA9D3'; x.fillRect(X2 + 3, Y + h / 2 - 1.5, 16, 3); continue; }
-      const won = s.aWin === r.a.includes(p.name); x.fillStyle = won ? C.pink : top ? '#C99A00' : '#C9BBDC'; x.fillRect(X2 + 1, won ? Y + 13 : Y + h / 2 + 2, 20, h / 2 - 15); }
-    [p.played, p.w, p.l].forEach((v, k) => N(String(v), cols[k][0], Y + 46, 35, C.ink, 'right')); type(850, 41, .62, 'right', p.played ? `${pct(p)}%` : '–', cols[3][0], Y + 47, top ? C.hot : C.ink); N(p.played ? perGame(p) : '–', cols[4][0], Y + 46, 35, C.ink, 'right'); Y += h; });
+      const won = s.aWin === r.a.includes(p.name); x.fillStyle = won ? C.pink : top ? '#C99A00' : '#C9BBDC'; x.fillRect(X2 + 1, won ? Y + 9 : Y + h / 2 + 2, 20, h / 2 - 11); }
+    [p.played, p.w, p.l].forEach((v, k) => N(String(v), cols[k][0], Y + h * .7, 35, C.ink, 'right')); type(850, 41, .62, 'right', p.played ? `${pct(p)}%` : '–', cols[3][0], Y + h * .71, top ? C.hot : C.ink); N(p.played ? perGame(p) : '–', cols[4][0], Y + h * .7, 35, C.ink, 'right'); Y += h; });
   T('Up is a win, down is a loss, a line is a rest. After the pink mark: the bonus rounds.', sx, Y + 27, fitT('Up is a win, down is a loss, a line is a rest. After the pink mark: the bonus rounds.', W - M - sx, 20), C.mute);
 
   // best moments
@@ -845,7 +850,7 @@ window.__drawPoster = drawPoster;   // used by the automated check
 // messages for the family chat: warm, short, and no numbers
 const MESSAGES = [
   "That's a wrap on 2026! 🏸\n\nThank you all for a wonderful last night on court. Win or lose, there's nobody I'd rather play with.\n\nRest well, enjoy the new year, and let's come back stronger.",
-  "What a way to finish the year! ❤️\n\nThank you for every rally, every laugh and every argument about the lines. Same family, same court, next year.\n\nHappy New Year, everyone!",
+  "What a way to finish the year! ❤️\n\nThank you for every rally, every laugh and every argument about the lines. Karthik, it was great having you with us. Same family, same court, next year.\n\nHappy New Year, everyone!",
   "Closing Night is done and so is 2026. 🏸\n\nMama, thank you for giving it everything. To all of you, thank you for showing up, week after week.\n\nSee you on court in the new year!",
 ];
 let msgK = 0; const paintMsg = () => { $('msgT').textContent = MESSAGES[msgK]; $('msgCopy').textContent = 'Copy message'; }; paintMsg();
@@ -855,7 +860,7 @@ $('msgCopy').addEventListener('click', async () => { try { await navigator.clipb
 // ── finale twists, streaks, sound and cheers ──
 // One optional twist per round, revealed by tapping. None of them change how the score is kept.
 const TWISTS = [
-  "Opening handshake: both teams tap rackets at the net and promise one great rally.",
+  "Welcome, Karthik: everyone high-fives the guest before the first serve.",
   "Call your shot: before the first serve, each player names the shot they'll win a point with.",
   "One last lesson: the umpire picks one player to copy Mama's favourite serve.",
   "Rally of the year: any rally over 15 shots gets a cheer from everyone, whoever wins it.",
