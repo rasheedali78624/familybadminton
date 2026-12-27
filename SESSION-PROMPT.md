@@ -30,7 +30,7 @@ always equals the number of rests the other four take, so 5 or 6 games means one
 | 4 | Monsoon Rally, rainy night | Thu 10 Dec, 8–10 PM, Andalas | 11 | Kishan 6–3 | `n4b…` | `family-session-4.html` |
 | 5 | Pocket Arena, 3D toy stadium | Sat 12 Dec, 4–6 PM, Arena 89 | 10 | Rasheed 7–2 | `n5b…` | `family-session-5.html` |
 | 6 | Prime Time, Christmas Eve, navy and gold, falling-shuttle star | Thu 24 Dec, 8–10 PM, Andalas | 11 | Rasheed 7–2 | `n6b…` | `family-session-6.html` |
-| 7 | The Final Rally, Closing Night, emerald centre court and split-flap scoreboard | Tue 29 Dec, 8–10 PM, Andalas | to play | – | `n7b0`–`n7b11` | `family/` |
+| 7 | The Final Rally, Closing Night, bright year-end party with bunting, a turquoise 3D court and split flaps | Tue 29 Dec, 8–10 PM, Andalas | to play | – | `n7b0`–`n7b11` | `family/` |
 
 Mama keeps the Diwali title: it was decided over ten rounds on the night and only points difference separated three players.
 
@@ -78,7 +78,7 @@ The year posters were made with these totals, so they need updating after Sessio
 
 ## 7. Design taste
 
-- A new theme every time, built on one strong idea. Don't reuse earlier looks: Diwali, sunset, rain, 3D toy stadium, navy and gold with the falling shuttle, emerald centre court with split flaps, or red, black and white (the year posters).
+- A new theme every time, built on one strong idea. Don't reuse earlier looks: Diwali, sunset, rain, 3D toy stadium, navy and gold with the falling shuttle, the bright yellow and pink party with bunting, or red, black and white (the year posters).
 - It should feel like a real sports event with family warmth. Premium, bold, easy to read at night.
 - Avoid the usual AI look: generic gradients, glowing borders, pills, rounded cards everywhere, lots of emoji, tiny text.
 - Player shirts can carry over: Mama hoops, Kishan sash, Jishnu stripes, Rasheed chevron, Geeta halves.
